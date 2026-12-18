@@ -1,228 +1,693 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>안전보건 법령 트래커</title>
-<meta name="claude:search" content="국회에 발의된 안전보건 관련 법률안을 매일 추적하는 한국어 트래커입니다. 법안마다 발의부터 본회의까지 진행 단계를 점으로 보여주고, 법률별·단계별로 거르고 검색할 수 있으며 최근 변경 내역을 따로 모읍니다. 흰 바탕에 세리프 제목을 쓴 편집 디자인으로, 입법 모니터링 대시보드나 법안 진행 추적기라고도 부를 수 있습니다.">
+<title>Taehyun Lee EHS portfolio</title>
+<meta name="claude:search" content="A bilingual English and Korean career website for an environment, health and safety planner, with a built-in tracker of safety and health bills in the Korean National Assembly. Careers are company tabs, newest first, each with a line-drawn workplace that draws itself on load, a career record and the areas the experience applies to. Editorial look with a serif display face on white, a portrait, an award medal, site photos and a law-tracker summary card. Also known as an EHS portfolio, online CV or legislative tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5d6268,#9aa5a7);--rule:light-dark(#e2e5e7,#243033);--tint:light-dark(#f3f5f5,#121c1e);--acc:light-dark(#0b5d63,#6cc0c4);--hot:light-dark(#b4410f,#f08a5d);--serif:"Libre Caslon Text","Noto Serif KR",Georgia,serif}
+:root{color-scheme:light dark;--hot:light-dark(#b4410f,#f08a5d);--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5d6268,#9aa5a7);--rule:light-dark(#e2e5e7,#243033);--tint:light-dark(#f3f5f5,#121c1e);--acc:light-dark(#0b5d63,#6cc0c4);--serif:"Libre Caslon Text","Noto Serif KR",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;font-feature-settings:"tnum"}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0}
-p{margin:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;font-feature-settings:"tnum"}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em}
+p,ul{margin:0}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root:not([data-lang=ko]) .ko,:root[data-lang=ko] .en{display:none!important}
+[hidden]{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.intro .kicker,.who h1,.intro .lede,.figs li,.lt,.award,.tabbar{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.figs li:nth-child(1){--d:.38s}.figs li:nth-child(2){--d:.46s}.figs li:nth-child(3){--d:.54s}.figs li:nth-child(4){--d:.62s}
+.who h1{--d:.2s}
+.who img{animation:pop .9s cubic-bezier(.2,.8,.2,1.1) both;animation-delay:.1s}
+.cover.go svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.4,.1,.2,1) forwards}
+.cover.go svg rect[fill^="url"]{animation:fade 1.2s .7s both}
+.cover.go .wrap > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.cover.go .wrap > :nth-child(2){animation-delay:.12s}.cover.go .wrap > :nth-child(3){animation-delay:.24s}
+.split.go{animation:rise .7s .15s cubic-bezier(.2,.7,.2,1) both}
+.pre{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.pre.in{opacity:1;transform:none}
+.gal figure.pre{transform:translateY(28px) scale(.97)}
+.gal figure.pre.in{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pre{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-.head{padding-block:clamp(32px,5vw,64px) 24px;border-bottom:1px solid var(--ink)}
-.head .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
-.kick{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:12px}
-.head h1{font-size:clamp(34px,5vw,52px)}
-.head .lede{color:var(--mute);margin-top:12px;max-width:40em}
-.meta{font-size:14px;color:var(--mute);text-align:right}
-.meta b{display:block;color:var(--ink);font-weight:600;font-size:15px}
-@media(max-width:700px){.meta{text-align:left}}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.top b{font-family:var(--serif);font-weight:500;font-size:19px}
+.top nav{display:flex;align-items:center;gap:6px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--mute);padding:10px 8px}
+.top nav a:hover{color:var(--ink)}
+.lang{font:inherit;font-size:15px;border:0;background:none;color:var(--mute);min-width:44px;min-height:44px;cursor:pointer;padding:0 6px}
+.lang[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.lang:focus-visible,.tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sep{color:var(--rule)}
+@media(max-width:560px){.top nav .ln{display:none}}
 </style>
-<header class="head">
+<header class="top">
   <div class="wrap">
-    <div>
-      <p class="kick">국회 발의 법률안 · 매일 07:00 갱신</p>
-      <h1>안전보건 법령 트래커</h1>
-      <p class="lede">산업안전보건법, 중대재해처벌법 등 안전보건 관계 법률의 개정안이 발의부터 본회의까지 어디쯤 와 있는지 한눈에 봅니다.</p>
-    </div>
-    <p class="meta"><b id="updated">불러오는 중</b>데이터 기준 시각 · 출처 열린국회정보</p>
+    <b><span class="en">Taehyun Lee</span><span class="ko">이태현</span></b>
+    <nav aria-label="Site">
+      <a href="#tracker"><span class="en">Law tracker</span><span class="ko">법령 트래킹</span></a>
+      <a class="ln" href="#career"><span class="en">Career</span><span class="ko">경력</span></a>
+      <a class="ln" href="#contact"><span class="en">Contact</span><span class="ko">연락처</span></a>
+      <a class="ln" href="https://www.linkedin.com/in/teddylee87" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="sep ln">|</span>
+      <button class="lang" id="b-en" type="button" aria-pressed="true">EN</button>
+      <button class="lang" id="b-ko" type="button" aria-pressed="false">한국어</button>
+    </nav>
   </div>
 </header>
 
 <style>
-.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,64px);padding-block:28px;border-bottom:1px solid var(--rule)}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.nums div b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,42px);line-height:1}
-.nums div span{font-size:14px;color:var(--mute);line-height:1.4;display:block;margin-top:6px}
-.nums .hot b{color:var(--hot)}
-.funnel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:end}
-.funnel div{display:grid;gap:6px}
-.funnel i{display:block;background:var(--acc);min-height:3px}
-.funnel i.z{background:var(--rule)}
-.funnel span{font-size:13px;color:var(--mute);line-height:1.3}
-.funnel b{font-family:var(--serif);font-weight:400;font-size:22px}
-@media(max-width:820px){.sum{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.funnel span{font-size:12px}}
+.intro{padding-block:clamp(40px,6vw,88px) clamp(28px,4vw,48px)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:start}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:18px}
+.intro h1{font-size:clamp(40px,6vw,64px);line-height:1.02}
+.who{display:flex;align-items:center;gap:clamp(18px,2.5vw,28px)}
+.who img{width:clamp(88px,10vw,124px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;flex:none;background:var(--tint)}
+.intro .lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin-top:22px;max-width:36em}
+.figs{list-style:none;padding:0;border-top:1px solid var(--ink);margin-top:6px}
+.figs li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.figs b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1;white-space:nowrap}
+.figs span{font-size:15px;color:var(--mute);line-height:1.45}
+.award{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:start;gap:16px;padding-top:18px;border-top:1px solid var(--rule)}
+.award small{font-size:14px;color:var(--acc);font-weight:600;display:grid;gap:10px;justify-items:start}
+.award svg{width:44px;height:auto;color:var(--acc)}
+.award .src{display:inline-block;margin-top:8px;font-size:14px;color:var(--acc);font-weight:600;text-underline-offset:4px}
+.award p{font-size:16px;max-width:62em}
+.award strong{font-weight:650}
+.lt{display:grid;gap:12px;margin-top:22px;padding:18px 20px;background:var(--tint);text-decoration:none;color:var(--ink);border-left:3px solid var(--acc)}
+.lt:hover{background:color-mix(in srgb,var(--tint) 70%,var(--acc) 8%)}
+.lt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lt-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.lt-h b{font-family:var(--serif);font-weight:500;font-size:19px}
+.lt-up{font-size:13px;color:var(--mute)}
+.lt-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lt-n > span{display:grid;gap:2px}
+.lt-n b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1}
+.lt-n .hot b{color:var(--hot)}
+.lt-n span span{font-size:13px;color:var(--mute);line-height:1.3}
+.lt-bar{display:flex;height:8px;background:var(--rule)}
+.lt-bar i{display:block;height:100%}
+.lt-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.lt-leg i{display:inline-block;width:8px;height:8px;margin-right:5px;vertical-align:0}
+.lt-go{font-size:14px;font-weight:650;color:var(--acc)}
+@media(max-width:860px){.intro .wrap{grid-template-columns:minmax(0,1fr)}.award{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:420px){.figs li{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
-<section class="wrap sum" aria-label="요약">
-  <div class="nums">
-    <div><b id="n-all">–</b><span>진행 중인 법안</span></div>
-    <div class="hot"><b id="n-hot">–</b><span>최근 45일 내 진행</span></div>
-    <div><b id="n-pass">–</b><span>본회의 가결</span></div>
-  </div>
-  <div>
-    <div class="funnel" id="funnel" aria-label="단계별 법안 수"></div>
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <p class="kicker" style="--d:0s"><span class="en">Environment, Health &amp; Safety · Seoul</span><span class="ko">안전보건(EHS) · 서울</span></p>
+      <div class="who" style="--d:.18s"><img src="img/profile.jpg" width="360" height="360" alt="Portrait of Taehyun Lee"><h1><span class="en">Taehyun (Ted) Lee</span><span class="ko">이태현</span></h1></div>
+      <p class="lede" style="--d:.3s"><span class="en">EHS planner with 11 years across construction, display manufacturing and cosmetics. I turn new and changing regulations into systems that plants, offices, labs and stores can run, and I prove them on site.</span><span class="ko">건설, 디스플레이 제조, 화장품까지 11년 차 안전보건 기획자입니다. 새롭고 다양한 법규를 공장·사무실·실험실·매장이 실제로 운영할 수 있는 체계로 만들고, 현장에서 검증합니다.</span></p>
+      <div class="award" style="--d:.6s">
+      <small><svg viewBox="0 0 48 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15 2h18l-4 18h-10z" fill="currentColor" fill-opacity=".14"/><path d="M15 2l9 20M33 2l-9 20"/><circle cx="24" cy="39" r="17" fill="currentColor" fill-opacity=".14"/><circle cx="24" cy="39" r="12"/><path d="M24 31.5l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2-3.8-3.7 5.2-.8z" fill="currentColor" stroke="none"/></svg><span class="en">Award · 2026</span><span class="ko">수상 · 2026</span></small>
+      <p><span class="en"><strong>Minister of Employment and Labor Award</strong>, grand prize (organization), "Safety Professional of the Year", first National Safety Professionals Convention, Korea Industrial Safety Association. Awarded to Amorepacific; my part was safety lead for the main Osan plant and the company's EHS IT and AI programme.</span><span class="ko"><strong>고용노동부 장관상</strong> — 대한산업안전협회 제1회 전국 안전인 대회 '올해의 안전인' 단체 부문 대상(아모레퍼시픽). 본인 역할: 메인 제조 사업장인 오산 공장 안전 담당, 안전보건 IT 시스템 구축·고도화와 AI 도입.</span><br><a class="src" href="https://www.safety.or.kr/safety/bbs/BMSR00023/view.do?menuNo=200120&amp;boardId=292931" target="_blank" rel="noopener"><span class="en">Korea Industrial Safety Association announcement ↗</span><span class="ko">대한산업안전협회 공지 보기 ↗</span></a></p>
+    </div>
+
+    </div>
+    <div class="rcol"><ul class="figs" style="--d:.35s">
+      <li><b>~2,000</b><span class="en">regulations in Korea, the US and China monitored by AI for changes</span><span class="ko">한·미·중 법령 변경 AI 모니터링</span></li>
+      <li><b>17</b><span class="en">countries' safety, health, fire and emergency rules analysed</span><span class="ko">개국 안전·보건·소방·비상대응 규제 분석</span></li>
+      <li><b>136/136</b><span class="en">retail store findings closed in the US, China and Singapore</span><span class="ko">미국·중국·싱가포르 매장 개선사항 완료</span></li>
+      <li><b>891,569</b><span class="en">accident-free man-hours on a 24-hour construction project</span><span class="ko">24시간 건설공사 무재해 인시</span></li>
+    </ul>
+    <a class="lt" href="#tracker" id="lt" style="--d:.75s">
+      <span class="lt-h"><b><span class="en">Law tracker</span><span class="ko">법령 트래킹</span></b><span class="lt-up" id="lt-up"></span></span>
+      <span class="lt-n">
+        <span><b id="lt-open">–</b><span class="en">bills in progress</span><span class="ko">진행 중 법안</span></span>
+        <span class="hot"><b id="lt-hot">–</b><span class="en">moved in 45 days</span><span class="ko">최근 45일 진행</span></span>
+        <span><b id="lt-pass">–</b><span class="en">passed</span><span class="ko">본회의 가결</span></span>
+      </span>
+      <span class="lt-bar" id="lt-bar" aria-hidden="true"></span>
+      <span class="lt-leg" id="lt-leg"></span>
+      <span class="lt-go"><span class="en">Open the tracker →</span><span class="ko">전체 보기 →</span></span>
+    </a>
+    </div>
   </div>
 </section>
 
 <style>
-.main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);padding-block:28px 64px}
-.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px;min-height:36px;cursor:pointer}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.chip:disabled{color:var(--mute);cursor:default;border-style:dashed}
-.chip:focus-visible,#q:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#q{font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;min-height:40px;flex:1 1 200px;background:transparent;color:var(--ink)}
-.count{font-size:14px;color:var(--mute);margin-bottom:6px}
-.bill{padding:20px 0;border-top:1px solid var(--rule)}
-.bill h3{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:650;font-size:17px;line-height:1.4}
-.bill .sub{font-size:14px;color:var(--mute);margin-top:4px}
-.bill .new{display:inline-block;font-size:12px;font-weight:700;color:var(--hot);border:1px solid currentColor;padding:0 6px;margin-left:6px;vertical-align:2px}
-.steps{list-style:none;padding:0;margin:14px 0 8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.steps li{position:relative;padding-top:16px;font-size:12.5px;color:var(--mute);line-height:1.35}
-.steps li::before{content:"";position:absolute;top:4px;left:0;right:0;border-top:2px solid var(--rule)}
-.steps li::after{content:"";position:absolute;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--rule)}
-.steps li.on{color:var(--ink)}
-.steps li.on::before{border-color:var(--acc)}
-.steps li.on::after{background:var(--acc);border-color:var(--acc)}
-.steps li.now::after{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
-.steps li.now b{color:var(--acc)}
-.steps b{display:block;font-weight:600}
-.bill a{font-size:14px;color:var(--acc);font-weight:600;text-underline-offset:4px}
-.res{display:inline-block;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--rule);padding:0 6px;margin-left:6px;vertical-align:2px}
-.res.ok{color:var(--acc);border-color:currentColor}
-.tog{margin-left:12px;color:var(--ink);cursor:pointer;white-space:nowrap}
-.tog input{width:16px;height:16px;vertical-align:-3px;accent-color:var(--acc)}
-.more{font:inherit;font-size:15px;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.empty{padding:28px 0;color:var(--mute);border-top:1px solid var(--rule)}
-@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}}
+.tabbar{position:sticky;top:60px;z-index:5;background:var(--bg)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.tab{font:inherit;text-align:left;background:none;border:0;border-top:3px solid transparent;margin-top:-1px;padding:14px 16px 16px 0;cursor:pointer;color:var(--mute);display:grid;gap:2px;min-height:44px}
+.tab + .tab{padding-left:16px;border-left:1px solid var(--rule)}
+.tab .yr{font-size:14px;white-space:nowrap}
+@media(max-width:560px){.tab{padding:10px 8px 12px 0}.tab + .tab{padding-left:10px}.tab .yr{font-size:12.5px}.tab .nm{font-size:16px}}
+.tab .nm{font-family:var(--serif);font-size:clamp(17px,2.2vw,24px);line-height:1.2}
+.tab[aria-selected=true]{color:var(--ink);border-top-color:var(--acc)}
+.tab[aria-selected=true] .yr{color:var(--acc)}
+.tab:hover{color:var(--ink)}
+.cover{position:relative;background:var(--tint);overflow:hidden;min-height:clamp(300px,34vw,420px);display:flex;align-items:flex-end}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ink);opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 30%,#000 62%)}
+.cover .wrap{position:relative;width:100%;padding-block:36px}
+.cover h2{font-size:clamp(36px,5vw,56px)}
+.cover .meta{margin-top:10px;font-size:15px;color:var(--mute)}
+.cover .sum{margin-top:14px;font-size:clamp(17px,1.6vw,19px);max-width:30em}
+@media(max-width:700px){.cover svg{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);opacity:.28}}
 </style>
-<div class="wrap main">
-  <section aria-label="법안 목록">
-    <div class="bar">
-      <div class="chips" id="laws" role="group" aria-label="법률"></div>
-      <input id="q" type="search" placeholder="법안명·의안번호·발의자 검색" aria-label="검색">
+<section id="career" aria-label="Career">
+  <div class="wrap tabbar" style="--d:.85s">
+    <div class="tabs" role="tablist" aria-label="Companies">
+      <button class="tab" role="tab" id="t-amorepacific" aria-controls="amorepacific" aria-selected="true" type="button"><span class="yr"><span class="en">2022 – present</span><span class="ko">2022 – 현재</span></span><span class="nm"><span class="en">Amorepacific</span><span class="ko">아모레퍼시픽</span></span></button>
+      <button class="tab" role="tab" id="t-lg-display" aria-controls="lg-display" aria-selected="false" tabindex="-1" type="button"><span class="yr">2017 – 2022</span><span class="nm"><span class="en">LG Display</span><span class="ko">LG디스플레이</span></span></button>
+      <button class="tab" role="tab" id="t-samsung-ct" aria-controls="samsung-ct" aria-selected="false" tabindex="-1" type="button"><span class="yr">2015 – 2016</span><span class="nm"><span class="en">Samsung C&amp;T</span><span class="ko">삼성물산</span></span></button>
     </div>
-    <div class="chips" id="stg" role="group" aria-label="진행 단계" style="margin-bottom:18px"></div>
-    <p class="count" id="count"></p>
-    <div id="list"></div>
-  </section>
+  </div>
 
 <style>
-.side{align-self:start;position:sticky;top:16px}
-.side h2{font-size:20px;padding-top:14px;border-top:1px solid var(--ink);margin-bottom:6px}
-.side > p{font-size:14px;color:var(--mute);margin-bottom:12px}
-.chg{list-style:none;padding:0;margin:0}
-.chg li{padding:12px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.5}
-.chg time{color:var(--mute);font-size:13px;display:block}
-.chg b{font-weight:650}
-.chg .t{color:var(--hot);font-weight:700;margin-right:6px}
-.chg .ex{font-size:12px;color:var(--mute);border:1px dashed var(--rule);padding:0 6px;margin-left:6px}
-.next{margin-top:28px;background:var(--tint);padding:16px 18px;font-size:14px;line-height:1.55}
-.next b{display:block;margin-bottom:4px;font-size:15px}
-.next ul{margin:6px 0 0;padding-left:18px}
-@media(max-width:900px){.side{position:static}}
+.split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(32px,5vw,72px);padding-block:clamp(36px,5vw,64px)}
+.rec h3{font-size:22px;padding-top:18px;border-top:1px solid var(--ink);margin-bottom:14px}
+.rec section + section{margin-top:40px}
+.rec .when{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:14px;color:var(--mute);font-weight:400;margin-left:8px}
+.rec ul{list-style:none;padding:0;display:grid;gap:12px}
+.rec li{position:relative;padding-left:22px}
+.rec li::before{content:"";position:absolute;left:0;top:.8em;width:12px;border-top:1px solid var(--mute)}
+.rec li b{font-weight:650}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--tint)}
+.gal .tall img{object-position:50% 70%}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.45}
+.gnote{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:520px){.gal{grid-template-columns:minmax(0,1fr)}}
+.apply{align-self:start;position:sticky;top:168px;background:var(--tint);padding:24px 24px 8px}
+.apply h3{font-size:20px;margin-bottom:6px}
+.apply > p{font-size:14px;color:var(--mute);margin-bottom:10px}
+.apply dl{margin:0}
+.apply dt{font-weight:650;color:var(--acc);font-size:15px;padding-top:14px;border-top:1px solid var(--rule)}
+.apply dd{margin:4px 0 16px;font-size:15px;line-height:1.55}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.apply{position:static}}
 </style>
-  <aside class="side" aria-label="최근 변경">
-    <h2>최근 변경</h2>
-    <p>매일 수집할 때 신규 발의와 단계 변경이 자동으로 쌓입니다.</p>
-    <ul class="chg" id="chg"></ul>
-    <div class="next">
-      <b>연결 예정</b>
+
+  <div role="tabpanel" id="amorepacific" aria-labelledby="t-amorepacific">
+    <div class="cover">
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <defs>
+          <pattern id="fin" width="7" height="10" patternUnits="userSpaceOnUse"><path d="M3.5 0V10" stroke="currentColor" stroke-width="1.1"/></pattern>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M0 404H1200"/>
+          <rect x="560" y="40" width="460" height="364" fill="url(#fin)"/>
+          <rect x="560" y="40" width="460" height="364"/>
+          <path d="M560 52H1020"/>
+          <rect x="618" y="118" width="120" height="92" fill="var(--tint)"/>
+          <rect x="836" y="200" width="134" height="96" fill="var(--tint)"/>
+          <rect x="690" y="262" width="96" height="70" fill="var(--tint)"/>
+          <g><circle cx="650" cy="188" r="16"/><circle cx="676" cy="180" r="20"/><circle cx="706" cy="190" r="14"/><path d="M676 200v10M650 204v6M706 204v6"/></g>
+          <g><circle cx="870" cy="274" r="18"/><circle cx="904" cy="266" r="22"/><circle cx="940" cy="276" r="16"/><path d="M904 288v8M870 292v4M940 292v4"/></g>
+          <g><circle cx="722" cy="316" r="12"/><circle cx="748" cy="312" r="14"/><path d="M748 326v6"/></g>
+          <rect x="560" y="352" width="460" height="52" fill="var(--tint)"/>
+          <path d="M560 352H1020M600 352v52M660 352v52M720 352v52M780 352v52M840 352v52M900 352v52M960 352v52"/>
+          <path d="M1060 404V330h110v74M1060 346h110M1060 362h110M1060 378h110"/>
+        </g>
+      </svg>
+      <div class="wrap">
+        <h2><span class="en">Amorepacific</span><span class="ko">아모레퍼시픽</span></h2>
+        <p class="meta"><span class="en">Senior Manager, Safety &amp; Health Strategy Team · HQ, Seoul · Mar 2022 – present</span><span class="ko">차장 · 안전보건센터 안전보건전략팀 · 서울 용산 본사 · 2022.03 – 현재</span></p>
+        <p class="sum"><span class="en">Company-wide EHS strategy, regulation and systems for plants, labs, offices and stores in Korea and 17 countries.</span><span class="ko">국내와 해외 17개국의 공장·실험실·사무실·매장을 대상으로 안전보건 전략, 법규 대응, 시스템을 맡고 있습니다.</span></p>
+      </div>
+    </div>
+    <div class="wrap split">
+      <div class="rec">
+        <section>
+          <h3><span class="en">Regulatory change and compliance</span><span class="ko">법규 변화 대응·컴플라이언스</span></h3>
+          <ul>
+            <li><span class="en"><b>AI regulatory monitoring</b> of about 80 laws and 2,000 regulations in Korea, the US and China, with impact analysis and a weekly report to each site and subsidiary.</span><span class="ko"><b>AI 규제 모니터링</b>: 한·미·중 약 80개 법, 2,000개 법령 변경 감지, 자사 영향도 분석 및 사업장·법인별 주간 리포트.</span></li>
+            <li><span class="en">Safety, health, fire and emergency rules analysed for <b>17 countries</b> (e.g. China 846, US 1,231, Canada 101 provisions).</span><span class="ko"><b>17개국</b> 안전·보건·소방·비상대응 규제 분석 (중국 846개, 미국 1,231개, 캐나다 101개 등).</span></li>
+            <li><span class="en"><b>Serious Accidents Punishment Act</b>: semiannual review of 24 laws (365 items) at the main plant; a live checklist on 24 laws; 90% of 30 management-responsibility items scored automatically.</span><span class="ko"><b>중대재해처벌법</b>: 대표사업장 반기별 24개 법·365개 항목 이행 진단, 24개 법 기반 실시간 체크리스트, 관리·총괄책임자 평가 30개 항목 90% 자동평가.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3><span class="en">Global governance and retail</span><span class="ko">해외 거버넌스·리테일</span><span class="when"><span class="en">from 2025</span><span class="ko">2025~</span></span></h3>
+          <ul>
+            <li><span class="en"><b>HQ-to-subsidiary EHS governance</b> set up on the CEO's mandate: named owners, one reporting channel, clear roles; compliance reviews and training in six focus countries (US, Canada, China, UK, Japan, Singapore).</span><span class="ko">대표이사 지시로 <b>본사↔법인 안전보건 거버넌스</b> 수립: 담당자 지정, 소통 채널 일원화, R&amp;R. 중점 6개국(미국·캐나다·중국·영국·일본·싱가포르) 진단·교육.</span></li>
+            <li><span class="en"><b>Retail store audits</b> in the US, China and Singapore (2025) covering safety, health, fire, electrical and emergency response; all <b>136 findings closed</b> with the subsidiaries by May 2026.</span><span class="ko">미국·중국·싱가포르 <b>리테일 매장 진단</b>(2025): 안전·보건·소방·전기·비상대응. 법인과 함께 2026년 5월 <b>개선사항 136건 전량 완료</b>.</span></li>
+            <li><span class="en"><b>Customer incident reporting system</b>: Legal, PR and Internal Control alerted at once; incident details and insurance claim status tracked in real time.</span><span class="ko"><b>고객 사고 보고 시스템</b> 구축: 법무·홍보·내부통제에 즉시 전파, 사고 내용과 보험 처리 현황 실시간 F/up.</span></li>
+            <li><span class="en"><b>Seongsu and Bukchon flagship stores</b>: annual inspections covering both serious industrial accidents (staff) and serious civil accidents (customers and the public).</span><span class="ko"><b>성수·북촌 플래그십 스토어</b> 연례 점검: 중대산업재해(직원)와 중대시민재해(고객·시민) 양쪽 관점.</span></li>
+            <li><span class="en"><b>US distribution warehouse</b>: 19 compliance risks from the 2025 HQ audit closed with the local team by July 2026; HQ-led high-risk work review for the racking expansion with an external consultant.</span><span class="ko"><b>미국 물류창고</b>: 2025년 본사 진단 법규 미준수 리스크 19건을 현지 실무자와 2026년 7월까지 개선 완료, 랙 증설 공사 고위험작업 진단을 외부 컨설팅사와 본사 주도로 추진.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3><span class="en">On site</span><span class="ko">현장 사진</span></h3>
+          <div class="gal">
+            <figure><img src="img/store-2.jpg" width="1600" height="901" loading="lazy" alt="Store audit at a Sulwhasoo counter with the store team"><figcaption><span class="en">Store audit with the store team, Sulwhasoo, Singapore</span><span class="ko">설화수 매장 점검(싱가포르), 매장 직원과 현장 확인</span></figcaption></figure>
+            <figure><img src="img/store-1.jpg" width="1150" height="901" loading="lazy" alt="Audit team in front of an Innisfree store"><figcaption><span class="en">Store audit, Innisfree</span><span class="ko">이니스프리 매장 점검</span></figcaption></figure>
+            <figure><img src="img/warehouse.jpg" width="1600" height="901" loading="lazy" alt="Team reviewing warehouse video footage in a meeting room"><figcaption><span class="en">Reviewing warehouse footage with the US team</span><span class="ko">미국 법인과 물류창고 영상 검토</span></figcaption></figure>
+            <figure class="tall"><img src="img/stockroom.jpg" width="901" height="1600" loading="lazy" alt="Two people checking the ceiling of a stockroom lined with shelves and boxes"><figcaption><span class="en">Stockroom check: sprinkler clearance and shelf load limits</span><span class="ko">창고 점검: 스프링클러 이격, 선반 하중 표시</span></figcaption></figure>
+          </div>
+          <p class="gnote"><span class="en">Other people's faces are blurred.</span><span class="ko">다른 분들의 얼굴은 흐림 처리했습니다.</span></p>
+        </section>
+        <section>
+          <h3><span class="en">EHS IT and AI</span><span class="ko">안전보건 IT·AI</span></h3>
+          <ul>
+            <li><span class="en"><b>Tablet permit-to-work</b>: permit workload halved while high-risk contractor jobs rose 170% in three years; non-compliant work blocked up front; one-tap emergency report. Patent pending (KR 10-2025-0114031).</span><span class="ko"><b>태블릿 작업허가 시스템</b>: 협력사 위험작업 3년간 170% 증가에도 작업관리 업무 50% 저감, 규제 위반 사전 차단, 원클릭 비상신고. 특허출원 10-2025-0114031.</span></li>
+            <li><span class="en"><b>Generative-AI risk assessment</b> for 500 tasks; AI toolbox-talk platform with voice summaries.</span><span class="ko"><b>생성형 AI 위험성평가</b> 500개 작업, 음성 AI 요약 기반 TBM 교육 플랫폼.</span></li>
+            <li><span class="en"><b>EHS platform</b> with 20 compliance menus and 27,000+ visits a year; digitised EHS tasks up from 8 to 18. Every build run as PM directly with developers, from servers to testing.</span><span class="ko"><b>안전보건 IT시스템</b>: 20개 법규준수 메뉴, 연 27,000회↑ 방문, 디지털 항목 8개→18개. PI 담당자 없이 PM으로 서버 구축부터 테스트까지 직접 수행.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3><span class="en">Sites, labs and contractors</span><span class="ko">사업장·실험실·협력사</span></h3>
+          <ul>
+            <li><span class="en"><b>Osan Beauty Park</b> (main plant), safety lead: accidents down 10% a year for five years, minor incidents held to about three a year, 97% on the statutory review, LOTO introduced.</span><span class="ko"><b>오산 뷰티파크</b>(메인 공장) 안전 담당: 최근 5년 연 사고 감소율 10%, 연 3건 이하 경미 사고 유지, 법령 진단 97% 준수, LOTO 도입.</span></li>
+            <li><span class="en"><b>Analysis-centre gas room</b>: redesign to fixed auto-changeover gas lines with needle valves and clear supplier responsibility for cylinder changes (in progress).</span><span class="ko"><b>분석센터 가스실 개선</b>: 고정식 오토체인지 가스라인, 니들밸브 적용, 용기 교체·밸브 개폐 책임 일원화 (진행 중).</span></li>
+            <li><span class="en"><b>Osulloc Farm</b>: plant demolition with no accidents or violations; new plant start-up and on-site support.</span><span class="ko"><b>오설록 농장</b>: 진천 공장 철거·해체 무사고·무위반, 신공장 Set-up 및 상주 지원.</span></li>
+            <li><span class="en"><b>Contractors</b>: 13 key and 10 small contractors reviewed and supported; safety clauses rewritten in 23 leased-equipment contracts; supply-chain subcontracting review with a labour law firm.</span><span class="ko"><b>협력사</b>: 주요 협력사 13개·50인 미만 10개 진단·지원, 임대설비 23개 계약 안전조항 개정, 노무법인과 SCM 하도급 준수 검토.</span></li>
+          </ul>
+        </section>
+      </div>
+      <aside class="apply">
+        <h3><span class="en">Where this applies</span><span class="ko">기여할 수 있는 분야</span></h3>
+        <p><span class="en">First draft.</span><span class="ko">1차 초안입니다.</span></p>
+        <dl>
+          <dt><span class="en">Planning</span><span class="ko">기획</span></dt>
+          <dd><span class="en">EHS governance that HQ and every site can follow: owners, roles, one reporting line, and evidence that holds up for leadership.</span><span class="ko">본사와 모든 사업장이 따를 수 있는 거버넌스: 담당자, R&amp;R, 단일 보고 체계, 경영진 책임을 뒷받침하는 증빙.</span></dd>
+          <dt><span class="en">Manufacturing and logistics</span><span class="ko">제조·물류</span></dt>
+          <dd><span class="en">Permit-to-work, LOTO and contractor control on a cosmetics plant; racking and forklift risk in warehouses, tracked to the last open item.</span><span class="ko">화장품 공장의 작업허가·LOTO·협력사 관리, 물류창고 랙·지게차 위험관리와 개선사항 끝까지 추적.</span></dd>
+          <dt><span class="en">Systems, IT and AI</span><span class="ko">시스템 IT·AI</span></dt>
+          <dd><span class="en">Scope, build and run EHS software as PM: regulation monitoring, AI risk assessment, digital permits, compliance scoring.</span><span class="ko">PM으로 안전보건 시스템 기획·구축·운영: 법규 모니터링, AI 위험성평가, 디지털 작업허가, 컴플라이언스 자동평가.</span></dd>
+          <dt><span class="en">HQ and retail stores</span><span class="ko">본사·리테일 매장</span></dt>
+          <dd><span class="en">Store audits across fire, electrical, health and emergency response; customer incident escalation to Legal, PR and Internal Control; public-safety duties in busy stores.</span><span class="ko">소방·전기·보건·비상대응 매장 진단, 고객 사고 시 법무·홍보·내부통제 즉시 전파, 다중이용 매장의 시민 안전 관리.</span></dd>
+          <dt><span class="en">Labs</span><span class="ko">실험실</span></dt>
+          <dd><span class="en">Compressed-gas and chemical safety in R&amp;D and analysis labs, from equipment changes to who opens which valve.</span><span class="ko">연구·분석 실험실의 고압가스·화학물질 안전: 설비 변경부터 밸브 조작 책임까지.</span></dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <div role="tabpanel" id="lg-display" aria-labelledby="t-lg-display" hidden>
+    <div class="cover">
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <defs>
+          <pattern id="band" width="10" height="12" patternUnits="userSpaceOnUse"><path d="M0 6H10" stroke="currentColor" stroke-width=".8"/></pattern>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M0 404H1200"/>
+          <rect x="520" y="196" width="660" height="208" fill="url(#band)"/>
+          <rect x="520" y="196" width="660" height="208"/>
+          <rect x="760" y="140" width="240" height="56" fill="var(--tint)"/>
+          <path d="M760 160H1000M760 178H1000"/>
+          <path d="M560 196v-18h60v18M650 196v-12h40v12M1040 196v-22h70v22"/>
+          <rect x="1110" y="70" width="14" height="126" fill="var(--tint)"/><rect x="1134" y="90" width="12" height="106" fill="var(--tint)"/><rect x="1086" y="104" width="10" height="92" fill="var(--tint)"/>
+          <path d="M1110 82h14M1134 100h12"/>
+          <rect x="520" y="330" width="660" height="10" fill="var(--tint)"/>
+          <path d="M600 340v64M680 340v64M760 340v64M840 340v64M920 340v64M1000 340v64M1080 340v64"/>
+          <path d="M330 404V250h130v154"/>
+          <path d="M330 270h130M330 290h130"/>
+          <path d="M470 300H520M470 312H520M480 300v104M506 312v92"/>
+          <g fill="var(--tint)"><rect x="350" y="318" width="36" height="86" rx="18"/><rect x="398" y="318" width="36" height="86" rx="18"/></g>
+          <path d="M150 404c10-30 30-40 50-40s40 10 50 40M90 404c8-22 22-30 36-30s28 8 36 30"/>
+        </g>
+      </svg>
+      <div class="wrap">
+        <h2><span class="en">LG Display</span><span class="ko">LG디스플레이</span></h2>
+        <p class="meta"><span class="en">Senior Specialist, Safety &amp; Health Management · Paju · Dec 2017 – Feb 2022</span><span class="ko">선임 · 안전환경담당 안전보건관리팀 · 경기 파주 · 2017.12 – 2022.02</span></p>
+        <p class="sum"><span class="en">Safety planning for the Paju display complex and nine overseas plants in China, Vietnam and Poland.</span><span class="ko">파주 디스플레이 단지와 중국·베트남·폴란드 해외 9개 법인의 안전 기획을 맡았습니다.</span></p>
+      </div>
+    </div>
+    <div class="wrap split">
+      <div class="rec">
+        <section>
+          <h3><span class="en">Paju complex</span><span class="ko">파주 단지</span><span class="when">2021 – 2022</span></h3>
+          <ul>
+            <li><span class="en">Appointed <b>statutory safety manager</b> for the Paju complex.</span><span class="ko">파주단지 <b>법정 안전관리자</b> 선임.</span></li>
+            <li><span class="en"><b>Contractor evaluation</b> rebuilt for the Serious Accidents Punishment Act with Kim &amp; Chang; qualified-contractor assessments and contractor councils.</span><span class="ko">김앤장과 중대재해처벌법 기반 <b>협력사 평가체계</b> 정비, 적격수급인 평가, 협력사 협의체 운영.</span></li>
+            <li><span class="en"><b>Stop-work authority</b> written into contractor contracts with no-retaliation and compensation terms.</span><span class="ko">협력사 <b>작업중지권</b> 활성화: 불이익 금지·금전적 보상 조항 계약 반영.</span></li>
+            <li><span class="en">Online training for about <b>2,000 people a year</b>: contractor safety staff, signallers, confined-space attendants and fire watchers.</span><span class="ko">안전전담인원·신호수·밀폐감시인·화재감시자 온라인 교육 <b>연 2,000명</b>.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3><span class="en">Overseas plants</span><span class="ko">해외 법인</span><span class="when">2017 – 2021</span></h3>
+          <ul>
+            <li><span class="en">EHS planning and audits for <b>nine plants</b>: China 7, Vietnam 1, Poland 1; <b>8–9 weeks a year</b> on site.</span><span class="ko"><b>9개 법인</b>(중국 7·베트남 1·폴란드 1) 안전 기획·점검, 매년 <b>8~9주</b> 현지 출장 진단.</span></li>
+            <li><span class="en"><b>Customer Supplier Responsibility audits</b> by Apple, Microsoft, Dell and Panasonic, with corrective actions followed through.</span><span class="ko">Apple·Microsoft·Dell·Panasonic <b>고객사 SR Audit</b> 대응 및 개선 F/up.</span></li>
+            <li><span class="en">Regulator inspections in China and Vietnam (MOLISA); ISO 45001 certification; LG Group audits.</span><span class="ko">중국 안전생산감독국·베트남 노동부(MOLISA) 점검 대응, ISO 45001 인증, LG그룹 Audit 대응.</span></li>
+            <li><span class="en">Monthly leader and practitioner councils; incident reviews for every plant.</span><span class="ko">월간 리더·실무자 협의체 운영, 법인 사고 심의.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3><span class="en">EHS IT systems</span><span class="ko">안전보건 IT 시스템</span><span class="when">2018 – 2019</span></h3>
+          <ul>
+            <li><span class="en"><b>13–14 projects a year</b>: permits, local exhaust ventilation and exposure monitoring, training, health checks.</span><span class="ko"><b>연 13~14개 프로젝트</b>: 작업허가, 국소배기·작업환경측정, 안전교육, 건강검진.</span></li>
+            <li><span class="en">Integrated EHS system set up in China (Guangzhou ×2, Nanjing, Yantai) and Vietnam.</span><span class="ko">중국(광저우 2·난징·연태)·베트남 법인 통합안전관리 시스템 Set-up 및 안정화.</span></li>
+            <li><span class="en">Expatriate health check, chemical management and emergency drill systems.</span><span class="ko">주재원 건강검진, 화학물질 관리, 비상훈련 시스템 구축.</span></li>
+          </ul>
+        </section>
+      </div>
+      <aside class="apply">
+        <h3><span class="en">Where this applies</span><span class="ko">기여할 수 있는 분야</span></h3>
+        <p><span class="en">First draft.</span><span class="ko">1차 초안입니다.</span></p>
+        <dl>
+          <dt><span class="en">Planning</span><span class="ko">기획</span></dt>
+          <dd><span class="en">Running one EHS programme across plants in four countries through councils, audits and incident reviews.</span><span class="ko">4개국 사업장을 협의체·점검·사고 심의로 하나의 안전보건 프로그램으로 운영.</span></dd>
+          <dt><span class="en">Manufacturing and logistics</span><span class="ko">제조·물류</span></dt>
+          <dd><span class="en">High-hazard fab work: chemicals, confined space, hot work and contractors under an ISO 45001 system.</span><span class="ko">고위험 Fab 작업: 화학물질, 밀폐공간, 화기작업, 협력사를 ISO 45001 체계로 관리.</span></dd>
+          <dt><span class="en">Systems, IT and AI</span><span class="ko">시스템 IT·AI</span></dt>
+          <dd><span class="en">Rolling out one EHS system across countries and languages, from permits to health records.</span><span class="ko">작업허가부터 건강기록까지 하나의 시스템을 여러 국가·언어로 전개.</span></dd>
+          <dt><span class="en">HQ and retail stores</span><span class="ko">본사·리테일 매장</span></dt>
+          <dd><span class="en">Knows from the supplier side what global brands check in a responsibility audit.</span><span class="ko">글로벌 브랜드가 SR Audit에서 무엇을 확인하는지 공급사 입장에서 경험.</span></dd>
+          <dt><span class="en">Labs</span><span class="ko">실험실</span></dt>
+          <dd><span class="en">Chemical management, local exhaust ventilation and exposure monitoring carry straight into lab safety.</span><span class="ko">화학물질 관리, 국소배기, 작업환경측정 경험을 실험실 안전에 그대로 적용.</span></dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <div role="tabpanel" id="samsung-ct" aria-labelledby="t-samsung-ct" hidden>
+    <div class="cover">
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <defs>
+          <pattern id="band2" width="10" height="14" patternUnits="userSpaceOnUse"><path d="M0 7H10" stroke="currentColor" stroke-width=".8"/></pattern>
+          <pattern id="scaf" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0H22M0 0V22" stroke="currentColor" stroke-width=".9"/></pattern>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M0 404H1200"/>
+          <rect x="760" y="220" width="420" height="184" fill="url(#band2)"/>
+          <rect x="760" y="220" width="420" height="184"/>
+          <path d="M800 220v-14h50v14M1080 220v-18h60v18"/>
+          <rect x="560" y="250" width="176" height="154" fill="url(#scaf)"/>
+          <rect x="560" y="250" width="176" height="154"/>
+          <path d="M548 404V244M748 404V244M548 244H748"/>
+          <path d="M650 404V58M670 404V58M650 58H670"/>
+          <path d="M650 80l20 22M670 102l-20 22M650 124l20 22M670 146l-20 22M650 168l20 22M670 190l-20 22M650 212l20 22M670 234l-20 22M650 256l20 22M670 278l-20 22M650 300l20 22M670 322l-20 22M650 344l20 22M670 366l-20 22"/>
+          <path d="M460 58H1010M460 72H1010M460 58v14M1010 58v14"/>
+          <path d="M470 58l16 14M502 58l16 14M534 58l16 14M566 58l16 14M598 58l16 14M690 58l16 14M722 58l16 14M754 58l16 14M786 58l16 14M818 58l16 14M850 58l16 14M882 58l16 14M914 58l16 14M946 58l16 14M978 58l16 14"/>
+          <path d="M660 58V20M660 20L460 58M660 20L1010 58"/>
+          <rect x="470" y="72" width="40" height="30" fill="var(--tint)"/>
+          <path d="M900 72v120M890 192h20v10h-20z"/>
+          <path d="M0 404c80-6 140-30 210-30s120 18 170 30"/>
+          <rect x="250" y="344" width="80" height="34" rx="4" fill="var(--tint)"/>
+          <rect x="262" y="326" width="40" height="22" fill="var(--tint)"/>
+          <rect x="240" y="378" width="100" height="16" rx="8"/>
+          <path d="M320 352l46-40 36 34"/>
+          <path d="M402 346l14 20-24 4z"/>
+        </g>
+      </svg>
+      <div class="wrap">
+        <h2><span class="en">Samsung C&amp;T</span><span class="ko">삼성물산</span></h2>
+        <p class="meta"><span class="en">Safety Engineer, Engineering &amp; Construction · Cheonan–Asan · Feb 2015 – Dec 2016</span><span class="ko">사원 · 건설부문 안전팀 · 천안·아산 · 2015.02 – 2016.12</span></p>
+        <p class="sum"><span class="en">Site safety at Samsung Display's Asan complex: round-the-clock civil works and a new industrial estate.</span><span class="ko">삼성디스플레이 아산 단지의 24시간 토목공사와 산업단지 조성 현장 안전관리를 맡았습니다.</span></p>
+      </div>
+    </div>
+    <div class="wrap split">
+      <div class="rec">
+        <section>
+          <h3><span class="en">Storm-drain pollution barrier, Samsung Display</span><span class="ko">삼성디스플레이 우수로 오염시설 차단공사</span><span class="when">2015.06 – 2016.06</span></h3>
+          <ul>
+            <li><span class="en"><b>891,569 man-hours with zero accidents.</b></span><span class="ko"><b>891,569인시 무재해 달성.</b></span></li>
+            <li><span class="en">About <b>300 workers a day</b> across 12 sites, 24 hours a day on two shifts.</span><span class="ko">일평균 <b>300명</b> 출역, 12개 현장, 24시간 2교대 주·야간 안전관리.</span></li>
+            <li><span class="en">Pipe jacking, rock excavation, 31 m+ system scaffolding, panel works and fusion welding.</span><span class="ko">강관 압입, 암반 굴착, 31m↑ 시스템 비계, SK 판넬, 융착 등 공법별 안전관리.</span></li>
+            <li><span class="en">Client and 12 contractors coordinated; a six-person safety patrol managed.</span><span class="ko">발주처·협력사 12개사 이슈 대응, 직고용 안전감시단 6명 운영.</span></li>
+            <li><span class="en">Annual plan, risk assessments, heavy equipment checks, emergency drills and worker health care.</span><span class="ko">연간계획, 위험성평가, 중장비 점검, 비상대응훈련, 작업자 건강관리.</span></li>
+            <li><span class="en">Classroom training for about <b>1,700</b> confined-space attendants, fire watchers and signallers; a monthly safety culture day.</span><span class="ko">밀폐·화기감시자·유도자 약 <b>1,700명</b> 교육, 매월 안전문화의 날 운영.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3><span class="en">Tangjeong industrial estate earthworks</span><span class="ko">탕정 제2지방산업단지 조성</span><span class="when">2015.11 – 2016.06</span></h3>
+          <ul>
+            <li><span class="en">Monthly checks on 10 excavators, 6 dump trucks and a 100-ton D11R dozer.</span><span class="ko">굴삭기 10대, 덤프트럭 6대, 불도저 D11R(100t) 매월 정기 점검.</span></li>
+            <li><span class="en">Environmental agency inspections: dust, sediment ponds, waste.</span><span class="ko">환경청 점검 대응: 비산먼지, 침사지, 폐기물.</span></li>
+          </ul>
+        </section>
+      </div>
+      <aside class="apply">
+        <h3><span class="en">Where this applies</span><span class="ko">기여할 수 있는 분야</span></h3>
+        <p><span class="en">First draft.</span><span class="ko">1차 초안입니다.</span></p>
+        <dl>
+          <dt><span class="en">Planning</span><span class="ko">기획</span></dt>
+          <dd><span class="en">Annual safety plans and monthly safety-culture programmes for a project with many sites and contractors.</span><span class="ko">다수 현장·협력사 프로젝트의 연간 안전계획과 월간 안전문화 프로그램 운영.</span></dd>
+          <dt><span class="en">Manufacturing and logistics</span><span class="ko">제조·물류</span></dt>
+          <dd><span class="en">Heavy equipment, traffic control and signallers, the same disciplines a busy yard or forklift route needs.</span><span class="ko">중장비·차량 동선·신호수 관리 경험을 물류 야드와 지게차 동선 관리에 적용.</span></dd>
+          <dt><span class="en">HQ and retail stores</span><span class="ko">본사·리테일 매장</span></dt>
+          <dd><span class="en">Store openings and remodels: scaffolding, hot work and night work by contractors, kept safe around the public.</span><span class="ko">매장 오픈·리모델링 공사: 협력사 비계·화기·야간작업을 고객 동선과 분리해 관리.</span></dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{border-top:1px solid var(--ink);margin-top:clamp(24px,4vw,48px)}
+.end .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-block:clamp(32px,4vw,56px)}
+.end h3{font-size:20px;margin-bottom:14px}
+.end ul{list-style:none;padding:0;display:grid;gap:12px}
+.end li span{display:block}
+.end li small{display:block;color:var(--mute);font-size:14px}
+.end a{color:var(--acc);font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere}
+.end .blank{color:var(--mute)}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:20px}
+@media(max-width:820px){.end .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+#tracker{border-top:1px solid var(--ink);margin-top:clamp(24px,4vw,48px);padding-block:clamp(36px,5vw,64px)}
+#tracker .th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:24px}
+#tracker h2{font-size:clamp(30px,4vw,44px)}
+#tracker .th p{color:var(--mute);margin-top:10px;max-width:40em}
+#tracker .src{font-size:14px;color:var(--mute);text-align:right}
+#tracker .src b{display:block;color:var(--ink);font-weight:600}
+#tracker .smp{display:inline-block;font-size:12px;border:1px dashed var(--rule);padding:0 6px;margin-left:6px;color:var(--mute)}
+#tracker .funnel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:end;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+#tracker .funnel div{display:grid;gap:6px}
+#tracker .funnel i{display:block;background:var(--acc);min-height:3px}
+#tracker .funnel i.z{background:var(--rule)}
+#tracker .funnel span{font-size:13px;color:var(--mute);line-height:1.3}
+#tracker .funnel b{font-family:var(--serif);font-weight:400;font-size:22px}
+#tracker .tm{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);padding-top:24px}
+#tracker .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}
+#tracker .chips{display:flex;flex-wrap:wrap;gap:6px}
+#tracker .chip{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px;min-height:36px;cursor:pointer}
+#tracker .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+#tracker .chip:disabled{color:var(--mute);cursor:default;border-style:dashed}
+#tracker .chip:focus-visible,#lt-q:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#lt-q{font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;min-height:40px;flex:1 1 200px;background:transparent;color:var(--ink)}
+#tracker .count{font-size:14px;color:var(--mute);margin:14px 0 6px}
+#tracker .tog{margin-left:12px;color:var(--ink);cursor:pointer;white-space:nowrap}
+#tracker .tog input{width:16px;height:16px;vertical-align:-3px;accent-color:var(--acc)}
+#tracker .bill{padding:20px 0;border-top:1px solid var(--rule)}
+#tracker .bill h3{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:650;font-size:17px;line-height:1.4}
+#tracker .bill .sub{font-size:14px;color:var(--mute);margin-top:4px}
+#tracker .new{display:inline-block;font-size:12px;font-weight:700;color:var(--hot);border:1px solid currentColor;padding:0 6px;margin-left:6px;vertical-align:2px}
+#tracker .res{display:inline-block;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--rule);padding:0 6px;margin-left:6px;vertical-align:2px}
+#tracker .res.ok{color:var(--acc);border-color:currentColor}
+#tracker .steps{list-style:none;padding:0;margin:14px 0 8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#tracker .steps li{position:relative;padding-top:16px;font-size:12.5px;color:var(--mute);line-height:1.35}
+#tracker .steps li::before{content:"";position:absolute;top:4px;left:0;right:0;border-top:2px solid var(--rule)}
+#tracker .steps li::after{content:"";position:absolute;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--rule)}
+#tracker .steps li.on{color:var(--ink)}
+#tracker .steps li.on::before{border-color:var(--acc)}
+#tracker .steps li.on::after{background:var(--acc);border-color:var(--acc)}
+#tracker .steps li.now::after{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+#tracker .steps li.now b{color:var(--acc)}
+#tracker .steps b{display:block;font-weight:600}
+#tracker .bill a{font-size:14px;color:var(--acc);font-weight:600;text-underline-offset:4px}
+#tracker .more{font:inherit;font-size:15px;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+#tracker .empty{padding:28px 0;color:var(--mute);border-top:1px solid var(--rule)}
+#tracker .side{align-self:start;position:sticky;top:76px}
+#tracker .side h3{font-size:20px;padding-top:14px;border-top:1px solid var(--ink);margin-bottom:6px}
+#tracker .side > p{font-size:14px;color:var(--mute);margin-bottom:12px}
+#tracker .chg{list-style:none;padding:0;margin:0}
+#tracker .chg li{padding:12px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.5}
+#tracker .chg time{color:var(--mute);font-size:13px;display:block}
+#tracker .chg b{font-weight:650}
+#tracker .chg .t{color:var(--hot);font-weight:700;margin-right:6px}
+#tracker .chg .empty{border:0;padding:8px 0}
+@media(max-width:900px){#tracker .tm{grid-template-columns:minmax(0,1fr)}#tracker .side{position:static}#tracker .src{text-align:left}}
+@media(max-width:560px){#tracker .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}#tracker .funnel span{font-size:12px}}
+</style>
+<section id="tracker" aria-labelledby="lt-title">
+  <div class="wrap">
+    <div class="th">
+      <div>
+        <h2 id="lt-title"><span class="en">Law tracker</span><span class="ko">법령 트래킹</span></h2>
+        <p><span class="en">A personal project: safety and health bills in Korea's National Assembly, collected every morning and shown by stage, from proposal to plenary vote. Bill data is in Korean.</span><span class="ko">개인 프로젝트로 운영하는 트래커입니다. 국회에 발의된 안전보건 관계 법률안을 매일 아침 수집해 발의부터 본회의까지 진행 단계를 보여줍니다.</span></p>
+      </div>
+      <p class="src"><b id="lt-upd">–</b><span class="en">data as of · Open National Assembly API</span><span class="ko">데이터 기준 시각 · 출처 열린국회정보</span></p>
+    </div>
+    <div class="funnel" id="lt-funnel" aria-label="단계별 법안 수"></div>
+    <div class="tm">
+      <div>
+        <div class="bar">
+          <div class="chips" id="lt-laws" role="group" aria-label="법률"></div>
+          <input id="lt-q" type="search" placeholder="법안명·의안번호·발의자 검색" aria-label="검색">
+        </div>
+        <div class="chips" id="lt-stg" role="group" aria-label="진행 단계"></div>
+        <p class="count" id="lt-count"></p>
+        <div id="lt-list"></div>
+      </div>
+      <aside class="side">
+        <h3><span class="en">Recent changes</span><span class="ko">최근 변경</span></h3>
+        <p><span class="en">New bills and stage changes found by the daily run.</span><span class="ko">매일 수집할 때 찾은 신규 발의와 단계 변경입니다.</span></p>
+        <ul class="chg" id="lt-chg"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="end" id="contact">
+  <div class="wrap">
+    <div>
+      <h3><span class="en">Credentials</span><span class="ko">자격</span></h3>
       <ul>
-        <li>정부 입법예고·행정예고 (국민참여입법센터, 승인 대기)</li>
-        <li>공포·시행 법령과 신구조문 비교 (국가법령정보)</li>
-        <li>법안별 개정 요지 AI 요약</li>
+        <li><span class="en">Engineer, Industrial Safety</span><span class="ko">산업안전기사</span><small><span class="en">HRD Korea · 2011</span><span class="ko">한국산업인력공단 · 2011.07</span></small></li>
+        <li><span class="en">OHSAS 18001 Auditor</span><span class="ko">OHSAS 18001 국제심사원</span><small>Lloyd's Register · 2015</small></li>
       </ul>
     </div>
-  </aside>
-</div>
+    <div>
+      <h3><span class="en">Languages</span><span class="ko">외국어</span></h3>
+      <ul>
+        <li><span class="en">Korean, native</span><span class="ko">한국어 (모국어)</span></li>
+        <li><span class="en">English, working</span><span class="ko">영어 (업무 사용)</span><small><span class="en">OPIc IH · used daily with overseas subsidiaries</span><span class="ko">OPIc IH · 해외 법인과 상시 업무</span></small></li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="en">Contact</span><span class="ko">연락처</span></h3>
+      <ul>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/teddylee87" target="_blank" rel="noopener">linkedin.com/in/teddylee87</a></li>
+        <li><span>Email</span><small class="blank"><span class="en">to be added</span><span class="ko">입력 예정</span></small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span class="en">Taehyun (Ted) Lee · updated December 2026</span><span class="ko">이태현 · 2026년 12월 업데이트</span></div></footer>
 
-<style>
-footer{border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
-footer .wrap{padding-block:18px}
-</style>
-<footer><div class="wrap">법안 정보의 원문은 국회 의안정보시스템 기준입니다. 이 화면은 추적용 요약이며 법적 판단의 근거로 쓰지 마세요.</div></footer>
+<script>
+{
+  const root=document.documentElement;
+  const be=document.getElementById('b-en'),bk=document.getElementById('b-ko');
+  const setLang=l=>{root.dataset.lang=l;root.lang=l;be.setAttribute('aria-pressed',l==='en');bk.setAttribute('aria-pressed',l==='ko');try{localStorage.setItem('lang',l)}catch(e){}};
+  be.addEventListener('click',()=>setLang('en'));
+  bk.addEventListener('click',()=>setLang('ko'));
+  let l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
+  setLang(l);
 
-<script id="seed" type="application/json">null</script>
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  const ids=tabs.map(t=>t.getAttribute('aria-controls'));
+  const show=(id,focus)=>{
+    if(!ids.includes(id))id='amorepacific';
+    tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()});
+  };
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>{const id=t.getAttribute('aria-controls');show(id);history.replaceState(null,'','#'+id);document.getElementById('career').scrollIntoView({block:'start'})});
+    t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const n=tabs[(i+d+tabs.length)%tabs.length];show(n.getAttribute('aria-controls'),true);history.replaceState(null,'','#'+n.getAttribute('aria-controls'))});
+  });
+  const fromHash=()=>{const h=location.hash.slice(1);if(ids.includes(h))show(h)};
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+}
+</script>
+<script id="lt-seed" type="application/json">{"updated": "2026-12-19 02:14 KST", "source": "열린국회정보 Open API (국회의원 발의법률안)", "keywords": ["중대재해", "산업안전보건법", "산업재해보상보험법", "화학물질관리법", "화학물질의 등록", "위험물안전관리법", "소방시설", "화재의 예방", "전기안전관리법", "고압가스"], "bills": [{"id": "PRC_E3FBB92DDA5641DDA9E9701FB1834A", "no": "2223549", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "서왕진의원 등 10인", "committee": "법제사법위원회", "dates": {"발의": "2026-12-04", "위원회 회부": "2026-12-07", "위원회 상정": null, "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 회부", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E3FBB92DDA5641DDA9E9701FB1834A&ageFrom=22&ageTo=22"}, {"id": "PRC_G2H6F0G2N1P1N1N4L4M8L4S4T6R6S3", "no": "2217035", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "김은혜의원 등 21인", "committee": "법제사법위원회", "dates": {"발의": "2026-02-25", "위원회 회부": "2026-02-26", "위원회 상정": "2026-11-18", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H6F0G2N1P1N1N4L4M8L4S4T6R6S3&ageFrom=22&ageTo=22"}, {"id": "PRC_C2D6B0A1A1I2I1H0I1G0G4F3N2N2L3", "no": "2216807", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "조정훈의원 등 10인", "committee": "법제사법위원회", "dates": {"발의": "2026-02-12", "위원회 회부": "2026-02-13", "위원회 상정": "2026-11-18", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C2D6B0A1A1I2I1H0I1G0G4F3N2N2L3&ageFrom=22&ageTo=22"}, {"id": "PRC_I2Q5Q1P2P2N2O0N9U4V5T3U1S6T2R1", "no": "2216755", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "정춘생의원 등 16인", "committee": "법제사법위원회", "dates": {"발의": "2026-02-11", "위원회 회부": "2026-02-12", "위원회 상정": "2026-11-18", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2Q5Q1P2P2N2O0N9U4V5T3U1S6T2R1&ageFrom=22&ageTo=22"}, {"id": "PRC_O2W5T0S9B0A3X1F6E5B9A0Z1I4F5E2", "no": "2212746", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "박홍배의원 등 12인", "committee": "법제사법위원회", "dates": {"발의": "2025-09-05", "위원회 회부": "2025-09-08", "위원회 상정": "2026-07-27", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2W5T0S9B0A3X1F6E5B9A0Z1I4F5E2&ageFrom=22&ageTo=22"}, {"id": "PRC_Q2P6B0X7V0U1T1T3C2A0Z3X4Y5G0F6", "no": "2219829", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "김남근의원 등 16인", "committee": "법제사법위원회", "dates": {"발의": "2026-07-08", "위원회 회부": "2026-07-09", "위원회 상정": null, "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 회부", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2P6B0X7V0U1T1T3C2A0Z3X4Y5G0F6&ageFrom=22&ageTo=22"}, {"id": "PRC_U2S5T0B5C0A7B1Z7Z2X6G5G2E5F3D1", "no": "2211619", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "김주영의원 등 10인", "committee": "법제사법위원회", "dates": {"발의": "2025-07-22", "위원회 회부": "2025-07-23", "위원회 상정": "2026-07-08", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2S5T0B5C0A7B1Z7Z2X6G5G2E5F3D1&ageFrom=22&ageTo=22"}, {"id": "PRC_Z2Y5W0X6E2F5E1E5D1B1B4X8Y7W6X6", "no": "2211142", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "민형배의원 등 12인", "committee": "법제사법위원회", "dates": {"발의": "2025-06-27", "위원회 회부": "2025-06-30", "위원회 상정": "2026-07-08", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Z2Y5W0X6E2F5E1E5D1B1B4X8Y7W6X6&ageFrom=22&ageTo=22"}, {"id": "PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9", "no": "2218054", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "김정재의원 등 10인", "committee": "법제사법위원회", "dates": {"발의": "2026-04-02", "위원회 회부": "2026-04-03", "위원회 상정": null, "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 회부", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9&ageFrom=22&ageTo=22"}, {"id": "PRC_J2H5G0G3O0P7N1O0N1L1L0H3I9G3G4", "no": "2209031", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "구자근의원 등 12인", "committee": "법제사법위원회", "dates": {"발의": "2025-03-18", "위원회 회부": "2025-03-19", "위원회 상정": "2025-11-12", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2H5G0G3O0P7N1O0N1L1L0H3I9G3G4&ageFrom=22&ageTo=22"}, {"id": "PRC_T2S4S0R5N3L1K1L6K3S3Q2P9Q9O8M8", "no": "2203704", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "이학영의원 등 11인", "committee": "법제사법위원회", "dates": {"발의": "2024-09-05", "위원회 회부": "2024-09-06", "위원회 상정": "2024-12-06", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2S4S0R5N3L1K1L6K3S3Q2P9Q9O8M8&ageFrom=22&ageTo=22"}, {"id": "PRC_H2Y4P0M6U1R7A1D5B3R3P0B6Z0D2F0", "no": "2200549", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "임이자의원 등 108인", "committee": "법제사법위원회", "dates": {"발의": "2024-06-17", "위원회 회부": "2024-06-18", "위원회 상정": "2024-08-23", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2Y4P0M6U1R7A1D5B3R3P0B6Z0D2F0&ageFrom=22&ageTo=22"}, {"id": "PRC_K2T4R0S6R0P3L0S9R4Q3R2P5X6V8U3", "no": "2200270", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "홍기원의원 등 15인", "committee": "법제사법위원회", "dates": {"발의": "2024-06-10", "위원회 회부": "2024-06-11", "위원회 상정": "2024-08-23", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2T4R0S6R0P3L0S9R4Q3R2P5X6V8U3&ageFrom=22&ageTo=22"}], "sample": true}</script>
 <script>
 {
   const STAGES=["발의","위원회 회부","위원회 상정","위원회 의결","법사위 체계·자구 심사","본회의"];
   const SHORT={"법사위 체계·자구 심사":"체계·자구 심사"};
+  const SC=["#9fc3c5","#6aa4a8","#0b5d63","#2f7f6d","#6f8f3c","#b4410f"];
   const LAWS=[["중대재해","중대재해처벌법"],["산업안전보건법","산업안전보건법"],["화학물질","화학물질 관련"],["위험물안전관리법","위험물안전관리법"],["소방시설","소방 관련"],["화재의 예방","소방 관련"],["전기안전관리법","전기안전관리법"],["고압가스","고압가스 관련"]];
   const lawOf=b=>{for(const [k,n] of LAWS) if((b.name||'').includes(k)) return n; return '기타'};
-  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $=id=>document.getElementById(id);
   const fmt=d=>d?d.slice(2).replaceAll('-','.'):'';
-  const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-
+  const day=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+  const st=b=>b.status||'진행 중', open=b=>st(b)==='진행 중', passed=b=>/가결/.test(st(b));
+  const latest=b=>Object.values(b.dates||{}).filter(Boolean).sort().at(-1);
   let data=null,changes=[],law='전체',stage='전체',q='',closed=false,limit=30;
-  const st=b=>b.status||'진행 중';
-  const open=b=>st(b)==='진행 중';
-  const passed=b=>/가결/.test(st(b));
-  const latest=b=>Object.values(b.dates).filter(Boolean).sort().at(-1);
+
+  function summary(){
+    const bills=data.bills, ref=day(data.updated.slice(0,10));
+    const hot=b=>{const l=latest(b);return l&&(ref-day(l))/864e5<=45};
+    const op=bills.filter(open);
+    $('lt-up').textContent=data.updated+(data.sample?' · 예시':'');
+    $('lt-open').textContent=op.length;
+    $('lt-hot').textContent=bills.filter(hot).length;
+    $('lt-pass').textContent=bills.filter(passed).length;
+    const per=STAGES.map(x=>op.filter(b=>b.stage===x).length),tot=Math.max(1,op.length);
+    $('lt-bar').innerHTML=per.map((n,i)=>n?`<i style="width:${n/tot*100}%;background:${SC[i]}"></i>`:'').join('');
+    $('lt-leg').innerHTML=per.map((n,i)=>n?`<span><i style="background:${SC[i]}"></i>${esc(SHORT[STAGES[i]]||STAGES[i])} ${n}</span>`:'').join('');
+    return hot;
+  }
 
   function render(){
-    const bills=data.bills;
-    const ref=day(data.updated.slice(0,10));
-    const hot=b=>{const l=latest(b);return l&&(ref-day(l))/864e5<=45};
-    $('updated').textContent=data.updated;
-    $('n-all').textContent=bills.filter(open).length;
-    $('n-hot').textContent=bills.filter(hot).length;
-    $('n-pass').textContent=bills.filter(passed).length;
-    const per=STAGES.map(s=>bills.filter(b=>open(b)&&b.stage===s).length),mx=Math.max(1,...per);
-    $('funnel').innerHTML=STAGES.map((s,i)=>`<div><b>${per[i]}</b><i class="${per[i]?'':'z'}" style="height:${Math.round(per[i]/mx*64)+3}px"></i><span>${esc(SHORT[s]||s)}</span></div>`).join('');
-
+    const bills=data.bills, hot=summary();
+    $('lt-upd').innerHTML=esc(data.updated)+(data.sample?'<span class="smp">예시 데이터</span>':'');
+    const per=STAGES.map(x=>bills.filter(b=>open(b)&&b.stage===x).length),mx=Math.max(1,...per);
+    $('lt-funnel').innerHTML=STAGES.map((x,i)=>`<div><b>${per[i]}</b><i class="${per[i]?'':'z'}" style="height:${Math.round(per[i]/mx*56)+3}px"></i><span>${esc(SHORT[x]||x)}</span></div>`).join('');
     const present=new Set(bills.map(lawOf));
-    $('laws').innerHTML=['전체',...new Set(LAWS.map(x=>x[1]))].map(n=>`<button class="chip" type="button" data-law="${esc(n)}" aria-pressed="${n===law}" ${n!=='전체'&&!present.has(n)?'disabled title="수집 후 표시"':''}>${esc(n)}</button>`).join('');
-    $('stg').innerHTML=['전체',...STAGES].map(s=>`<button class="chip" type="button" data-stage="${esc(s)}" aria-pressed="${s===stage}">${esc(SHORT[s]||s)}</button>`).join('');
-
+    $('lt-laws').innerHTML=['전체',...new Set(LAWS.map(x=>x[1]))].map(n=>`<button class="chip" type="button" data-law="${esc(n)}" aria-pressed="${n===law}" ${n!=='전체'&&!present.has(n)?'disabled':''}>${esc(n)}</button>`).join('');
+    $('lt-stg').innerHTML=['전체',...STAGES].map(x=>`<button class="chip" type="button" data-stage="${esc(x)}" aria-pressed="${x===stage}">${esc(SHORT[x]||x)}</button>`).join('');
     const qq=q.trim();
-    const list=bills.filter(b=>(closed||open(b))&&(law==='전체'||lawOf(b)===law)&&(stage==='전체'||b.stage===stage)&&(!qq||[b.name,b.no,b.proposer].join(' ').includes(qq)));
-    $('count').innerHTML=`${list.length}건 · 최근 진행 순 <label class="tog"><input type="checkbox" id="closed" ${closed?'checked':''}> 처리 끝난 법안 포함</label>`;
-    $('list').innerHTML=list.length?list.slice(0,limit).map(b=>{
+    const list=bills.filter(b=>(closed||open(b))&&(law==='전체'||lawOf(b)===law)&&(stage==='전체'||b.stage===stage)&&(!qq||[b.name,b.no,b.proposer].join(' ').includes(qq)))
+      .sort((a,b)=>(latest(b)||'').localeCompare(latest(a)||''));
+    $('lt-count').innerHTML=`${list.length}건 · 최근 진행 순 <label class="tog"><input type="checkbox" id="lt-closed" ${closed?'checked':''}> 처리 끝난 법안 포함</label>`;
+    $('lt-list').innerHTML=list.length?list.slice(0,limit).map(b=>{
       const at=STAGES.indexOf(b.stage);
-      return `<article class="bill">
-        <h3>${esc(b.name)}${hot(b)?'<span class="new">최근 진행</span>':''}${open(b)?'':`<span class="res ${passed(b)?'ok':''}">${esc(st(b))}</span>`}</h3>
+      return `<article class="bill"><h3>${esc(b.name)}${hot(b)?'<span class="new">최근 진행</span>':''}${open(b)?'':`<span class="res ${passed(b)?'ok':''}">${esc(st(b))}</span>`}</h3>
         <p class="sub">제${esc(b.no)}호 · ${esc(b.proposer)} · ${esc(b.committee||'소관위 미정')}</p>
-        <ol class="steps">${STAGES.map((s,i)=>`<li class="${i<=at?'on':''} ${i===at?'now':''}"><b>${esc(SHORT[s]||s)}</b>${fmt(b.dates[s])}</li>`).join('')}</ol>
-        ${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">국회 의안 정보 ↗</a>`:''}
-      </article>`}).join('')+(list.length>limit?`<button class="more" id="more" type="button">${Math.min(30,list.length-limit)}건 더 보기 (남은 ${list.length-limit}건)</button>`:''):'<p class="empty">조건에 맞는 법안이 없습니다.</p>';
-
-    const shown=changes.length?changes:EXAMPLE;
-    $('chg').innerHTML=shown.slice(0,12).map(c=>`<li><time>${esc(c.date)}</time><span class="t">${esc(c.type)}</span><b>${esc(c.name)}</b><br>${c.from?esc(c.from)+' → ':''}${esc(c.stage)}${c.example?'<span class="ex">예시</span>':''}</li>`).join('');
+        <ol class="steps">${STAGES.map((x,i)=>`<li class="${i<=at?'on':''} ${i===at?'now':''}"><b>${esc(SHORT[x]||x)}</b>${fmt(b.dates[x])}</li>`).join('')}</ol>
+        ${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">국회 의안 정보 ↗</a>`:''}</article>`}).join('')
+      +(list.length>limit?`<button class="more" id="lt-more" type="button">${Math.min(30,list.length-limit)}건 더 보기 (남은 ${list.length-limit}건)</button>`:'')
+      :'<p class="empty">조건에 맞는 법안이 없습니다.</p>';
+    $('lt-chg').innerHTML=changes.length?changes.slice(0,12).map(c=>`<li><time>${esc(c.date)}</time><span class="t">${esc(c.type)}</span><b>${esc(c.name)}</b><br>${c.from?esc(c.from)+' → ':''}${esc(c.stage)}</li>`).join('')
+      :'<li class="empty">아직 기록된 변경이 없습니다. 매일 수집이 이어지면 여기에 쌓입니다.</li>';
   }
-
-  const EXAMPLE=[
-    {date:'2026-12-07',type:'단계 변경',name:'중대재해 처벌 등에 관한 법률 일부개정법률안 (제2223549호)',from:'발의',stage:'위원회 회부',example:1},
-    {date:'2026-11-18',type:'단계 변경',name:'중대재해 처벌 등에 관한 법률 일부개정법률안 (제2217035호 외 2건)',from:'위원회 회부',stage:'위원회 상정',example:1}
-  ];
 
   document.addEventListener('click',e=>{
-    const l=e.target.closest('[data-law]'),s=e.target.closest('[data-stage]');
+    const l=e.target.closest('#tracker [data-law]'),g=e.target.closest('#tracker [data-stage]');
     if(l&&!l.disabled){law=l.dataset.law;limit=30;render()}
-    if(s){stage=s.dataset.stage;limit=30;render()}
-    if(e.target.id==='more'){limit+=30;render()}
+    if(g){stage=g.dataset.stage;limit=30;render()}
+    if(e.target.id==='lt-more'){limit+=30;render()}
   });
-  $('q').addEventListener('input',e=>{q=e.target.value;limit=30;render()});
-  document.addEventListener('change',e=>{if(e.target.id==='closed'){closed=e.target.checked;limit=30;render()}});
+  document.addEventListener('change',e=>{if(e.target.id==='lt-closed'){closed=e.target.checked;limit=30;render()}});
+  $('lt-q').addEventListener('input',e=>{q=e.target.value;limit=30;render()});
 
-  let seed=null;try{seed=JSON.parse($('seed').textContent)}catch(e){}
-  async function load(){
-    try{const r=await fetch('data/bills.json',{cache:'no-store'});if(r.ok)data=await r.json()}catch(e){}
-    try{const r=await fetch('data/changes.json',{cache:'no-store'});if(r.ok)changes=await r.json()}catch(e){}
-    if(!data)data=seed;
-    if(data)render();else $('list').innerHTML='<p class="empty">아직 수집된 데이터가 없습니다. 수집기를 한 번 실행해 주세요.</p>';
-  }
+  let seed=null;try{seed=JSON.parse($('lt-seed').textContent)}catch(e){}
   if(seed){data=seed;render()}
-  load();
+  (async()=>{
+    let fresh=null;
+    try{const r=await fetch('data/bills.json',{cache:'no-store'});if(r.ok)fresh=await r.json()}catch(e){}
+    try{const r=await fetch('data/changes.json',{cache:'no-store'});if(r.ok)changes=await r.json()}catch(e){}
+    if(fresh&&fresh.bills)data=fresh;
+    if(data)render();
+  })();
+}
+{
+  /* motion: cover line drawing, number count-up, reveal below the fold */
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cover svg').forEach(svg=>svg.querySelectorAll('path,rect,circle').forEach(el=>{if(el.getAttribute('fill')?.startsWith('url'))return;el.setAttribute('pathLength','1')}));
+  const play=panel=>{if(calm||!panel)return;const c=panel.querySelector('.cover'),sp=panel.querySelector('.split');[c,sp].forEach(x=>{if(!x)return;x.classList.remove('go');void x.offsetWidth;x.classList.add('go')})};
+  play(document.querySelector('[role=tabpanel]:not([hidden])'));
+  document.querySelectorAll('[role=tab]').forEach(t=>t.addEventListener('click',()=>play(document.getElementById(t.getAttribute('aria-controls')))));
+  window.addEventListener('hashchange',()=>play(document.querySelector('[role=tabpanel]:not([hidden])')));
+
+  if(!calm){
+    document.querySelectorAll('.figs b').forEach((b,i)=>{
+      const orig=b.textContent,nums=orig.match(/\d[\d,]*/g);if(!nums)return;
+      const t0=performance.now()+380+i*80,dur=1300;
+      const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-k,3);let j=0;
+        b.textContent=orig.replace(/\d[\d,]*/g,m=>{const n=+m.replaceAll(',',''),v=Math.round(n*e);return m.includes(',')?v.toLocaleString('en-US'):String(v)});
+        if(k<1)requestAnimationFrame(step);else b.textContent=orig};
+      requestAnimationFrame(step);
+    });
+    if('IntersectionObserver' in window){
+      const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+      document.querySelectorAll('.rec section,.apply,.gal figure,#tracker .th,#tracker .funnel,#tracker .tm,.end .wrap > div').forEach((el,i)=>{
+        if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');if(el.matches('.gal figure'))el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)}
+      });
+    }
+  }
 }
 </script>
 </body>
