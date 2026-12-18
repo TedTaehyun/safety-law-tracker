@@ -10,6 +10,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -43,10 +44,22 @@ def fetch(keyword, key, page=1, size=100, retries=3):
         "KEY": key, "Type": "json", "pIndex": page, "pSize": size,
         "AGE": AGE, "BILL_NAME": keyword,
     })
+    req = urllib.request.Request(f"{URL}?{q}", headers={
+        # 기본 "Python-urllib" 표시는 일부 공공기관 방화벽이 거부하므로 브라우저처럼 보낸다
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) safety-law-tracker",
+        "Accept": "application/json",
+    })
     for i in range(retries):
         try:
-            with urllib.request.urlopen(f"{URL}?{q}", timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
+        except urllib.error.HTTPError as e:
+            # 서버가 돌려준 오류 내용을 로그에 남긴다 (인증키는 가린다)
+            body = e.read().decode("utf-8", "replace")[:800].replace(key, "***")
+            print(f"  [{keyword}] HTTP {e.code} {e.reason}\n  서버 응답: {body or '(본문 없음)'}")
+            if e.code < 500 or i == retries - 1:  # 4xx는 재시도해도 같으므로 바로 중단
+                raise
+            time.sleep(5 * (i + 1))
         except Exception as e:  # 일시 오류는 잠시 후 재시도
             if i == retries - 1:
                 raise
