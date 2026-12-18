@@ -1,0 +1,174 @@
+"""안전보건 관련 국회 발의 법률안 수집기 (열린국회정보 Open API)
+
+매일 1회 실행해서 data/bills.json(현재 목록)과 data/changes.json(변경 이력)을 갱신한다.
+
+실행 방법
+  실제 수집 : ASSEMBLY_API_KEY=발급키 python collect_bills.py
+  시험 실행 : python collect_bills.py --sample 저장해둔_응답.json
+"""
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+KST = timezone(timedelta(hours=9))
+ENDPOINT = "nzmimeepazxkubdpn"  # 국회의원 발의법률안
+URL = f"https://open.assembly.go.kr/portal/openapi/{ENDPOINT}"
+AGE = 22  # 국회 대수
+
+# 법률안명에 이 단어가 들어간 법안을 모은다 (부분 일치). 필요하면 추가·삭제.
+KEYWORDS = [
+    "중대재해",
+    "산업안전보건법",
+    "산업재해보상보험법",
+    "화학물질관리법",
+    "화학물질의 등록",
+    "위험물안전관리법",
+    "소방시설",
+    "화재의 예방",
+    "전기안전관리법",
+    "고압가스",
+]
+
+DATA = Path(__file__).parent / "data"
+STAGES = ["발의", "위원회 회부", "위원회 상정", "위원회 의결", "법사위 체계·자구 심사", "본회의"]
+
+
+def fetch(keyword, key, page=1, size=100, retries=3):
+    q = urllib.parse.urlencode({
+        "KEY": key, "Type": "json", "pIndex": page, "pSize": size,
+        "AGE": AGE, "BILL_NAME": keyword,
+    })
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(f"{URL}?{q}", timeout=30) as r:
+                return json.load(r)
+        except Exception as e:  # 일시 오류는 잠시 후 재시도
+            if i == retries - 1:
+                raise
+            print(f"  재시도 {i + 1}: {e}")
+            time.sleep(5 * (i + 1))
+
+
+def rows_of(resp):
+    """응답에서 (전체 건수, 행 목록)을 꺼낸다. 데이터가 없으면 (0, [])."""
+    body = resp.get(ENDPOINT)
+    if not body:
+        return 0, []
+    head = body[0].get("head", [])
+    code = head[1]["RESULT"]["CODE"] if len(head) > 1 else ""
+    if code and code != "INFO-000":
+        raise RuntimeError(f"API 오류: {head[1]['RESULT']}")
+    total = head[0].get("list_total_count", 0) if head else 0
+    rows = body[1].get("row", []) if len(body) > 1 else []
+    return total, rows
+
+
+def stage_of(b):
+    """날짜 필드로 현재 진행 단계를 판정한다."""
+    if b.get("PROC_DT") or b.get("PROC_RESULT"):
+        return "본회의"
+    if b.get("LAW_SUBMIT_DT") or b.get("LAW_PRESENT_DT") or b.get("LAW_PROC_DT"):
+        return "법사위 체계·자구 심사"
+    if b.get("CMT_PROC_DT"):
+        return "위원회 의결"
+    if b.get("CMT_PRESENT_DT"):
+        return "위원회 상정"
+    if b.get("COMMITTEE_DT"):
+        return "위원회 회부"
+    return "발의"
+
+
+def normalize(b, keyword):
+    name = b.get("BILL_NAME") or ""
+    keyword = next((k for k in KEYWORDS if k in name), keyword)
+    return {
+        "id": b["BILL_ID"],
+        "no": b.get("BILL_NO"),
+        "name": b.get("BILL_NAME"),
+        "keyword": keyword,
+        "proposer": b.get("PROPOSER"),
+        "committee": b.get("COMMITTEE"),
+        "dates": {
+            "발의": b.get("PROPOSE_DT"),
+            "위원회 회부": b.get("COMMITTEE_DT"),
+            "위원회 상정": b.get("CMT_PRESENT_DT"),
+            "위원회 의결": b.get("CMT_PROC_DT"),
+            "법사위 체계·자구 심사": b.get("LAW_PROC_DT") or b.get("LAW_PRESENT_DT") or b.get("LAW_SUBMIT_DT"),
+            "본회의": b.get("PROC_DT"),
+        },
+        "result": b.get("PROC_RESULT") or b.get("CMT_PROC_RESULT_CD"),
+        "stage": stage_of(b),
+        "link": b.get("DETAIL_LINK"),
+    }
+
+
+def collect(key):
+    bills = {}
+    for kw in KEYWORDS:
+        page = 1
+        while True:
+            total, rows = rows_of(fetch(kw, key, page))
+            for b in rows:
+                bills.setdefault(b["BILL_ID"], normalize(b, kw))
+            print(f"  {kw}: {total}건 (페이지 {page})")
+            if page * 100 >= total or not rows:
+                break
+            page += 1
+            time.sleep(1)
+        time.sleep(1)
+    return list(bills.values())
+
+
+def diff(old, new, today):
+    """어제 목록과 비교해 신규 발의·단계 변경을 기록한다."""
+    prev = {b["id"]: b for b in old}
+    out = []
+    for b in new:
+        p = prev.get(b["id"])
+        if not p:
+            out.append({"date": today, "type": "신규", "id": b["id"], "name": b["name"], "stage": b["stage"]})
+        elif p["stage"] != b["stage"]:
+            out.append({"date": today, "type": "단계 변경", "id": b["id"], "name": b["name"],
+                        "from": p["stage"], "stage": b["stage"]})
+    return out
+
+
+def main():
+    now = datetime.now(KST)
+    today = now.strftime("%Y-%m-%d")
+    if "--sample" in sys.argv:
+        path = sys.argv[sys.argv.index("--sample") + 1]
+        _, rows = rows_of(json.loads(Path(path).read_text(encoding="utf-8")))
+        bills = [normalize(b, "시험") for b in rows]
+    else:
+        key = os.environ.get("ASSEMBLY_API_KEY")
+        if not key:
+            sys.exit("ASSEMBLY_API_KEY 환경변수가 없습니다.")
+        bills = collect(key)
+
+    bills.sort(key=lambda b: max(d for d in b["dates"].values() if d), reverse=True)
+
+    DATA.mkdir(exist_ok=True)
+    bills_path, changes_path = DATA / "bills.json", DATA / "changes.json"
+    old = json.loads(bills_path.read_text(encoding="utf-8"))["bills"] if bills_path.exists() else []
+    changes = json.loads(changes_path.read_text(encoding="utf-8")) if changes_path.exists() else []
+    new_changes = diff(old, bills, today) if old else []
+    changes = (new_changes + changes)[:500]
+
+    bills_path.write_text(json.dumps({
+        "updated": now.strftime("%Y-%m-%d %H:%M KST"),
+        "source": "열린국회정보 Open API (국회의원 발의법률안)",
+        "keywords": KEYWORDS,
+        "bills": bills,
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    changes_path.write_text(json.dumps(changes, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"완료: 법안 {len(bills)}건, 오늘 변경 {len(new_changes)}건")
+
+
+if __name__ == "__main__":
+    main()

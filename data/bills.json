@@ -1,0 +1,265 @@
+{
+ "updated": "2026-12-19 01:33 KST",
+ "source": "열린국회정보 Open API (국회의원 발의법률안)",
+ "keywords": [
+  "중대재해",
+  "산업안전보건법",
+  "산업재해보상보험법",
+  "화학물질관리법",
+  "화학물질의 등록",
+  "위험물안전관리법",
+  "소방시설",
+  "화재의 예방",
+  "전기안전관리법",
+  "고압가스"
+ ],
+ "bills": [
+  {
+   "id": "PRC_E3FBB92DDA5641DDA9E9701FB1834A",
+   "no": "2223549",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "서왕진의원 등 10인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2026-12-04",
+    "위원회 회부": "2026-12-07",
+    "위원회 상정": null,
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 회부",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E3FBB92DDA5641DDA9E9701FB1834A&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_G2H6F0G2N1P1N1N4L4M8L4S4T6R6S3",
+   "no": "2217035",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "김은혜의원 등 21인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2026-02-25",
+    "위원회 회부": "2026-02-26",
+    "위원회 상정": "2026-11-18",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H6F0G2N1P1N1N4L4M8L4S4T6R6S3&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_C2D6B0A1A1I2I1H0I1G0G4F3N2N2L3",
+   "no": "2216807",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "조정훈의원 등 10인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2026-02-12",
+    "위원회 회부": "2026-02-13",
+    "위원회 상정": "2026-11-18",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C2D6B0A1A1I2I1H0I1G0G4F3N2N2L3&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_I2Q5Q1P2P2N2O0N9U4V5T3U1S6T2R1",
+   "no": "2216755",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "정춘생의원 등 16인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2026-02-11",
+    "위원회 회부": "2026-02-12",
+    "위원회 상정": "2026-11-18",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2Q5Q1P2P2N2O0N9U4V5T3U1S6T2R1&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_O2W5T0S9B0A3X1F6E5B9A0Z1I4F5E2",
+   "no": "2212746",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "박홍배의원 등 12인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2025-09-05",
+    "위원회 회부": "2025-09-08",
+    "위원회 상정": "2026-07-27",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2W5T0S9B0A3X1F6E5B9A0Z1I4F5E2&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_Q2P6B0X7V0U1T1T3C2A0Z3X4Y5G0F6",
+   "no": "2219829",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "김남근의원 등 16인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2026-07-08",
+    "위원회 회부": "2026-07-09",
+    "위원회 상정": null,
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 회부",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2P6B0X7V0U1T1T3C2A0Z3X4Y5G0F6&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_U2S5T0B5C0A7B1Z7Z2X6G5G2E5F3D1",
+   "no": "2211619",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "김주영의원 등 10인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2025-07-22",
+    "위원회 회부": "2025-07-23",
+    "위원회 상정": "2026-07-08",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2S5T0B5C0A7B1Z7Z2X6G5G2E5F3D1&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_Z2Y5W0X6E2F5E1E5D1B1B4X8Y7W6X6",
+   "no": "2211142",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "민형배의원 등 12인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2025-06-27",
+    "위원회 회부": "2025-06-30",
+    "위원회 상정": "2026-07-08",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Z2Y5W0X6E2F5E1E5D1B1B4X8Y7W6X6&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9",
+   "no": "2218054",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "김정재의원 등 10인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2026-04-02",
+    "위원회 회부": "2026-04-03",
+    "위원회 상정": null,
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 회부",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_J2H5G0G3O0P7N1O0N1L1L0H3I9G3G4",
+   "no": "2209031",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "구자근의원 등 12인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2025-03-18",
+    "위원회 회부": "2025-03-19",
+    "위원회 상정": "2025-11-12",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2H5G0G3O0P7N1O0N1L1L0H3I9G3G4&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_T2S4S0R5N3L1K1L6K3S3Q2P9Q9O8M8",
+   "no": "2203704",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "이학영의원 등 11인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2024-09-05",
+    "위원회 회부": "2024-09-06",
+    "위원회 상정": "2024-12-06",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2S4S0R5N3L1K1L6K3S3Q2P9Q9O8M8&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_H2Y4P0M6U1R7A1D5B3R3P0B6Z0D2F0",
+   "no": "2200549",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "임이자의원 등 108인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2024-06-17",
+    "위원회 회부": "2024-06-18",
+    "위원회 상정": "2024-08-23",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2Y4P0M6U1R7A1D5B3R3P0B6Z0D2F0&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_K2T4R0S6R0P3L0S9R4Q3R2P5X6V8U3",
+   "no": "2200270",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "홍기원의원 등 15인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2024-06-10",
+    "위원회 회부": "2024-06-11",
+    "위원회 상정": "2024-08-23",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "result": null,
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2T4R0S6R0P3L0S9R4Q3R2P5X6V8U3&ageFrom=22&ageTo=22"
+  }
+ ]
+}
