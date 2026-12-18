@@ -25,7 +25,6 @@ AGE = 22  # 국회 대수
 KEYWORDS = [
     "중대재해",
     "산업안전보건법",
-    "산업재해보상보험법",
     "화학물질관리법",
     "화학물질의 등록",
     "위험물안전관리법",
@@ -83,7 +82,7 @@ def rows_of(resp):
 
 def stage_of(b):
     """날짜 필드로 현재 진행 단계를 판정한다."""
-    if b.get("PROC_DT") or b.get("PROC_RESULT"):
+    if b.get("PROC_DT"):
         return "본회의"
     if b.get("LAW_SUBMIT_DT") or b.get("LAW_PRESENT_DT") or b.get("LAW_PROC_DT"):
         return "법사위 체계·자구 심사"
@@ -94,6 +93,11 @@ def stage_of(b):
     if b.get("COMMITTEE_DT"):
         return "위원회 회부"
     return "발의"
+
+
+def status_of(b):
+    """본회의 처리 결과. 없으면 '진행 중' (예: 원안가결, 수정가결, 대안반영폐기, 철회, 임기만료폐기)."""
+    return (b.get("PROC_RESULT") or "").strip() or "진행 중"
 
 
 def normalize(b, keyword):
@@ -114,7 +118,7 @@ def normalize(b, keyword):
             "법사위 체계·자구 심사": b.get("LAW_PROC_DT") or b.get("LAW_PRESENT_DT") or b.get("LAW_SUBMIT_DT"),
             "본회의": b.get("PROC_DT"),
         },
-        "result": b.get("PROC_RESULT") or b.get("CMT_PROC_RESULT_CD"),
+        "status": status_of(b),
         "stage": stage_of(b),
         "link": b.get("DETAIL_LINK"),
     }
@@ -148,6 +152,9 @@ def diff(old, new, today):
         elif p["stage"] != b["stage"]:
             out.append({"date": today, "type": "단계 변경", "id": b["id"], "name": b["name"],
                         "from": p["stage"], "stage": b["stage"]})
+        elif "status" in p and p["status"] != b["status"]:
+            out.append({"date": today, "type": "처리 결과", "id": b["id"], "name": b["name"],
+                        "from": p["status"], "stage": b["status"]})
     return out
 
 

@@ -61,9 +61,9 @@ a{color:inherit}
 </style>
 <section class="wrap sum" aria-label="요약">
   <div class="nums">
-    <div><b id="n-all">–</b><span>추적 중인 법안</span></div>
+    <div><b id="n-all">–</b><span>진행 중인 법안</span></div>
     <div class="hot"><b id="n-hot">–</b><span>최근 45일 내 진행</span></div>
-    <div><b id="n-pass">–</b><span>본회의 처리</span></div>
+    <div><b id="n-pass">–</b><span>본회의 가결</span></div>
   </div>
   <div>
     <div class="funnel" id="funnel" aria-label="단계별 법안 수"></div>
@@ -95,6 +95,11 @@ a{color:inherit}
 .steps li.now b{color:var(--acc)}
 .steps b{display:block;font-weight:600}
 .bill a{font-size:14px;color:var(--acc);font-weight:600;text-underline-offset:4px}
+.res{display:inline-block;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--rule);padding:0 6px;margin-left:6px;vertical-align:2px}
+.res.ok{color:var(--acc);border-color:currentColor}
+.tog{margin-left:12px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tog input{width:16px;height:16px;vertical-align:-3px;accent-color:var(--acc)}
+.more{font:inherit;font-size:15px;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 .empty{padding:28px 0;color:var(--mute);border-top:1px solid var(--rule)}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}}
@@ -151,14 +156,17 @@ footer .wrap{padding-block:18px}
 {
   const STAGES=["발의","위원회 회부","위원회 상정","위원회 의결","법사위 체계·자구 심사","본회의"];
   const SHORT={"법사위 체계·자구 심사":"체계·자구 심사"};
-  const LAWS=[["중대재해","중대재해처벌법"],["산업안전보건법","산업안전보건법"],["산업재해보상보험법","산재보험법"],["화학물질","화학물질 관련"],["위험물안전관리법","위험물안전관리법"],["소방시설","소방 관련"],["전기안전관리법","전기안전관리법"],["고압가스","고압가스 관련"]];
+  const LAWS=[["중대재해","중대재해처벌법"],["산업안전보건법","산업안전보건법"],["화학물질","화학물질 관련"],["위험물안전관리법","위험물안전관리법"],["소방시설","소방 관련"],["화재의 예방","소방 관련"],["전기안전관리법","전기안전관리법"],["고압가스","고압가스 관련"]];
   const lawOf=b=>{for(const [k,n] of LAWS) if((b.name||'').includes(k)) return n; return '기타'};
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $=id=>document.getElementById(id);
   const fmt=d=>d?d.slice(2).replaceAll('-','.'):'';
   const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 
-  let data=null,changes=[],law='전체',stage='전체',q='';
+  let data=null,changes=[],law='전체',stage='전체',q='',closed=false,limit=30;
+  const st=b=>b.status||'진행 중';
+  const open=b=>st(b)==='진행 중';
+  const passed=b=>/가결/.test(st(b));
   const latest=b=>Object.values(b.dates).filter(Boolean).sort().at(-1);
 
   function render(){
@@ -166,27 +174,27 @@ footer .wrap{padding-block:18px}
     const ref=day(data.updated.slice(0,10));
     const hot=b=>{const l=latest(b);return l&&(ref-day(l))/864e5<=45};
     $('updated').textContent=data.updated;
-    $('n-all').textContent=bills.length;
+    $('n-all').textContent=bills.filter(open).length;
     $('n-hot').textContent=bills.filter(hot).length;
-    $('n-pass').textContent=bills.filter(b=>b.stage==='본회의').length;
-    const per=STAGES.map(s=>bills.filter(b=>b.stage===s).length),mx=Math.max(1,...per);
+    $('n-pass').textContent=bills.filter(passed).length;
+    const per=STAGES.map(s=>bills.filter(b=>open(b)&&b.stage===s).length),mx=Math.max(1,...per);
     $('funnel').innerHTML=STAGES.map((s,i)=>`<div><b>${per[i]}</b><i class="${per[i]?'':'z'}" style="height:${Math.round(per[i]/mx*64)+3}px"></i><span>${esc(SHORT[s]||s)}</span></div>`).join('');
 
     const present=new Set(bills.map(lawOf));
-    $('laws').innerHTML=['전체',...LAWS.map(x=>x[1])].map(n=>`<button class="chip" type="button" data-law="${esc(n)}" aria-pressed="${n===law}" ${n!=='전체'&&!present.has(n)?'disabled title="수집 후 표시"':''}>${esc(n)}</button>`).join('');
+    $('laws').innerHTML=['전체',...new Set(LAWS.map(x=>x[1]))].map(n=>`<button class="chip" type="button" data-law="${esc(n)}" aria-pressed="${n===law}" ${n!=='전체'&&!present.has(n)?'disabled title="수집 후 표시"':''}>${esc(n)}</button>`).join('');
     $('stg').innerHTML=['전체',...STAGES].map(s=>`<button class="chip" type="button" data-stage="${esc(s)}" aria-pressed="${s===stage}">${esc(SHORT[s]||s)}</button>`).join('');
 
     const qq=q.trim();
-    const list=bills.filter(b=>(law==='전체'||lawOf(b)===law)&&(stage==='전체'||b.stage===stage)&&(!qq||[b.name,b.no,b.proposer].join(' ').includes(qq)));
-    $('count').textContent=`${list.length}건 · 최근 진행 순`;
-    $('list').innerHTML=list.length?list.map(b=>{
+    const list=bills.filter(b=>(closed||open(b))&&(law==='전체'||lawOf(b)===law)&&(stage==='전체'||b.stage===stage)&&(!qq||[b.name,b.no,b.proposer].join(' ').includes(qq)));
+    $('count').innerHTML=`${list.length}건 · 최근 진행 순 <label class="tog"><input type="checkbox" id="closed" ${closed?'checked':''}> 처리 끝난 법안 포함</label>`;
+    $('list').innerHTML=list.length?list.slice(0,limit).map(b=>{
       const at=STAGES.indexOf(b.stage);
       return `<article class="bill">
-        <h3>${esc(b.name)}${hot(b)?'<span class="new">최근 진행</span>':''}</h3>
+        <h3>${esc(b.name)}${hot(b)?'<span class="new">최근 진행</span>':''}${open(b)?'':`<span class="res ${passed(b)?'ok':''}">${esc(st(b))}</span>`}</h3>
         <p class="sub">제${esc(b.no)}호 · ${esc(b.proposer)} · ${esc(b.committee||'소관위 미정')}</p>
         <ol class="steps">${STAGES.map((s,i)=>`<li class="${i<=at?'on':''} ${i===at?'now':''}"><b>${esc(SHORT[s]||s)}</b>${fmt(b.dates[s])}</li>`).join('')}</ol>
         ${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">국회 의안 정보 ↗</a>`:''}
-      </article>`}).join(''):'<p class="empty">조건에 맞는 법안이 없습니다.</p>';
+      </article>`}).join('')+(list.length>limit?`<button class="more" id="more" type="button">${Math.min(30,list.length-limit)}건 더 보기 (남은 ${list.length-limit}건)</button>`:''):'<p class="empty">조건에 맞는 법안이 없습니다.</p>';
 
     const shown=changes.length?changes:EXAMPLE;
     $('chg').innerHTML=shown.slice(0,12).map(c=>`<li><time>${esc(c.date)}</time><span class="t">${esc(c.type)}</span><b>${esc(c.name)}</b><br>${c.from?esc(c.from)+' → ':''}${esc(c.stage)}${c.example?'<span class="ex">예시</span>':''}</li>`).join('');
@@ -199,10 +207,12 @@ footer .wrap{padding-block:18px}
 
   document.addEventListener('click',e=>{
     const l=e.target.closest('[data-law]'),s=e.target.closest('[data-stage]');
-    if(l&&!l.disabled){law=l.dataset.law;render()}
-    if(s){stage=s.dataset.stage;render()}
+    if(l&&!l.disabled){law=l.dataset.law;limit=30;render()}
+    if(s){stage=s.dataset.stage;limit=30;render()}
+    if(e.target.id==='more'){limit+=30;render()}
   });
-  $('q').addEventListener('input',e=>{q=e.target.value;render()});
+  $('q').addEventListener('input',e=>{q=e.target.value;limit=30;render()});
+  document.addEventListener('change',e=>{if(e.target.id==='closed'){closed=e.target.checked;limit=30;render()}});
 
   let seed=null;try{seed=JSON.parse($('seed').textContent)}catch(e){}
   async function load(){
