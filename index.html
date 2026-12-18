@@ -25,6 +25,9 @@ a{color:inherit}
 @keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes draw{to{stroke-dashoffset:0}}
+@keyframes lift{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fx{animation:lift .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--i,0ms)}
+.tab{transition:color .25s,border-color .35s}
 .intro .kicker,.who h1,.intro .lede,.figs li,.lt,.award,.tabbar{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
 .figs li:nth-child(1){--d:.38s}.figs li:nth-child(2){--d:.46s}.figs li:nth-child(3){--d:.54s}.figs li:nth-child(4){--d:.62s}
 .who h1{--d:.2s}
@@ -60,7 +63,7 @@ a{color:inherit}
   <div class="wrap">
     <b><span class="en">Taehyun Lee</span><span class="ko">이태현</span></b>
     <nav aria-label="Site">
-      <a href="#tracker"><span class="en">Law tracker</span><span class="ko">법령 트래킹</span></a>
+      <a href="#tracker"><span class="en">EHS regulation tracker</span><span class="ko">안전보건규제 트래킹</span></a>
       <a class="ln" href="#career"><span class="en">Career</span><span class="ko">경력</span></a>
       <a class="ln" href="#contact"><span class="en">Contact</span><span class="ko">연락처</span></a>
       <a class="ln" href="https://www.linkedin.com/in/teddylee87" target="_blank" rel="noopener">LinkedIn</a>
@@ -90,8 +93,7 @@ a{color:inherit}
 .award p{font-size:16px;max-width:62em}
 .award strong{font-weight:650}
 .lt{display:grid;gap:12px;margin-top:22px;padding:18px 20px;background:var(--tint);text-decoration:none;color:var(--ink);border-left:3px solid var(--acc)}
-.lt:hover{background:color-mix(in srgb,var(--tint) 70%,var(--acc) 8%)}
-.lt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lt-go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .lt-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
 .lt-h b{font-family:var(--serif);font-weight:500;font-size:19px}
 .lt-up{font-size:13px;color:var(--mute)}
@@ -104,7 +106,19 @@ a{color:inherit}
 .lt-bar i{display:block;height:100%}
 .lt-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
 .lt-leg i{display:inline-block;width:8px;height:8px;margin-right:5px;vertical-align:0}
-.lt-go{font-size:14px;font-weight:650;color:var(--acc)}
+.lt-go{justify-self:start;font-size:14px;font-weight:650;color:var(--acc);text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.lt-go:hover{transform:translateX(4px)}
+.lt-bar i{transition:width 1.1s cubic-bezier(.2,.7,.2,1) .15s}
+.lt-tb{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.35}
+.lt-tb caption{caption-side:top;text-align:left;font-size:13px;color:var(--mute);padding:12px 0 6px;border-top:1px solid var(--rule)}
+.lt-tb th,.lt-tb td{padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:baseline}
+.lt-tb thead th{font-size:12.5px;font-weight:600;color:var(--mute);border-bottom-color:var(--ink);white-space:nowrap;padding-top:0}
+.lt-tb tbody th{font-weight:600}
+.lt-tb .n{text-align:right}
+.lt-tb td.n{font-family:var(--serif);font-size:17px;line-height:1}
+.lt-tb .d{text-align:right;white-space:nowrap;color:var(--mute);padding-right:0}
+.lt-tb tr.rec td.d{color:var(--hot);font-weight:600}
+.lt-tb .empty{color:var(--mute);text-align:left}
 @media(max-width:860px){.intro .wrap{grid-template-columns:minmax(0,1fr)}.award{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(max-width:420px){.figs li{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
@@ -126,8 +140,8 @@ a{color:inherit}
       <li><b>136/136</b><span class="en">retail store findings closed in the US, China and Singapore</span><span class="ko">미국·중국·싱가포르 매장 개선사항 완료</span></li>
       <li><b>891,569</b><span class="en">accident-free man-hours on a 24-hour construction project</span><span class="ko">24시간 건설공사 무재해 인시</span></li>
     </ul>
-    <a class="lt" href="#tracker" id="lt" style="--d:.75s">
-      <span class="lt-h"><b><span class="en">Law tracker</span><span class="ko">법령 트래킹</span></b><span class="lt-up" id="lt-up"></span></span>
+    <div class="lt" id="lt" style="--d:.75s">
+      <span class="lt-h"><b><span class="en">EHS regulation tracker</span><span class="ko">안전보건규제 트래킹</span></b><span class="lt-up" id="lt-up"></span></span>
       <span class="lt-n">
         <span><b id="lt-open">–</b><span class="en">bills in progress</span><span class="ko">진행 중 법안</span></span>
         <span class="hot"><b id="lt-hot">–</b><span class="en">moved in 45 days</span><span class="ko">최근 45일 진행</span></span>
@@ -135,8 +149,13 @@ a{color:inherit}
       </span>
       <span class="lt-bar" id="lt-bar" aria-hidden="true"></span>
       <span class="lt-leg" id="lt-leg"></span>
-      <span class="lt-go"><span class="en">Open the tracker →</span><span class="ko">전체 보기 →</span></span>
-    </a>
+      <table class="lt-tb">
+        <caption><span class="en">Pending changes by law · most recent first</span><span class="ko">법규별 변경 예정 · 최근 진행 순</span></caption>
+        <thead><tr><th scope="col"><span class="en">Law</span><span class="ko">법규</span></th><th scope="col" class="n"><span class="en">Bills</span><span class="ko">건수</span></th><th scope="col"><span class="en">Furthest stage</span><span class="ko">가장 앞선 단계</span></th><th scope="col" class="d"><span class="en">Last move</span><span class="ko">최근 진행</span></th></tr></thead>
+        <tbody id="lt-tbody"></tbody>
+      </table>
+      <a class="lt-go" href="#tracker"><span class="en">Open the tracker →</span><span class="ko">전체 보기 →</span></a>
+    </div>
     </div>
   </div>
 </section>
@@ -464,14 +483,14 @@ footer .wrap{padding-block:20px}
 #tracker .smp{display:inline-block;font-size:12px;border:1px dashed var(--rule);padding:0 6px;margin-left:6px;color:var(--mute)}
 #tracker .funnel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:end;padding-bottom:24px;border-bottom:1px solid var(--rule)}
 #tracker .funnel div{display:grid;gap:6px}
-#tracker .funnel i{display:block;background:var(--acc);min-height:3px}
+#tracker .funnel i{display:block;background:var(--acc);min-height:3px;transition:height .7s cubic-bezier(.2,.7,.2,1),background-color .3s}
 #tracker .funnel i.z{background:var(--rule)}
 #tracker .funnel span{font-size:13px;color:var(--mute);line-height:1.3}
 #tracker .funnel b{font-family:var(--serif);font-weight:400;font-size:22px}
 #tracker .tm{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);padding-top:24px}
 #tracker .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}
 #tracker .chips{display:flex;flex-wrap:wrap;gap:6px}
-#tracker .chip{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px;min-height:36px;cursor:pointer}
+#tracker .chip{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px;min-height:36px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 #tracker .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 #tracker .chip:disabled{color:var(--mute);cursor:default;border-style:dashed}
 #tracker .chip:focus-visible,#lt-q:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -514,7 +533,7 @@ footer .wrap{padding-block:20px}
   <div class="wrap">
     <div class="th">
       <div>
-        <h2 id="lt-title"><span class="en">Law tracker</span><span class="ko">법령 트래킹</span></h2>
+        <h2 id="lt-title"><span class="en">EHS regulation tracker</span><span class="ko">안전보건규제 트래킹</span></h2>
         <p><span class="en">A personal project: safety and health bills in Korea's National Assembly, collected every morning and shown by stage, from proposal to plenary vote. Bill data is in Korean.</span><span class="ko">개인 프로젝트로 운영하는 트래커입니다. 국회에 발의된 안전보건 관계 법률안을 매일 아침 수집해 발의부터 본회의까지 진행 단계를 보여줍니다.</span></p>
       </div>
       <p class="src"><b id="lt-upd">–</b><span class="en">data as of · Open National Assembly API</span><span class="ko">데이터 기준 시각 · 출처 열린국회정보</span></p>
@@ -570,8 +589,18 @@ footer .wrap{padding-block:20px}
   const root=document.documentElement;
   const be=document.getElementById('b-en'),bk=document.getElementById('b-ko');
   const setLang=l=>{root.dataset.lang=l;root.lang=l;be.setAttribute('aria-pressed',l==='en');bk.setAttribute('aria-pressed',l==='ko');try{localStorage.setItem('lang',l)}catch(e){}};
-  be.addEventListener('click',()=>setLang('en'));
-  bk.addEventListener('click',()=>setLang('ko'));
+  const swap=l=>{
+    if(root.dataset.lang===l)return;
+    setLang(l);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+    let k=0;
+    document.querySelectorAll('.intro .wrap > div,.tabbar,[role=tabpanel]:not([hidden]) .cover .wrap,[role=tabpanel]:not([hidden]) .split > *,#tracker .th,#tracker .funnel,#tracker .tm > *,.end .wrap > div').forEach(el=>{
+      const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:520,delay:k++*50,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+    });
+  };
+  be.addEventListener('click',()=>swap('en'));
+  bk.addEventListener('click',()=>swap('ko'));
   let l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
   setLang(l);
 
@@ -595,8 +624,10 @@ footer .wrap{padding-block:20px}
 {
   const STAGES=["발의","위원회 회부","위원회 상정","위원회 의결","법사위 체계·자구 심사","본회의"];
   const SHORT={"법사위 체계·자구 심사":"체계·자구 심사"};
+  const STAGE_EN={"발의":"Proposed","위원회 회부":"Referred","위원회 상정":"In committee","위원회 의결":"Committee passed","법사위 체계·자구 심사":"Legal review","본회의":"Plenary"};
   const SC=["#9fc3c5","#6aa4a8","#0b5d63","#2f7f6d","#6f8f3c","#b4410f"];
   const LAWS=[["중대재해","중대재해처벌법"],["산업안전보건법","산업안전보건법"],["화학물질","화학물질 관련"],["위험물안전관리법","위험물안전관리법"],["소방시설","소방 관련"],["화재의 예방","소방 관련"],["전기안전관리법","전기안전관리법"],["고압가스","고압가스 관련"]];
+  const LAW_EN={"중대재해처벌법":"Serious Accidents Act","산업안전보건법":"OSH Act","화학물질 관련":"Chemicals","위험물안전관리법":"Hazardous Materials Act","소방 관련":"Fire safety","전기안전관리법":"Electrical Safety Act","고압가스 관련":"High-pressure gas","기타":"Other"};
   const lawOf=b=>{for(const [k,n] of LAWS) if((b.name||'').includes(k)) return n; return '기타'};
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $=id=>document.getElementById(id);
@@ -604,27 +635,49 @@ footer .wrap{padding-block:20px}
   const day=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
   const st=b=>b.status||'진행 중', open=b=>st(b)==='진행 중', passed=b=>/가결/.test(st(b));
   const latest=b=>Object.values(b.dates||{}).filter(Boolean).sort().at(-1);
-  let data=null,changes=[],law='전체',stage='전체',q='',closed=false,limit=30;
+  const bi=(en,ko)=>`<span class="en">${esc(en)}</span><span class="ko">${esc(ko)}</span>`;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* number count-up from the value shown now to the new value */
+  const tween=(el,to,dur=1100,wait=0)=>{
+    const from=+(el.dataset.v||0);el.dataset.v=to;cancelAnimationFrame(el._raf);clearTimeout(el._t);
+    if(calm||from===to){el.textContent=to;return}
+    el._t=setTimeout(()=>{const t0=performance.now();
+      const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)el._raf=requestAnimationFrame(step)};
+      el._raf=requestAnimationFrame(step)},wait);
+  };
+  const fx=(on,ms)=>on?` fx" style="--i:${ms}ms`:'';
+  let data=null,changes=[],law='전체',stage='전체',q='',closed=false,limit=30,hot=()=>false;
+
+  /* parts that change in place, so their sizes can animate */
+  $('lt-funnel').innerHTML=STAGES.map(x=>`<div><b>0</b><i class="z" style="height:3px"></i><span>${esc(SHORT[x]||x)}</span></div>`).join('');
+  $('lt-bar').innerHTML=STAGES.map((x,i)=>`<i style="width:0;background:${SC[i]}"></i>`).join('');
 
   function summary(){
     const bills=data.bills, ref=day(data.updated.slice(0,10));
-    const hot=b=>{const l=latest(b);return l&&(ref-day(l))/864e5<=45};
+    hot=b=>{const l=latest(b);return !!l&&(ref-day(l))/864e5<=45};
     const op=bills.filter(open);
+    const wait=Math.max(0,800-performance.now());   /* start once the card has risen into place */
     $('lt-up').textContent=data.updated+(data.sample?' · 예시':'');
-    $('lt-open').textContent=op.length;
-    $('lt-hot').textContent=bills.filter(hot).length;
-    $('lt-pass').textContent=bills.filter(passed).length;
+    tween($('lt-open'),op.length,1200,wait);
+    tween($('lt-hot'),bills.filter(hot).length,1200,wait+80);
+    tween($('lt-pass'),bills.filter(passed).length,1200,wait+160);
     const per=STAGES.map(x=>op.filter(b=>b.stage===x).length),tot=Math.max(1,op.length);
-    $('lt-bar').innerHTML=per.map((n,i)=>n?`<i style="width:${n/tot*100}%;background:${SC[i]}"></i>`:'').join('');
-    $('lt-leg').innerHTML=per.map((n,i)=>n?`<span><i style="background:${SC[i]}"></i>${esc(SHORT[STAGES[i]]||STAGES[i])} ${n}</span>`:'').join('');
-    return hot;
+    const segs=$('lt-bar').children;
+    setTimeout(()=>per.forEach((n,i)=>segs[i].style.width=n/tot*100+'%'),wait);
+    $('lt-leg').innerHTML=per.map((n,i)=>n?`<span class="${fx(!calm,wait+300+i*60)}"><i style="background:${SC[i]}"></i>${esc(SHORT[STAGES[i]]||STAGES[i])} ${n}</span>`:'').join('');
+    /* pending bills per law, most recent movement first */
+    const g={};
+    op.forEach(b=>{const n=lawOf(b),r=g[n]||(g[n]={n,c:0,s:-1,d:''});r.c++;r.s=Math.max(r.s,STAGES.indexOf(b.stage));const l=latest(b)||'';if(l>r.d)r.d=l});
+    const rows=Object.values(g).sort((a,b)=>b.d.localeCompare(a.d)||b.c-a.c);
+    $('lt-tbody').innerHTML=rows.length?rows.map((r,i)=>{const s=STAGES[r.s]||'',rec=r.d&&(ref-day(r.d))/864e5<=7;
+      return `<tr class="${rec?'rec':''}${fx(!calm,wait+380+i*60)}"><th scope="row">${bi(LAW_EN[r.n]||r.n,r.n)}</th><td class="n">${r.c}</td><td>${bi(STAGE_EN[s]||s,SHORT[s]||s)}</td><td class="d">${fmt(r.d)}</td></tr>`}).join('')
+      :`<tr><td colspan="4" class="empty">${bi('No pending bills','진행 중인 법안이 없습니다')}</td></tr>`;
   }
-
-  function render(){
-    const bills=data.bills, hot=summary();
+  function render(o={}){
+    const bills=data.bills, anim=o.anim&&!calm, from=o.from||0;
     $('lt-upd').innerHTML=esc(data.updated)+(data.sample?'<span class="smp">예시 데이터</span>':'');
     const per=STAGES.map(x=>bills.filter(b=>open(b)&&b.stage===x).length),mx=Math.max(1,...per);
-    $('lt-funnel').innerHTML=STAGES.map((x,i)=>`<div><b>${per[i]}</b><i class="${per[i]?'':'z'}" style="height:${Math.round(per[i]/mx*56)+3}px"></i><span>${esc(SHORT[x]||x)}</span></div>`).join('');
+    [...$('lt-funnel').children].forEach((d,i)=>{const bar=d.children[1];tween(d.firstElementChild,per[i],700);bar.className=per[i]?'':'z';bar.style.height=Math.round(per[i]/mx*56)+3+'px'});
     const present=new Set(bills.map(lawOf));
     $('lt-laws').innerHTML=['전체',...new Set(LAWS.map(x=>x[1]))].map(n=>`<button class="chip" type="button" data-law="${esc(n)}" aria-pressed="${n===law}" ${n!=='전체'&&!present.has(n)?'disabled':''}>${esc(n)}</button>`).join('');
     $('lt-stg').innerHTML=['전체',...STAGES].map(x=>`<button class="chip" type="button" data-stage="${esc(x)}" aria-pressed="${x===stage}">${esc(SHORT[x]||x)}</button>`).join('');
@@ -632,35 +685,38 @@ footer .wrap{padding-block:20px}
     const list=bills.filter(b=>(closed||open(b))&&(law==='전체'||lawOf(b)===law)&&(stage==='전체'||b.stage===stage)&&(!qq||[b.name,b.no,b.proposer].join(' ').includes(qq)))
       .sort((a,b)=>(latest(b)||'').localeCompare(latest(a)||''));
     $('lt-count').innerHTML=`${list.length}건 · 최근 진행 순 <label class="tog"><input type="checkbox" id="lt-closed" ${closed?'checked':''}> 처리 끝난 법안 포함</label>`;
-    $('lt-list').innerHTML=list.length?list.slice(0,limit).map(b=>{
-      const at=STAGES.indexOf(b.stage);
-      return `<article class="bill"><h3>${esc(b.name)}${hot(b)?'<span class="new">최근 진행</span>':''}${open(b)?'':`<span class="res ${passed(b)?'ok':''}">${esc(st(b))}</span>`}</h3>
+    $('lt-list').innerHTML=list.length?list.slice(0,limit).map((b,idx)=>{
+      const at=STAGES.indexOf(b.stage),k=idx-from;
+      return `<article class="bill${fx(anim&&k>=0&&k<8,k*45)}"><h3>${esc(b.name)}${hot(b)?'<span class="new">최근 진행</span>':''}${open(b)?'':`<span class="res ${passed(b)?'ok':''}">${esc(st(b))}</span>`}</h3>
         <p class="sub">제${esc(b.no)}호 · ${esc(b.proposer)} · ${esc(b.committee||'소관위 미정')}</p>
         <ol class="steps">${STAGES.map((x,i)=>`<li class="${i<=at?'on':''} ${i===at?'now':''}"><b>${esc(SHORT[x]||x)}</b>${fmt(b.dates[x])}</li>`).join('')}</ol>
         ${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">국회 의안 정보 ↗</a>`:''}</article>`}).join('')
       +(list.length>limit?`<button class="more" id="lt-more" type="button">${Math.min(30,list.length-limit)}건 더 보기 (남은 ${list.length-limit}건)</button>`:'')
-      :'<p class="empty">조건에 맞는 법안이 없습니다.</p>';
-    $('lt-chg').innerHTML=changes.length?changes.slice(0,12).map(c=>`<li><time>${esc(c.date)}</time><span class="t">${esc(c.type)}</span><b>${esc(c.name)}</b><br>${c.from?esc(c.from)+' → ':''}${esc(c.stage)}</li>`).join('')
+      :`<p class="empty${fx(anim,0)}">조건에 맞는 법안이 없습니다.</p>`;
+  }
+  function load(){
+    summary();render({anim:true});
+    $('lt-chg').innerHTML=changes.length?changes.slice(0,12).map((c,i)=>`<li class="${fx(!calm,i*40)}"><time>${esc(c.date)}</time><span class="t">${esc(c.type)}</span><b>${esc(c.name)}</b><br>${c.from?esc(c.from)+' → ':''}${esc(c.stage)}</li>`).join('')
       :'<li class="empty">아직 기록된 변경이 없습니다. 매일 수집이 이어지면 여기에 쌓입니다.</li>';
   }
-
   document.addEventListener('click',e=>{
     const l=e.target.closest('#tracker [data-law]'),g=e.target.closest('#tracker [data-stage]');
-    if(l&&!l.disabled){law=l.dataset.law;limit=30;render()}
-    if(g){stage=g.dataset.stage;limit=30;render()}
-    if(e.target.id==='lt-more'){limit+=30;render()}
+    if(l&&!l.disabled){law=l.dataset.law;limit=30;render({anim:true})}
+    if(g){stage=g.dataset.stage;limit=30;render({anim:true})}
+    if(e.target.id==='lt-more'){limit+=30;render({anim:true,from:limit-30})}
   });
-  document.addEventListener('change',e=>{if(e.target.id==='lt-closed'){closed=e.target.checked;limit=30;render()}});
+  document.addEventListener('change',e=>{if(e.target.id==='lt-closed'){closed=e.target.checked;limit=30;render({anim:true})}});
   $('lt-q').addEventListener('input',e=>{q=e.target.value;limit=30;render()});
-
+  /* real data first; the built-in example is only a fallback when data/ cannot be read */
   let seed=null;try{seed=JSON.parse($('lt-seed').textContent)}catch(e){}
-  if(seed){data=seed;render()}
   (async()=>{
+    const slow=setTimeout(()=>{if(!data&&seed){data=seed;load()}},3000);
     let fresh=null;
     try{const r=await fetch('data/bills.json',{cache:'no-store'});if(r.ok)fresh=await r.json()}catch(e){}
     try{const r=await fetch('data/changes.json',{cache:'no-store'});if(r.ok)changes=await r.json()}catch(e){}
-    if(fresh&&fresh.bills)data=fresh;
-    if(data)render();
+    clearTimeout(slow);
+    if(fresh&&fresh.bills)data=fresh;else if(!data)data=seed;
+    if(data)load();
   })();
 }
 {
