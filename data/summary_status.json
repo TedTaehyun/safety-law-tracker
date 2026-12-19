@@ -1,9 +1,8 @@
 {
- "at": "2026-12-20 01:08 KST",
+ "at": "2026-12-20 01:43 KST",
  "model": "claude-haiku-5-5",
- "key_format": "Claude API 키 형식이 아님 (sk-ant-api 로 시작해야 함)",
  "ai": "키 있음",
- "summarized_new": 265,
+ "summarized_new": 37,
  "failed": 0,
  "raw_total": 265,
  "summarized_total": 265
