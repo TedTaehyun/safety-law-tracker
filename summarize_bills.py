@@ -27,26 +27,28 @@ ENDPOINT = "BPMBILLSUMMARY"  # 법률안 제안이유 및 주요내용
 URL = f"https://open.assembly.go.kr/portal/openapi/{ENDPOINT}"
 MODEL = "claude-haiku-5-5"
 HEADLINE_MAX = 20
+PROMPT_V = 2  # 프롬프트를 고치면 올린다 (제목이 잘렸던 법안만 다시 요약)
 MAX_AI_PER_RUN = int(os.environ.get("MAX_AI_PER_RUN", "400"))  # 한 번에 요약할 최대 건수 (비용 상한)
 
 SYSTEM = """당신은 한국 산업안전보건·화학물질·소방·전기·가스 법령을 20년 넘게 다룬 기업 안전보건 담당 전문가다.
 국회 법률안의 '제안이유 및 주요내용' 원문을 읽고, 기업 안전보건 실무자가 목록에서 한눈에 알아보도록 정리한다.
 
 규칙
-- headline: 이 개정안이 무엇을 바꾸는지 20자 이내(공백 포함)의 명사형 제목. 법률명·'일부개정' 같은 말은 빼고 핵심 변경만 쓴다.
-  예) "배달시간에 출입제한 반영 의무화", "중대재해 처벌 상한 상향", "위험성평가 미실시 과태료 신설"
+- headlines: 이 개정안이 무엇을 바꾸는지 보여 주는 명사형 제목 후보 3개. 각각 공백 포함 12~18자로 쓰고, 어떤 경우에도 20자를 넘기지 않는다.
+  법률명·'일부개정'·'근거 마련' 같은 군더더기는 빼고 대상과 핵심 변경만 쓴다. 가장 좋은 후보를 맨 앞에 둔다.
+  예) "배달시간에 출입제한 반영 의무화"(17자), "중대재해 처벌 상한 상향"(13자), "위험성평가 미실시 과태료 신설"(16자)
 - reason: 왜 바꾸려는지(제안이유)를 1~2문장, 120자 이내로. 의안 문체처럼 '~함', '~임'으로 끝낸다.
-- points: 무엇을 바꾸는지(주요내용)를 1~3개 항목, 항목당 70자 이내. 조문 표시가 있으면 끝에 괄호로 붙인다(예: "(안 제78조제2항 신설)").
+- points: 무엇을 바꾸는지(주요내용)를 반드시 1~3개 항목, 항목당 70자 이내. 조문 표시가 있으면 끝에 괄호로 붙인다(예: "(안 제78조제2항 신설)").
 - 원문에 없는 내용, 평가나 의견은 덧붙이지 않는다. 숫자·대상·의무 주체는 원문 그대로 쓴다."""
 
 SCHEMA = {
     "type": "object",
     "properties": {
-        "headline": {"type": "string"},
+        "headlines": {"type": "array", "items": {"type": "string"}},
         "reason": {"type": "string"},
         "points": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["headline", "reason", "points"],
+    "required": ["headlines", "reason", "points"],
     "additionalProperties": False,
 }
 
@@ -96,7 +98,8 @@ def summarize(client, bill, text):
     """Claude Haiku 5.5로 요약한다. 실패·거절이면 None."""
     prompt = (f"법률안: {bill['name']} (의안번호 {bill['no']}, {bill['proposer'] or ''})\n\n"
               f"<원문>\n{text}\n</원문>")
-    for attempt in range(2):
+    out, cands, fit, best = None, [], [], ""
+    for attempt in range(3):
         resp = client.messages.create(
             model=MODEL,
             max_tokens=2000,
@@ -112,14 +115,21 @@ def summarize(client, bill, text):
             print(f"  [{bill['no']}] 출력 한도 초과, 재시도")
             continue
         out = json.loads(next(b.text for b in resp.content if b.type == "text"))
-        out["headline"] = out["headline"].strip().strip('"\'')
+        cands = [h.strip().strip('"\'') for h in out.pop("headlines", []) if h.strip()]
+        fit = [h for h in cands if len(h) <= HEADLINE_MAX]
         out["points"] = [p.strip() for p in out["points"] if p.strip()][:3]
-        if len(out["headline"]) <= HEADLINE_MAX or attempt == 1:
-            h = out["headline"]
-            out["headline"] = h if len(h) <= HEADLINE_MAX else h[:HEADLINE_MAX - 1] + "…"
-            return out
-        prompt += f"\n\n(주의: 이전 제목 \"{out['headline']}\"은 {len(out['headline'])}자였다. headline은 반드시 20자 이내.)"
-    return None
+        if fit and out["points"]:
+            out["headline"] = fit[0]
+            break
+        best = min(cands, key=len) if cands else ""
+        prompt += (f"\n\n(다시 작성: 이전 답은 제목 후보가 20자 이내인 것이 없었거나(가장 짧은 것 \"{best}\" {len(best)}자) "
+                   "주요내용이 비어 있었다. 제목은 12~18자로, 주요내용은 1개 이상 쓴다.)")
+    else:
+        if out is None or not cands:
+            return None
+        out["headline"] = fit[0] if fit else best[:HEADLINE_MAX - 1] + "…"
+    out["v"] = PROMPT_V
+    return out
 
 
 def main():
@@ -136,9 +146,6 @@ def main():
         if ak.startswith(pre):
             ak = ak[len(pre):].strip()
     if ak:
-        # 키 값은 남기지 않고 형식만 기록 (Claude Console API 키는 sk-ant-api 로 시작)
-        status["key_format"] = "정상 (sk-ant-api…)" if ak.startswith("sk-ant-api") else \
-            "Claude API 키 형식이 아님 (sk-ant-api 로 시작해야 함)"
         try:
             import anthropic
             client = anthropic.Anthropic(api_key=ak)
@@ -167,7 +174,8 @@ def main():
             fetched += 1
         # 2) 요약: 원문이 바뀌었거나 아직 없으면 만든다
         digest = hashlib.sha1(c["raw"].encode()).hexdigest()[:12]
-        if client is None or (c.get("headline") and c.get("hash") == digest):
+        redo = c.get("v", 1) < PROMPT_V and (c.get("headline", "").endswith("…") or not c.get("points"))
+        if client is None or (c.get("headline") and c.get("hash") == digest and not redo):
             continue
         if summarized >= MAX_AI_PER_RUN:
             continue

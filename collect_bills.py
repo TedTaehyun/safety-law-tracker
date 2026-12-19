@@ -38,7 +38,7 @@ DATA = Path(__file__).parent / "data"
 STAGES = ["발의", "위원회 회부", "위원회 상정", "위원회 의결", "법사위 체계·자구 심사", "본회의"]
 
 
-def fetch(keyword, key, page=1, size=100, retries=3):
+def fetch(keyword, key, page=1, size=100, retries=5):
     q = urllib.parse.urlencode({
         "KEY": key, "Type": "json", "pIndex": page, "pSize": size,
         "AGE": AGE, "BILL_NAME": keyword,
@@ -62,8 +62,9 @@ def fetch(keyword, key, page=1, size=100, retries=3):
         except Exception as e:  # 일시 오류는 잠시 후 재시도
             if i == retries - 1:
                 raise
-            print(f"  재시도 {i + 1}: {e}")
-            time.sleep(5 * (i + 1))
+            wait = 10 * (i + 1)  # 국회 서버가 잠시 응답하지 않을 때가 있어 10·20·30·40초 간격으로 다시 시도
+            print(f"  [{keyword}] 재시도 {i + 1}/{retries - 1} ({wait}초 후): {e}")
+            time.sleep(wait)
 
 
 def rows_of(resp):
@@ -124,21 +125,31 @@ def normalize(b, keyword):
     }
 
 
-def collect(key):
-    bills = {}
+def collect(key, old):
+    """키워드별로 수집한다. 한 키워드가 끝내 실패하면 그 키워드는 어제 데이터를 그대로 둔다."""
+    bills, failed = {}, []
     for kw in KEYWORDS:
-        page = 1
-        while True:
-            total, rows = rows_of(fetch(kw, key, page))
-            for b in rows:
-                bills.setdefault(b["BILL_ID"], normalize(b, kw))
-            print(f"  {kw}: {total}건 (페이지 {page})")
-            if page * 100 >= total or not rows:
-                break
-            page += 1
-            time.sleep(1)
+        page, got = 1, {}
+        try:
+            while True:
+                total, rows = rows_of(fetch(kw, key, page))
+                for b in rows:
+                    got.setdefault(b["BILL_ID"], normalize(b, kw))
+                print(f"  {kw}: {total}건 (페이지 {page})")
+                if page * 100 >= total or not rows:
+                    break
+                page += 1
+                time.sleep(1)
+        except Exception as e:
+            print(f"  [{kw}] 수집 실패 → 어제 데이터 유지: {type(e).__name__}: {str(e)[:200].replace(key, '***')}")
+            failed.append(kw)
+            got = {b["id"]: b for b in old if b.get("keyword") == kw}
+        for k, v in got.items():
+            bills.setdefault(k, v)
         time.sleep(1)
-    return list(bills.values())
+    if len(failed) == len(KEYWORDS):
+        sys.exit("모든 키워드 수집 실패: 국회 서버 접속 불가. 기존 데이터를 그대로 둡니다.")
+    return list(bills.values()), failed
 
 
 def diff(old, new, today):
@@ -169,7 +180,11 @@ def main():
         key = os.environ.get("ASSEMBLY_API_KEY")
         if not key:
             sys.exit("ASSEMBLY_API_KEY 환경변수가 없습니다.")
-        bills = collect(key)
+        prev = DATA / "bills.json"
+        old_bills = json.loads(prev.read_text(encoding="utf-8"))["bills"] if prev.exists() else []
+        bills, failed_kw = collect(key, old_bills)
+        if failed_kw:
+            print(f"  일부 실패(어제 데이터 유지): {', '.join(failed_kw)}")
 
     bills.sort(key=lambda b: max(d for d in b["dates"].values() if d), reverse=True)
 

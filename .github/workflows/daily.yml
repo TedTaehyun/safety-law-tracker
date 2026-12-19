@@ -24,6 +24,7 @@ jobs:
           ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
 
       - name: 제안이유 수집 + AI 핵심 요약 (Claude Haiku 5.5)
+        if: ${{ !cancelled() }}   # 법안 수집이 실패해도 기존 목록으로 요약은 진행
         continue-on-error: true   # 요약이 실패해도 법안 목록 저장은 계속한다
         run: |
           pip install --quiet anthropic
@@ -33,9 +34,11 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: 바뀐 데이터 저장
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "law-tracker-bot"
           git config user.email "law-tracker-bot@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "법령 데이터 갱신 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main   # 실행 중에 코드가 바뀌었어도 저장되도록
           git push
