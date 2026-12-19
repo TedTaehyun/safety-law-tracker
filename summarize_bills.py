@@ -131,10 +131,17 @@ def main():
     # 실행 결과를 data/summary_status.json 에 남긴다 (Actions 로그를 열지 않아도 원인을 알 수 있게)
     status = {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"), "model": MODEL}
     client = None
-    if os.environ.get("ANTHROPIC_API_KEY", "").strip():
+    ak = os.environ.get("ANTHROPIC_API_KEY", "").strip().strip('"\'').strip()
+    for pre in ("ANTHROPIC_API_KEY=", "Bearer "):  # 붙여넣을 때 흔히 딸려 오는 앞부분 제거
+        if ak.startswith(pre):
+            ak = ak[len(pre):].strip()
+    if ak:
+        # 키 값은 남기지 않고 형식만 기록 (Claude Console API 키는 sk-ant-api 로 시작)
+        status["key_format"] = "정상 (sk-ant-api…)" if ak.startswith("sk-ant-api") else \
+            "Claude API 키 형식이 아님 (sk-ant-api 로 시작해야 함)"
         try:
             import anthropic
-            client = anthropic.Anthropic()
+            client = anthropic.Anthropic(api_key=ak)
             status["ai"] = "키 있음"
         except Exception as e:
             status.update(ai="SDK 오류", last_error=f"{type(e).__name__}: {str(e)[:300]}")
