@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19 02:19 KST",
+ "updated": "2026-12-20 00:21 KST",
  "source": "열린국회정보 Open API (국회의원 발의법률안)",
  "keywords": [
   "중대재해",
@@ -19,17 +19,17 @@
    "name": "산업안전보건법 일부개정법률안",
    "keyword": "산업안전보건법",
    "proposer": "서왕진의원 등 11인",
-   "committee": null,
+   "committee": "기후에너지환경노동위원회",
    "dates": {
     "발의": "2026-12-17",
-    "위원회 회부": null,
+    "위원회 회부": "2026-12-18",
     "위원회 상정": null,
     "위원회 의결": null,
     "법사위 체계·자구 심사": null,
     "본회의": null
    },
    "status": "진행 중",
-   "stage": "발의",
+   "stage": "위원회 회부",
    "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_95D9CBB0FF9842E1A3465CF4833B93&ageFrom=22&ageTo=22"
   },
   {
