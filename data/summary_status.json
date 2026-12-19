@@ -1,0 +1,10 @@
+{
+ "at": "2026-12-20 00:28 KST",
+ "model": "claude-haiku-5-5",
+ "ai": "키 있음",
+ "last_error": "AuthenticationError: 401 Invalid bearer token (request_id: req_011CiBKbEzyrtu9c1TFUQvX3, path: /v1/messages, type: authentication_error)",
+ "summarized_new": 0,
+ "failed": 5,
+ "raw_total": 265,
+ "summarized_total": 0
+}
