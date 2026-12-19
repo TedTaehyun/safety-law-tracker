@@ -41,6 +41,29 @@ SYSTEM = """당신은 한국 산업안전보건·화학물질·소방·전기·�
 - points: 무엇을 바꾸는지(주요내용)를 반드시 1~3개 항목, 항목당 70자 이내. 조문 표시가 있으면 끝에 괄호로 붙인다(예: "(안 제78조제2항 신설)").
 - 원문에 없는 내용, 평가나 의견은 덧붙이지 않는다. 숫자·대상·의무 주체는 원문 그대로 쓴다."""
 
+# 트래킹 화면의 '분야' 해시태그. 바꾸면 TAGS_V를 올려 전체를 다시 분류한다.
+TAGS_V = 1
+CATEGORIES = {
+    "전 업종 공통": "업종을 가리지 않고 모든 사업장에 적용 (예: 작업중지권, 중대재해 처벌, 위험성평가, 산재 보고·기록, 근로자 건강장해 일반)",
+    "제조생산": "공장·생산설비·기계·공정안전·제조업 사업장",
+    "건설": "건설공사·건설현장·공사 도급·안전관리비·공사기간",
+    "물류": "물류창고·운송·하역·배달·이륜차·지게차",
+    "실험실": "연구실·실험실·시험분석·연구개발 활동",
+    "리테일": "매장·판매·고객응대·서비스업·다중이용 영업장",
+    "소방": "소방시설·화재예방·소방안전관리·피난·특별관리시설물",
+    "유틸리티": "전기설비·전기안전·가스·고압가스·에너지·발전·보일러 등 기반 설비",
+    "화학물질": "화학물질 등록·평가·관리, 유해·위험물질, 위험물 저장·취급, 화학사고",
+}
+TAG_SYSTEM = ("당신은 한국 기업 안전보건 담당 전문가다. 법률안 요약을 읽고, 이 개정안이 영향을 주는 사업장·업무 분야를 "
+              "아래 목록에서 1~3개 고른다. 직접 관련 있는 분야만 고르고, 업종과 무관하게 모든 사업장에 적용되면 '전 업종 공통'을 고른다.\n"
+              + "\n".join(f"- {k}: {v}" for k, v in CATEGORIES.items()))
+TAG_SCHEMA = {
+    "type": "object",
+    "properties": {"tags": {"type": "array", "items": {"type": "string", "enum": list(CATEGORIES)}}},
+    "required": ["tags"],
+    "additionalProperties": False,
+}
+
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -132,6 +155,23 @@ def summarize(client, bill, text):
     return out
 
 
+def classify(client, bill, c):
+    """분야 해시태그 1~3개. 실패·거절이면 None."""
+    text = (f"법률안: {bill['name']}\n핵심: {c.get('headline', '')}\n제안이유: {c.get('reason', '')}\n"
+            "주요내용:\n" + "\n".join(f"- {x}" for x in c.get("points", [])))
+    resp = client.messages.create(
+        model=MODEL, max_tokens=1000, system=TAG_SYSTEM,
+        messages=[{"role": "user", "content": text}],
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": TAG_SCHEMA}},
+    )
+    if resp.stop_reason != "end_turn":
+        print(f"  [{bill['no']}] 분류 중단 ({resp.stop_reason})")
+        return None
+    tags = json.loads(next(b.text for b in resp.content if b.type == "text"))["tags"]
+    tags = [t for t in CATEGORIES if t in tags][:3]  # 목록 순서로 정렬, 중복 제거
+    return tags or None
+
+
 def main():
     bills = json.loads((DATA / "bills.json").read_text(encoding="utf-8"))["bills"]
     path = DATA / "summaries.json"
@@ -198,6 +238,28 @@ def main():
                 path.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
                 print(f"  … {summarized}건 요약")
 
+    # 3) 분야 해시태그: 요약은 있는데 태그가 없거나 분류 기준이 바뀐 법안
+    tagged = 0
+    for b in bills:
+        c = cache.get(b["id"])
+        if client is None or not c or not c.get("headline") or (c.get("tags") and c.get("tv") == TAGS_V):
+            continue
+        try:
+            tags = classify(client, b, c)
+            streak = 0
+        except Exception as e:
+            status["last_error"] = f"{type(e).__name__}: {str(e)[:300]}"
+            print(f"  [{b['no']}] 분류 실패: {status['last_error']}")
+            failed += 1
+            streak += 1
+            if streak >= 5:
+                print("  연속 5건 실패로 분류를 멈춥니다.")
+                client = None
+            continue
+        if tags:
+            c.update(tags=tags, tv=TAGS_V)
+            tagged += 1
+
     ids = {b["id"] for b in bills}
     cache = {k: v for k, v in cache.items() if k in ids}  # 목록에서 빠진 법안은 정리
     DATA.mkdir(exist_ok=True)
@@ -206,7 +268,8 @@ def main():
     (DATA / "headlines.json").write_text(json.dumps(
         {k: v["headline"] for k, v in cache.items() if v.get("headline")}, ensure_ascii=False), encoding="utf-8")
     have = sum(1 for v in cache.values() if v.get("headline"))
-    status.update(summarized_new=summarized, failed=failed, raw_total=len(cache), summarized_total=have)
+    status.update(summarized_new=summarized, tagged_new=tagged, tagged_total=sum(1 for v in cache.values() if v.get("tags")),
+                  failed=failed, raw_total=len(cache), summarized_total=have)
     (DATA / "summary_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"완료: 원문 신규 {fetched}건, 요약 신규 {summarized}건, 실패 {failed}건 "
           f"(전체 {len(bills)}건 중 원문 {len(cache)}건, 요약 {have}건)")

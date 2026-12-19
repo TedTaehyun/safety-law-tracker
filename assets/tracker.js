@@ -36,6 +36,10 @@
   let data = null, changes = [], hot = () => false, groups = [], sums = {};
   const head = b => sums[b.id]?.headline || "";
   let law = "전체", stage = "전체", q = "", closed = false, limit = 30, expanded = false;
+  const TAGS = ["전 업종 공통", "제조생산", "건설", "물류", "실험실", "리테일", "소방", "유틸리티", "화학물질"];
+  const TAG_EN = { "전 업종 공통": "All sectors", "제조생산": "Manufacturing", "건설": "Construction", "물류": "Logistics", "실험실": "Labs", "리테일": "Retail", "소방": "Fire", "유틸리티": "Utilities", "화학물질": "Chemicals" };
+  const tagSel = new Set();   // 고른 분야 (여러 개면 하나라도 해당하는 법안)
+  const tagsOf = b => sums[b.id]?.tags || [];
 
   /* ---------- 이력서 요약 카드 ---------- */
   let pop = null;
@@ -140,14 +144,20 @@
     const present = new Set(bills.map(lawOf));
     $("lt-laws").innerHTML = ["전체", ...new Set(LAWS.map(x => x[1]))].map(n => `<button class="chip" type="button" data-law="${esc(n)}" aria-pressed="${n === law}" ${n !== "전체" && !present.has(n) ? "disabled" : ""}>${esc(n)}</button>`).join("");
     $("lt-stg").innerHTML = ["전체", ...STAGES].map(x => `<button class="chip" type="button" data-stage="${esc(x)}" aria-pressed="${x === stage}">${esc(SHORT[x] || x)}</button>`).join("");
+    /* 분야 해시태그: 처리 끝난 법안 포함 여부에 맞춰 건수 표시 */
+    const base = bills.filter(b => closed || open(b)), anyTag = base.some(b => tagsOf(b).length);
+    $("lt-tagrow").hidden = !anyTag;
+    if (anyTag) $("lt-tags").innerHTML = `<button class="chip all" type="button" data-tag-all aria-pressed="${!tagSel.size}">${bi("All", "전체")}</button>`
+      + TAGS.map(t => { const n = base.filter(b => tagsOf(b).includes(t)).length; return n ? `<button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${tagSel.has(t)}">${bi("#" + TAG_EN[t], "#" + t)}<i>${n}</i></button>` : ""; }).join("");
     const qq = q.trim();
-    const list = bills.filter(b => (closed || open(b)) && (law === "전체" || lawOf(b) === law) && (stage === "전체" || b.stage === stage) && (!qq || [b.name, b.no, b.proposer, head(b), sums[b.id]?.reason, ...(sums[b.id]?.points || []), sums[b.id]?.raw].join(" ").includes(qq)))
+    const list = bills.filter(b => (closed || open(b)) && (law === "전체" || lawOf(b) === law) && (stage === "전체" || b.stage === stage) && (!tagSel.size || tagsOf(b).some(t => tagSel.has(t))) && (!qq || [b.name, b.no, b.proposer, head(b), ...tagsOf(b), sums[b.id]?.reason, ...(sums[b.id]?.points || []), sums[b.id]?.raw].join(" ").includes(qq)))
       .sort((a, b) => latest(b).localeCompare(latest(a)));
     $("lt-count").innerHTML = `${list.length}건 · 최근 진행 순 <label class="tog"><input type="checkbox" id="lt-closed" ${closed ? "checked" : ""}> 처리 끝난 법안 포함</label>`;
     $("lt-list").innerHTML = list.length ? list.slice(0, limit).map((b, idx) => {
       const at = STAGES.indexOf(b.stage), k = idx - from;
       return `<article class="bill${fx(anim && k >= 0 && k < 8, (o.first ? 450 : 0) + k * 45)}"><h3>${esc(head(b) || b.name)}${hot(b) ? '<span class="new">최근 진행</span>' : ""}${open(b) ? "" : `<span class="res ${passed(b) ? "ok" : ""}">${esc(st(b))}</span>`}</h3>
         <p class="sub">${head(b) ? `<span class="law">${esc(b.name)}</span> · ` : ""}제${esc(b.no)}호 · ${esc(b.proposer)} · ${esc(b.committee || "소관위 미정")}</p>
+        ${tagsOf(b).length ? `<p class="tg">${tagsOf(b).map(t => `<button type="button" data-tag="${esc(t)}" class="${tagSel.has(t) ? "on" : ""}" title="이 분야만 보기">${bi("#" + TAG_EN[t], "#" + t)}</button>`).join("")}</p>` : ""}
         ${why(b)}
         <ol class="steps">${STAGES.map((x, i) => `<li class="${i <= at ? "on" : ""} ${i === at ? "now" : ""}"><b>${esc(SHORT[x] || x)}</b>${fmt(b.dates[x])}</li>`).join("")}</ol>
         ${b.link ? `<a href="${esc(b.link)}" target="_blank" rel="noopener">국회 의안 정보 ↗</a>` : ""}</article>`;
@@ -161,6 +171,9 @@
       const l = e.target.closest("#tracker [data-law]"), g = e.target.closest("#tracker [data-stage]");
       if (l && !l.disabled) { law = l.dataset.law; limit = 30; render({ anim: true }); }
       if (g) { stage = g.dataset.stage; limit = 30; render({ anim: true }); }
+      const tg = e.target.closest("#tracker [data-tag]"), ta = e.target.closest("#tracker [data-tag-all]");
+      if (tg) { const t = tg.dataset.tag, fromCard = !!tg.closest(".tg"); if (fromCard) { tagSel.clear(); tagSel.add(t); } else if (tagSel.has(t)) tagSel.delete(t); else tagSel.add(t); limit = 30; render({ anim: true }); if (fromCard) $("lt-tagrow").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); }
+      if (ta) { tagSel.clear(); limit = 30; render({ anim: true }); }
       if (e.target.id === "lt-more") { limit += 30; render({ anim: true, from: limit - 30 }); }
     });
     document.addEventListener("change", e => { if (e.target.id === "lt-closed") { closed = e.target.checked; limit = 30; render({ anim: true }); } });

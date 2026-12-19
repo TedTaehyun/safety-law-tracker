@@ -82,6 +82,19 @@
 #tracker .why details p{color:var(--mute);margin-top:6px;line-height:1.7}
 #tracker .why details[open] p{animation:fade .35s ease both}
 @media(max-width:560px){#tracker .why .r{grid-template-columns:1fr;gap:0}}
+#tracker .tagrow{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+#tracker .tagrow .tl{font-size:13px;font-weight:650;color:var(--mute);padding-top:7px;white-space:nowrap}
+#tracker .tags .chip{border-radius:999px;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,var(--rule));padding:0 12px;min-height:34px}
+#tracker .tags .chip i{font-style:normal;font-size:12px;color:var(--mute);margin-left:5px}
+#tracker .tags .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+#tracker .tags .chip[aria-pressed=true] i{color:inherit;opacity:.8}
+#tracker .tags .chip.all{color:var(--ink)}
+#tracker .tags .chip.all[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#tracker .tg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}
+#tracker .tg button{font:inherit;font-size:13px;font-weight:600;color:var(--acc);background:none;border:0;padding:0;cursor:pointer}
+#tracker .tg button:hover,#tracker .tg button.on{text-decoration:underline;text-underline-offset:3px}
+#tracker .tg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:560px){#tracker .tagrow{flex-direction:column;gap:4px}#tracker .tagrow .tl{padding-top:0}}
 #tracker .bill a{font-size:14px;color:var(--acc);font-weight:600;text-underline-offset:4px}
 #tracker .more{font:inherit;font-size:15px;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 #tracker .empty{padding:28px 0;color:var(--mute);border-top:1px solid var(--rule)}
@@ -113,9 +126,10 @@ footer .wrap{padding-block:20px}
       <div>
         <div class="bar">
           <div class="chips" id="lt-laws" role="group" aria-label="법률"></div>
-          <input id="lt-q" type="search" placeholder="법안명·의안번호·발의자 검색" aria-label="검색">
+          <input id="lt-q" type="search" placeholder="핵심내용·법안명·의안번호·발의자 검색" aria-label="검색">
         </div>
         <div class="chips" id="lt-stg" role="group" aria-label="진행 단계"></div>
+        <div class="tagrow" id="lt-tagrow" hidden><span class="tl"><span class="en">Sector</span><span class="ko">분야</span></span><div class="chips tags" id="lt-tags" role="group" aria-label="분야"></div></div>
         <p class="count" id="lt-count"></p>
         <div id="lt-list"></div>
       </div>
