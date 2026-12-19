@@ -4,66 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taehyun Lee EHS portfolio</title>
+<link rel="stylesheet" href="assets/site.css">
 <meta name="claude:search" content="A bilingual English and Korean career website for an environment, health and safety planner, with a built-in tracker of safety and health bills in the Korean National Assembly. Careers are company tabs, newest first, each with a line-drawn workplace that draws itself on load, a career record and the areas the experience applies to. Editorial look with a serif display face on white, a portrait, an award medal, site photos and a law-tracker summary card. Also known as an EHS portfolio, online CV or legislative tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
-<style>
-:root{color-scheme:light dark;--hot:light-dark(#b4410f,#f08a5d);--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5d6268,#9aa5a7);--rule:light-dark(#e2e5e7,#243033);--tint:light-dark(#f3f5f5,#121c1e);--acc:light-dark(#0b5d63,#6cc0c4);--serif:"Libre Caslon Text","Noto Serif KR",Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:60px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;font-feature-settings:"tnum"}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em}
-p,ul{margin:0}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-:root:not([data-lang=ko]) .ko,:root[data-lang=ko] .en{display:none!important}
-[hidden]{display:none!important}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes lift{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.fx{animation:lift .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--i,0ms)}
-.tab{transition:color .25s,border-color .35s}
-.intro .kicker,.who h1,.intro .lede,.figs li,.lt,.award,.tabbar{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
-.figs li:nth-child(1){--d:.38s}.figs li:nth-child(2){--d:.46s}.figs li:nth-child(3){--d:.54s}.figs li:nth-child(4){--d:.62s}
-.who h1{--d:.2s}
-.who img{animation:pop .9s cubic-bezier(.2,.8,.2,1.1) both;animation-delay:.1s}
-.cover.go svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.4,.1,.2,1) forwards}
-.cover.go svg rect[fill^="url"]{animation:fade 1.2s .7s both}
-.cover.go .wrap > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.cover.go .wrap > :nth-child(2){animation-delay:.12s}.cover.go .wrap > :nth-child(3){animation-delay:.24s}
-.split.go{animation:rise .7s .15s cubic-bezier(.2,.7,.2,1) both}
-.pre{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.pre.in{opacity:1;transform:none}
-.gal figure.pre{transform:translateY(28px) scale(.97)}
-.gal figure.pre.in{transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pre{opacity:1;transform:none}}
-</style>
-</head>
 <body>
 
-<style>
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
-.top b{font-family:var(--serif);font-weight:500;font-size:19px}
-.top nav{display:flex;align-items:center;gap:6px;font-size:15px}
-.top nav a{text-decoration:none;color:var(--mute);padding:10px 8px}
-.top nav a:hover{color:var(--ink)}
-.lang{font:inherit;font-size:15px;border:0;background:none;color:var(--mute);min-width:44px;min-height:44px;cursor:pointer;padding:0 6px}
-.lang[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
-.lang:focus-visible,.tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.sep{color:var(--rule)}
-@media(max-width:560px){.top nav .ln{display:none}}
-</style>
 <header class="top">
   <div class="wrap">
     <b><span class="en">Taehyun Lee</span><span class="ko">이태현</span></b>
     <nav aria-label="Site">
-      <a href="#tracker"><span class="en">EHS regulation tracker</span><span class="ko">안전보건규제 트래킹</span></a>
+      <a class="pg" href="index.html" aria-current="page"><span class="en">Resume</span><span class="ko">이력서</span></a>
+      <a class="pg" href="tracker.html" ><span class="f"><span class="en">EHS regulation tracker</span><span class="ko">안전보건규제 트래킹</span></span><span class="s"><span class="en">Tracker</span><span class="ko">규제 트래킹</span></span></a>
+      <span class="sep">|</span>
       <a class="ln" href="#career"><span class="en">Career</span><span class="ko">경력</span></a>
       <a class="ln" href="#contact"><span class="en">Contact</span><span class="ko">연락처</span></a>
       <a class="ln" href="https://www.linkedin.com/in/teddylee87" target="_blank" rel="noopener">LinkedIn</a>
@@ -80,7 +35,7 @@ a{color:inherit}
 .kicker{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:18px}
 .intro h1{font-size:clamp(40px,6vw,64px);line-height:1.02}
 .who{display:flex;align-items:center;gap:clamp(18px,2.5vw,28px)}
-.who img{width:clamp(88px,10vw,124px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;flex:none;background:var(--tint)}
+.who img{width:clamp(116px,13vw,164px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;flex:none;background:var(--tint)}
 .intro .lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin-top:22px;max-width:36em}
 .figs{list-style:none;padding:0;border-top:1px solid var(--ink);margin-top:6px}
 .figs li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
@@ -121,25 +76,42 @@ a{color:inherit}
 .lt-tb .empty{color:var(--mute);text-align:left}
 @media(max-width:860px){.intro .wrap{grid-template-columns:minmax(0,1fr)}.award{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(max-width:420px){.figs li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tenure{margin-top:10px;font-size:15px;color:var(--mute);animation:rise .9s .45s cubic-bezier(.2,.7,.2,1) both}
+.tenure b{font-family:var(--serif);font-weight:500;font-size:clamp(18px,1.9vw,22px);color:var(--acc);margin-left:4px;font-variant-numeric:tabular-nums}
+.lt{position:relative}
+.intro.popping{position:relative;z-index:8}
+.lt-tb:not(.open) tr.x{display:none}
+.lt-law{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:help;text-decoration:underline dotted color-mix(in srgb,var(--mute) 60%,transparent);text-underline-offset:4px}
+.lt-law:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lt-tb tbody tr{transition:background-color .2s}
+.lt-tb tbody tr:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.lt-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lt-rows{font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--rule);padding:0 12px;min-height:36px;cursor:pointer;transition:border-color .2s,background-color .2s}
+.lt-rows:hover{border-color:var(--ink)}
+.lt-rows:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lt-foot .lt-go{margin-left:auto}
+.lt-pop{position:absolute;left:12px;right:12px;z-index:6;background:var(--bg);border:1px solid var(--ink);box-shadow:0 12px 32px -12px rgb(0 0 0 / .28);padding:14px 16px 6px;opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .22s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.lt-pop.up{transform:translateY(4px)}
+.lt-pop.on{opacity:1;transform:none}
+.lt-pop .pt{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.lt-pop .pt b{font-size:15px;color:var(--ink)}
+.lt-pop ol{list-style:none;margin:0;padding:0}
+.lt-pop li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.4}
+.lt-pop li:last-child{border-bottom:0}
+.lt-pop li b{font-weight:600;grid-column:1}
+.lt-pop li .m{grid-column:1;color:var(--mute);font-size:12.5px}
+.lt-pop li .s{grid-column:2;grid-row:1 / span 2;align-self:center;text-align:right;white-space:nowrap;font-size:12.5px;color:var(--acc);font-weight:600}
+.lt-pop li time{display:block;color:var(--mute);font-weight:400}
+
 </style>
 <section class="intro">
   <div class="wrap">
     <div>
-      <p class="kicker" style="--d:0s"><span class="en">Environment, Health &amp; Safety · Seoul</span><span class="ko">안전보건(EHS) · 서울</span></p>
-      <div class="who" style="--d:.18s"><img src="img/profile.jpg" width="360" height="360" alt="Portrait of Taehyun Lee"><h1><span class="en">Taehyun (Ted) Lee</span><span class="ko">이태현</span></h1></div>
-      <p class="lede" style="--d:.3s"><span class="en">EHS planner with 11 years across construction, display manufacturing and cosmetics. I turn new and changing regulations into systems that plants, offices, labs and stores can run, and I prove them on site.</span><span class="ko">건설, 디스플레이 제조, 화장품까지 11년 차 안전보건 기획자입니다. 새롭고 다양한 법규를 공장·사무실·실험실·매장이 실제로 운영할 수 있는 체계로 만들고, 현장에서 검증합니다.</span></p>
-      <div class="award" style="--d:.6s">
-      <small><svg viewBox="0 0 48 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15 2h18l-4 18h-10z" fill="currentColor" fill-opacity=".14"/><path d="M15 2l9 20M33 2l-9 20"/><circle cx="24" cy="39" r="17" fill="currentColor" fill-opacity=".14"/><circle cx="24" cy="39" r="12"/><path d="M24 31.5l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2-3.8-3.7 5.2-.8z" fill="currentColor" stroke="none"/></svg><span class="en">Award · 2026</span><span class="ko">수상 · 2026</span></small>
-      <p><span class="en"><strong>Minister of Employment and Labor Award</strong>, grand prize (organization), "Safety Professional of the Year", first National Safety Professionals Convention, Korea Industrial Safety Association. Awarded to Amorepacific; my part was safety lead for the main Osan plant and the company's EHS IT and AI programme.</span><span class="ko"><strong>고용노동부 장관상</strong> — 대한산업안전협회 제1회 전국 안전인 대회 '올해의 안전인' 단체 부문 대상(아모레퍼시픽). 본인 역할: 메인 제조 사업장인 오산 공장 안전 담당, 안전보건 IT 시스템 구축·고도화와 AI 도입.</span><br><a class="src" href="https://www.safety.or.kr/safety/bbs/BMSR00023/view.do?menuNo=200120&amp;boardId=292931" target="_blank" rel="noopener"><span class="en">Korea Industrial Safety Association announcement ↗</span><span class="ko">대한산업안전협회 공지 보기 ↗</span></a></p>
+      <p class="kicker" style="--d:0s"><span class="en">Environment, Health &amp; Safety · Seoul (Amorepacific HQ, Yongsan) · Safety &amp; Health Strategy Team</span><span class="ko">안전보건(EHS) · 서울(용산 아모레퍼시픽 본사) 안전보건전략팀</span></p>
+      <div class="who" style="--d:.18s"><img src="img/profile.jpg" width="360" height="360" alt="Portrait of Taehyun Lee"><div><h1><span class="en">Taehyun (Ted) Lee</span><span class="ko">이태현</span></h1><p class="tenure"><span class="en">in EHS</span><span class="ko">안전보건 경력</span> <b id="tenure"></b></p></div></div>
+      <p class="lede" style="--d:.3s"><span class="en">From construction, display and cosmetics manufacturing to logistics, retail and overseas subsidiaries, I have worked on site, in planning, in subsidiary management and in building HQ-level governance. Strong in EHS IT systems and AI, I bring traditional safety management together with the new practice of AI-driven safety, with results to show for it.</span><span class="ko">건설, 디스플레이 제조, 화장품 제조, 물류, 리테일, 해외 법인까지 다양한 현장을 경험했고, 현장 실무부터 기획·법인 관리, 본사 기준 거버넌스 구축까지 맡아 왔습니다. IT 시스템과 AI에 강점을 두고, 전통적인 안전관리에 AI 안전관리 트렌드를 접목한 검증된 인재입니다.</span></p>
     </div>
-
-    </div>
-    <div class="rcol"><ul class="figs" style="--d:.35s">
-      <li><b>~2,000</b><span class="en">regulations in Korea, the US and China monitored by AI for changes</span><span class="ko">한·미·중 법령 변경 AI 모니터링</span></li>
-      <li><b>17</b><span class="en">countries' safety, health, fire and emergency rules analysed</span><span class="ko">개국 안전·보건·소방·비상대응 규제 분석</span></li>
-      <li><b>136/136</b><span class="en">retail store findings closed in the US, China and Singapore</span><span class="ko">미국·중국·싱가포르 매장 개선사항 완료</span></li>
-      <li><b>891,569</b><span class="en">accident-free man-hours on a 24-hour construction project</span><span class="ko">24시간 건설공사 무재해 인시</span></li>
-    </ul>
+    <div class="rcol">
     <div class="lt" id="lt" style="--d:.75s">
       <span class="lt-h"><b><span class="en">EHS regulation tracker</span><span class="ko">안전보건규제 트래킹</span></b><span class="lt-up" id="lt-up"></span></span>
       <span class="lt-n">
@@ -154,7 +126,10 @@ a{color:inherit}
         <thead><tr><th scope="col"><span class="en">Law</span><span class="ko">법규</span></th><th scope="col" class="n"><span class="en">Bills</span><span class="ko">건수</span></th><th scope="col"><span class="en">Furthest stage</span><span class="ko">가장 앞선 단계</span></th><th scope="col" class="d"><span class="en">Last move</span><span class="ko">최근 진행</span></th></tr></thead>
         <tbody id="lt-tbody"></tbody>
       </table>
-      <a class="lt-go" href="#tracker"><span class="en">Open the tracker →</span><span class="ko">전체 보기 →</span></a>
+      <div class="lt-foot">
+        <button class="lt-rows" id="lt-rows" type="button" aria-expanded="false" aria-controls="lt-tbody" hidden></button>
+        <a class="lt-go" href="tracker.html"><span class="en">Open the tracker →</span><span class="ko">전체 보기 →</span></a>
+      </div>
     </div>
     </div>
   </div>
@@ -177,6 +152,25 @@ a{color:inherit}
 .cover h2{font-size:clamp(36px,5vw,56px)}
 .cover .meta{margin-top:10px;font-size:15px;color:var(--mute)}
 .cover .sum{margin-top:14px;font-size:clamp(17px,1.6vw,19px);max-width:30em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));list-style:none;margin:0 auto;padding-top:clamp(22px,3vw,32px);padding-bottom:0}
+.kpis li{display:grid;gap:6px;padding:4px 24px 4px 0;border-right:1px solid var(--rule)}
+.kpis li + li{padding-left:24px}
+.kpis li:last-child{border-right:0}
+.kpis b{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,40px);line-height:1;white-space:nowrap}
+.kpis span{font-size:15px;color:var(--mute);line-height:1.45}
+.go-k .kpis li{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--k,0) * .09s)}
+@media(max-width:560px){.kpis li,.kpis li + li{padding:12px 0;border-right:0;border-bottom:1px solid var(--rule)}.kpis li:last-child{border-bottom:0}}
+.prize-w{padding-top:clamp(22px,3vw,32px)}
+.prize{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start;background:var(--tint);border-left:3px solid var(--acc);padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,30px)}
+.prize svg{width:56px;height:auto;color:var(--acc)}
+.prize .k{font-size:14px;font-weight:600;color:var(--acc)}
+.prize h3{font-size:clamp(22px,2.4vw,28px);margin:4px 0 8px}
+.prize p{max-width:62em}
+.prize .role{margin-top:6px;color:var(--mute);font-size:15px}
+.prize a{display:inline-block;margin-top:10px;font-size:14px;color:var(--acc);font-weight:600;text-underline-offset:4px}
+.go-k .prize{animation:rise .8s .5s cubic-bezier(.2,.7,.2,1) both}
+.go-k .prize svg{animation:pop .9s .75s cubic-bezier(.2,.8,.2,1.1) both}
+@media(max-width:560px){.prize{grid-template-columns:minmax(0,1fr)}.prize svg{width:44px}}
 @media(max-width:700px){.cover svg{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);opacity:.28}}
 </style>
 <section id="career" aria-label="Career">
@@ -241,6 +235,14 @@ a{color:inherit}
         <p class="sum"><span class="en">Company-wide EHS strategy, regulation and systems for plants, labs, offices and stores in Korea and 17 countries.</span><span class="ko">국내와 해외 17개국의 공장·실험실·사무실·매장을 대상으로 안전보건 전략, 법규 대응, 시스템을 맡고 있습니다.</span></p>
       </div>
     </div>
+    <ul class="wrap kpis"><li style="--k:0"><b>~2,000</b><span><span class="en">regulations in Korea, the US and China monitored by AI for changes</span><span class="ko">한·미·중 법령 변경 AI 모니터링</span></span></li><li style="--k:1"><b>17</b><span><span class="en">countries' safety, health, fire and emergency rules analysed</span><span class="ko">개국 안전·보건·소방·비상대응 규제 분석</span></span></li><li style="--k:2"><b>136/136</b><span><span class="en">retail store findings closed in the US, China and Singapore</span><span class="ko">미국·중국·싱가포르 매장 개선사항 완료</span></span></li></ul>
+    <div class="wrap prize-w"><div class="prize"><svg viewBox="0 0 48 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15 2h18l-4 18h-10z" fill="currentColor" fill-opacity=".14"/><path d="M15 2l9 20M33 2l-9 20"/><circle cx="24" cy="39" r="17" fill="currentColor" fill-opacity=".14"/><circle cx="24" cy="39" r="12"/><path d="M24 31.5l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2-3.8-3.7 5.2-.8z" fill="currentColor" stroke="none"/></svg><div>
+      <p class="k"><span class="en">Award · 2026</span><span class="ko">수상 · 2026</span></p>
+      <h3><span class="en">Minister of Employment and Labor Award</span><span class="ko">고용노동부 장관상</span></h3>
+      <p><span class="en">Grand prize (organization), "Safety Professional of the Year", first National Safety Professionals Convention, Korea Industrial Safety Association. Awarded to Amorepacific.</span><span class="ko">대한산업안전협회 제1회 전국 안전인 대회 '올해의 안전인' 단체 부문 대상 (아모레퍼시픽)</span></p>
+      <p class="role"><span class="en">My part: safety lead for the main Osan plant, and the company's EHS IT systems and AI programme.</span><span class="ko">본인 역할: 메인 제조 사업장인 오산 공장 안전 담당, 안전보건 IT 시스템 구축·고도화와 AI 도입</span></p>
+      <a href="https://www.safety.or.kr/safety/bbs/BMSR00023/view.do?menuNo=200120&amp;boardId=292931" target="_blank" rel="noopener"><span class="en">Korea Industrial Safety Association announcement ↗</span><span class="ko">대한산업안전협회 공지 보기 ↗</span></a>
+    </div></div></div>
     <div class="wrap split">
       <div class="rec">
         <section>
@@ -338,6 +340,7 @@ a{color:inherit}
         <p class="sum"><span class="en">Safety planning for the Paju display complex and nine overseas plants in China, Vietnam and Poland.</span><span class="ko">파주 디스플레이 단지와 중국·베트남·폴란드 해외 9개 법인의 안전 기획을 맡았습니다.</span></p>
       </div>
     </div>
+    <ul class="wrap kpis"><li style="--k:0"><b>9</b><span><span class="en">overseas plants (China 7, Vietnam 1, Poland 1): safety planning and audits</span><span class="ko">개 해외 법인(중국 7·베트남 1·폴란드 1) 안전 기획·점검</span></span></li></ul>
     <div class="wrap split">
       <div class="rec">
         <section>
@@ -422,6 +425,7 @@ a{color:inherit}
         <p class="sum"><span class="en">Site safety at Samsung Display's Asan complex: round-the-clock civil works and a new industrial estate.</span><span class="ko">삼성디스플레이 아산 단지의 24시간 토목공사와 산업단지 조성 현장 안전관리를 맡았습니다.</span></p>
       </div>
     </div>
+    <ul class="wrap kpis"><li style="--k:0"><b>891,569</b><span><span class="en">accident-free man-hours on a 24-hour construction project</span><span class="ko">24시간 건설공사 무재해 인시</span></span></li></ul>
     <div class="wrap split">
       <div class="rec">
         <section>
@@ -473,90 +477,6 @@ footer .wrap{padding-block:20px}
 @media(max-width:820px){.end .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<style>
-#tracker{border-top:1px solid var(--ink);margin-top:clamp(24px,4vw,48px);padding-block:clamp(36px,5vw,64px)}
-#tracker .th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:24px}
-#tracker h2{font-size:clamp(30px,4vw,44px)}
-#tracker .th p{color:var(--mute);margin-top:10px;max-width:40em}
-#tracker .src{font-size:14px;color:var(--mute);text-align:right}
-#tracker .src b{display:block;color:var(--ink);font-weight:600}
-#tracker .smp{display:inline-block;font-size:12px;border:1px dashed var(--rule);padding:0 6px;margin-left:6px;color:var(--mute)}
-#tracker .funnel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:end;padding-bottom:24px;border-bottom:1px solid var(--rule)}
-#tracker .funnel div{display:grid;gap:6px}
-#tracker .funnel i{display:block;background:var(--acc);min-height:3px;transition:height .7s cubic-bezier(.2,.7,.2,1),background-color .3s}
-#tracker .funnel i.z{background:var(--rule)}
-#tracker .funnel span{font-size:13px;color:var(--mute);line-height:1.3}
-#tracker .funnel b{font-family:var(--serif);font-weight:400;font-size:22px}
-#tracker .tm{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);padding-top:24px}
-#tracker .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}
-#tracker .chips{display:flex;flex-wrap:wrap;gap:6px}
-#tracker .chip{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px;min-height:36px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
-#tracker .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-#tracker .chip:disabled{color:var(--mute);cursor:default;border-style:dashed}
-#tracker .chip:focus-visible,#lt-q:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#lt-q{font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;min-height:40px;flex:1 1 200px;background:transparent;color:var(--ink)}
-#tracker .count{font-size:14px;color:var(--mute);margin:14px 0 6px}
-#tracker .tog{margin-left:12px;color:var(--ink);cursor:pointer;white-space:nowrap}
-#tracker .tog input{width:16px;height:16px;vertical-align:-3px;accent-color:var(--acc)}
-#tracker .bill{padding:20px 0;border-top:1px solid var(--rule)}
-#tracker .bill h3{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:650;font-size:17px;line-height:1.4}
-#tracker .bill .sub{font-size:14px;color:var(--mute);margin-top:4px}
-#tracker .new{display:inline-block;font-size:12px;font-weight:700;color:var(--hot);border:1px solid currentColor;padding:0 6px;margin-left:6px;vertical-align:2px}
-#tracker .res{display:inline-block;font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--rule);padding:0 6px;margin-left:6px;vertical-align:2px}
-#tracker .res.ok{color:var(--acc);border-color:currentColor}
-#tracker .steps{list-style:none;padding:0;margin:14px 0 8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-#tracker .steps li{position:relative;padding-top:16px;font-size:12.5px;color:var(--mute);line-height:1.35}
-#tracker .steps li::before{content:"";position:absolute;top:4px;left:0;right:0;border-top:2px solid var(--rule)}
-#tracker .steps li::after{content:"";position:absolute;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--rule)}
-#tracker .steps li.on{color:var(--ink)}
-#tracker .steps li.on::before{border-color:var(--acc)}
-#tracker .steps li.on::after{background:var(--acc);border-color:var(--acc)}
-#tracker .steps li.now::after{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
-#tracker .steps li.now b{color:var(--acc)}
-#tracker .steps b{display:block;font-weight:600}
-#tracker .bill a{font-size:14px;color:var(--acc);font-weight:600;text-underline-offset:4px}
-#tracker .more{font:inherit;font-size:15px;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-#tracker .empty{padding:28px 0;color:var(--mute);border-top:1px solid var(--rule)}
-#tracker .side{align-self:start;position:sticky;top:76px}
-#tracker .side h3{font-size:20px;padding-top:14px;border-top:1px solid var(--ink);margin-bottom:6px}
-#tracker .side > p{font-size:14px;color:var(--mute);margin-bottom:12px}
-#tracker .chg{list-style:none;padding:0;margin:0}
-#tracker .chg li{padding:12px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.5}
-#tracker .chg time{color:var(--mute);font-size:13px;display:block}
-#tracker .chg b{font-weight:650}
-#tracker .chg .t{color:var(--hot);font-weight:700;margin-right:6px}
-#tracker .chg .empty{border:0;padding:8px 0}
-@media(max-width:900px){#tracker .tm{grid-template-columns:minmax(0,1fr)}#tracker .side{position:static}#tracker .src{text-align:left}}
-@media(max-width:560px){#tracker .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}#tracker .funnel span{font-size:12px}}
-</style>
-<section id="tracker" aria-labelledby="lt-title">
-  <div class="wrap">
-    <div class="th">
-      <div>
-        <h2 id="lt-title"><span class="en">EHS regulation tracker</span><span class="ko">안전보건규제 트래킹</span></h2>
-        <p><span class="en">A personal project: safety and health bills in Korea's National Assembly, collected every morning and shown by stage, from proposal to plenary vote. Bill data is in Korean.</span><span class="ko">개인 프로젝트로 운영하는 트래커입니다. 국회에 발의된 안전보건 관계 법률안을 매일 아침 수집해 발의부터 본회의까지 진행 단계를 보여줍니다.</span></p>
-      </div>
-      <p class="src"><b id="lt-upd">–</b><span class="en">data as of · Open National Assembly API</span><span class="ko">데이터 기준 시각 · 출처 열린국회정보</span></p>
-    </div>
-    <div class="funnel" id="lt-funnel" aria-label="단계별 법안 수"></div>
-    <div class="tm">
-      <div>
-        <div class="bar">
-          <div class="chips" id="lt-laws" role="group" aria-label="법률"></div>
-          <input id="lt-q" type="search" placeholder="법안명·의안번호·발의자 검색" aria-label="검색">
-        </div>
-        <div class="chips" id="lt-stg" role="group" aria-label="진행 단계"></div>
-        <p class="count" id="lt-count"></p>
-        <div id="lt-list"></div>
-      </div>
-      <aside class="side">
-        <h3><span class="en">Recent changes</span><span class="ko">최근 변경</span></h3>
-        <p><span class="en">New bills and stage changes found by the daily run.</span><span class="ko">매일 수집할 때 찾은 신규 발의와 단계 변경입니다.</span></p>
-        <ul class="chg" id="lt-chg"></ul>
-      </aside>
-    </div>
-  </div>
-</section>
 <section class="end" id="contact">
   <div class="wrap">
     <div>
@@ -584,26 +504,9 @@ footer .wrap{padding-block:20px}
 </section>
 <footer><div class="wrap"><span class="en">Taehyun (Ted) Lee · updated December 2026</span><span class="ko">이태현 · 2026년 12월 업데이트</span></div></footer>
 
+<script src="assets/site.js"></script>
 <script>
 {
-  const root=document.documentElement;
-  const be=document.getElementById('b-en'),bk=document.getElementById('b-ko');
-  const setLang=l=>{root.dataset.lang=l;root.lang=l;be.setAttribute('aria-pressed',l==='en');bk.setAttribute('aria-pressed',l==='ko');try{localStorage.setItem('lang',l)}catch(e){}};
-  const swap=l=>{
-    if(root.dataset.lang===l)return;
-    setLang(l);
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
-    let k=0;
-    document.querySelectorAll('.intro .wrap > div,.tabbar,[role=tabpanel]:not([hidden]) .cover .wrap,[role=tabpanel]:not([hidden]) .split > *,#tracker .th,#tracker .funnel,#tracker .tm > *,.end .wrap > div').forEach(el=>{
-      const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-      el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:520,delay:k++*50,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
-    });
-  };
-  be.addEventListener('click',()=>swap('en'));
-  bk.addEventListener('click',()=>swap('ko'));
-  let l='en';try{l=localStorage.getItem('lang')||'en'}catch(e){}
-  setLang(l);
-
   const tabs=[...document.querySelectorAll('[role=tab]')];
   const ids=tabs.map(t=>t.getAttribute('aria-controls'));
   const show=(id,focus)=>{
@@ -619,127 +522,56 @@ footer .wrap{padding-block:20px}
   fromHash();
 }
 </script>
+<script>
+(()=>{
+  /* 안전보건 경력: 재직 기간을 합쳐(공백 제외) 오늘까지 매일 1일씩 늘어난다 */
+  const CAREER=[['2015-02-01','2016-12-31'],['2017-12-01','2022-02-28'],['2022-03-01',null]];  /* 삼성물산, LG디스플레이, 아모레퍼시픽(재직 중) */
+  const d0=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=CAREER.reduce((t,[a,b])=>t+Math.round(((b?d0(b):today)-d0(a))/864e5)+1,0);
+  const start=new Date(today);start.setDate(start.getDate()-days+1);           /* 같은 일수를 쉬지 않고 일했다고 볼 때의 시작일 */
+  let y=today.getFullYear()-start.getFullYear();
+  const ann=new Date(start);ann.setFullYear(start.getFullYear()+y);
+  if(ann>today){y--;ann.setFullYear(start.getFullYear()+y)}
+  const dd=Math.round((today-ann)/864e5);
+  const el=document.getElementById('tenure');
+  const put=(a,b)=>el.innerHTML=`<span class="en">${a} yrs ${b} days</span><span class="ko">${a}년 ${b}일</span>`;
+  el.title=`${days.toLocaleString()}일`;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){put(y,dd);return}
+  const t0=performance.now()+500,dur=1400;
+  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-k,3);put(Math.round(y*e),Math.round(dd*e));if(k<1)requestAnimationFrame(step)};
+  put(0,0);requestAnimationFrame(step);
+})();
+</script>
 <script id="lt-seed" type="application/json">{"updated": "2026-12-19 02:14 KST", "source": "열린국회정보 Open API (국회의원 발의법률안)", "keywords": ["중대재해", "산업안전보건법", "산업재해보상보험법", "화학물질관리법", "화학물질의 등록", "위험물안전관리법", "소방시설", "화재의 예방", "전기안전관리법", "고압가스"], "bills": [{"id": "PRC_E3FBB92DDA5641DDA9E9701FB1834A", "no": "2223549", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "서왕진의원 등 10인", "committee": "법제사법위원회", "dates": {"발의": "2026-12-04", "위원회 회부": "2026-12-07", "위원회 상정": null, "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 회부", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E3FBB92DDA5641DDA9E9701FB1834A&ageFrom=22&ageTo=22"}, {"id": "PRC_G2H6F0G2N1P1N1N4L4M8L4S4T6R6S3", "no": "2217035", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "김은혜의원 등 21인", "committee": "법제사법위원회", "dates": {"발의": "2026-02-25", "위원회 회부": "2026-02-26", "위원회 상정": "2026-11-18", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H6F0G2N1P1N1N4L4M8L4S4T6R6S3&ageFrom=22&ageTo=22"}, {"id": "PRC_C2D6B0A1A1I2I1H0I1G0G4F3N2N2L3", "no": "2216807", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "조정훈의원 등 10인", "committee": "법제사법위원회", "dates": {"발의": "2026-02-12", "위원회 회부": "2026-02-13", "위원회 상정": "2026-11-18", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C2D6B0A1A1I2I1H0I1G0G4F3N2N2L3&ageFrom=22&ageTo=22"}, {"id": "PRC_I2Q5Q1P2P2N2O0N9U4V5T3U1S6T2R1", "no": "2216755", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "정춘생의원 등 16인", "committee": "법제사법위원회", "dates": {"발의": "2026-02-11", "위원회 회부": "2026-02-12", "위원회 상정": "2026-11-18", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2Q5Q1P2P2N2O0N9U4V5T3U1S6T2R1&ageFrom=22&ageTo=22"}, {"id": "PRC_O2W5T0S9B0A3X1F6E5B9A0Z1I4F5E2", "no": "2212746", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "박홍배의원 등 12인", "committee": "법제사법위원회", "dates": {"발의": "2025-09-05", "위원회 회부": "2025-09-08", "위원회 상정": "2026-07-27", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2W5T0S9B0A3X1F6E5B9A0Z1I4F5E2&ageFrom=22&ageTo=22"}, {"id": "PRC_Q2P6B0X7V0U1T1T3C2A0Z3X4Y5G0F6", "no": "2219829", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "김남근의원 등 16인", "committee": "법제사법위원회", "dates": {"발의": "2026-07-08", "위원회 회부": "2026-07-09", "위원회 상정": null, "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 회부", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2P6B0X7V0U1T1T3C2A0Z3X4Y5G0F6&ageFrom=22&ageTo=22"}, {"id": "PRC_U2S5T0B5C0A7B1Z7Z2X6G5G2E5F3D1", "no": "2211619", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "김주영의원 등 10인", "committee": "법제사법위원회", "dates": {"발의": "2025-07-22", "위원회 회부": "2025-07-23", "위원회 상정": "2026-07-08", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2S5T0B5C0A7B1Z7Z2X6G5G2E5F3D1&ageFrom=22&ageTo=22"}, {"id": "PRC_Z2Y5W0X6E2F5E1E5D1B1B4X8Y7W6X6", "no": "2211142", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "민형배의원 등 12인", "committee": "법제사법위원회", "dates": {"발의": "2025-06-27", "위원회 회부": "2025-06-30", "위원회 상정": "2026-07-08", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Z2Y5W0X6E2F5E1E5D1B1B4X8Y7W6X6&ageFrom=22&ageTo=22"}, {"id": "PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9", "no": "2218054", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "김정재의원 등 10인", "committee": "법제사법위원회", "dates": {"발의": "2026-04-02", "위원회 회부": "2026-04-03", "위원회 상정": null, "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 회부", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9&ageFrom=22&ageTo=22"}, {"id": "PRC_J2H5G0G3O0P7N1O0N1L1L0H3I9G3G4", "no": "2209031", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "구자근의원 등 12인", "committee": "법제사법위원회", "dates": {"발의": "2025-03-18", "위원회 회부": "2025-03-19", "위원회 상정": "2025-11-12", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2H5G0G3O0P7N1O0N1L1L0H3I9G3G4&ageFrom=22&ageTo=22"}, {"id": "PRC_T2S4S0R5N3L1K1L6K3S3Q2P9Q9O8M8", "no": "2203704", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "이학영의원 등 11인", "committee": "법제사법위원회", "dates": {"발의": "2024-09-05", "위원회 회부": "2024-09-06", "위원회 상정": "2024-12-06", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2S4S0R5N3L1K1L6K3S3Q2P9Q9O8M8&ageFrom=22&ageTo=22"}, {"id": "PRC_H2Y4P0M6U1R7A1D5B3R3P0B6Z0D2F0", "no": "2200549", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "임이자의원 등 108인", "committee": "법제사법위원회", "dates": {"발의": "2024-06-17", "위원회 회부": "2024-06-18", "위원회 상정": "2024-08-23", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2Y4P0M6U1R7A1D5B3R3P0B6Z0D2F0&ageFrom=22&ageTo=22"}, {"id": "PRC_K2T4R0S6R0P3L0S9R4Q3R2P5X6V8U3", "no": "2200270", "name": "중대재해 처벌 등에 관한 법률 일부개정법률안", "keyword": "중대재해", "proposer": "홍기원의원 등 15인", "committee": "법제사법위원회", "dates": {"발의": "2024-06-10", "위원회 회부": "2024-06-11", "위원회 상정": "2024-08-23", "위원회 의결": null, "법사위 체계·자구 심사": null, "본회의": null}, "status": "진행 중", "stage": "위원회 상정", "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2T4R0S6R0P3L0S9R4Q3R2P5X6V8U3&ageFrom=22&ageTo=22"}], "sample": true}</script>
+<script src="assets/tracker.js"></script>
 <script>
 {
-  const STAGES=["발의","위원회 회부","위원회 상정","위원회 의결","법사위 체계·자구 심사","본회의"];
-  const SHORT={"법사위 체계·자구 심사":"체계·자구 심사"};
-  const STAGE_EN={"발의":"Proposed","위원회 회부":"Referred","위원회 상정":"In committee","위원회 의결":"Committee passed","법사위 체계·자구 심사":"Legal review","본회의":"Plenary"};
-  const SC=["#9fc3c5","#6aa4a8","#0b5d63","#2f7f6d","#6f8f3c","#b4410f"];
-  const LAWS=[["중대재해","중대재해처벌법"],["산업안전보건법","산업안전보건법"],["화학물질","화학물질 관련"],["위험물안전관리법","위험물안전관리법"],["소방시설","소방 관련"],["화재의 예방","소방 관련"],["전기안전관리법","전기안전관리법"],["고압가스","고압가스 관련"]];
-  const LAW_EN={"중대재해처벌법":"Serious Accidents Act","산업안전보건법":"OSH Act","화학물질 관련":"Chemicals","위험물안전관리법":"Hazardous Materials Act","소방 관련":"Fire safety","전기안전관리법":"Electrical Safety Act","고압가스 관련":"High-pressure gas","기타":"Other"};
-  const lawOf=b=>{for(const [k,n] of LAWS) if((b.name||'').includes(k)) return n; return '기타'};
-  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const $=id=>document.getElementById(id);
-  const fmt=d=>d?d.slice(2).replaceAll('-','.'):'';
-  const day=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
-  const st=b=>b.status||'진행 중', open=b=>st(b)==='진행 중', passed=b=>/가결/.test(st(b));
-  const latest=b=>Object.values(b.dates||{}).filter(Boolean).sort().at(-1);
-  const bi=(en,ko)=>`<span class="en">${esc(en)}</span><span class="ko">${esc(ko)}</span>`;
-  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* number count-up from the value shown now to the new value */
-  const tween=(el,to,dur=1100,wait=0)=>{
-    const from=+(el.dataset.v||0);el.dataset.v=to;cancelAnimationFrame(el._raf);clearTimeout(el._t);
-    if(calm||from===to){el.textContent=to;return}
-    el._t=setTimeout(()=>{const t0=performance.now();
-      const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)el._raf=requestAnimationFrame(step)};
-      el._raf=requestAnimationFrame(step)},wait);
-  };
-  const fx=(on,ms)=>on?` fx" style="--i:${ms}ms`:'';
-  let data=null,changes=[],law='전체',stage='전체',q='',closed=false,limit=30,hot=()=>false;
-
-  /* parts that change in place, so their sizes can animate */
-  $('lt-funnel').innerHTML=STAGES.map(x=>`<div><b>0</b><i class="z" style="height:3px"></i><span>${esc(SHORT[x]||x)}</span></div>`).join('');
-  $('lt-bar').innerHTML=STAGES.map((x,i)=>`<i style="width:0;background:${SC[i]}"></i>`).join('');
-
-  function summary(){
-    const bills=data.bills, ref=day(data.updated.slice(0,10));
-    hot=b=>{const l=latest(b);return !!l&&(ref-day(l))/864e5<=45};
-    const op=bills.filter(open);
-    const wait=Math.max(0,800-performance.now());   /* start once the card has risen into place */
-    $('lt-up').textContent=data.updated+(data.sample?' · 예시':'');
-    tween($('lt-open'),op.length,1200,wait);
-    tween($('lt-hot'),bills.filter(hot).length,1200,wait+80);
-    tween($('lt-pass'),bills.filter(passed).length,1200,wait+160);
-    const per=STAGES.map(x=>op.filter(b=>b.stage===x).length),tot=Math.max(1,op.length);
-    const segs=$('lt-bar').children;
-    setTimeout(()=>per.forEach((n,i)=>segs[i].style.width=n/tot*100+'%'),wait);
-    $('lt-leg').innerHTML=per.map((n,i)=>n?`<span class="${fx(!calm,wait+300+i*60)}"><i style="background:${SC[i]}"></i>${esc(SHORT[STAGES[i]]||STAGES[i])} ${n}</span>`:'').join('');
-    /* pending bills per law, most recent movement first */
-    const g={};
-    op.forEach(b=>{const n=lawOf(b),r=g[n]||(g[n]={n,c:0,s:-1,d:''});r.c++;r.s=Math.max(r.s,STAGES.indexOf(b.stage));const l=latest(b)||'';if(l>r.d)r.d=l});
-    const rows=Object.values(g).sort((a,b)=>b.d.localeCompare(a.d)||b.c-a.c);
-    $('lt-tbody').innerHTML=rows.length?rows.map((r,i)=>{const s=STAGES[r.s]||'',rec=r.d&&(ref-day(r.d))/864e5<=7;
-      return `<tr class="${rec?'rec':''}${fx(!calm,wait+380+i*60)}"><th scope="row">${bi(LAW_EN[r.n]||r.n,r.n)}</th><td class="n">${r.c}</td><td>${bi(STAGE_EN[s]||s,SHORT[s]||s)}</td><td class="d">${fmt(r.d)}</td></tr>`}).join('')
-      :`<tr><td colspan="4" class="empty">${bi('No pending bills','진행 중인 법안이 없습니다')}</td></tr>`;
-  }
-  function render(o={}){
-    const bills=data.bills, anim=o.anim&&!calm, from=o.from||0;
-    $('lt-upd').innerHTML=esc(data.updated)+(data.sample?'<span class="smp">예시 데이터</span>':'');
-    const per=STAGES.map(x=>bills.filter(b=>open(b)&&b.stage===x).length),mx=Math.max(1,...per);
-    [...$('lt-funnel').children].forEach((d,i)=>{const bar=d.children[1];tween(d.firstElementChild,per[i],700);bar.className=per[i]?'':'z';bar.style.height=Math.round(per[i]/mx*56)+3+'px'});
-    const present=new Set(bills.map(lawOf));
-    $('lt-laws').innerHTML=['전체',...new Set(LAWS.map(x=>x[1]))].map(n=>`<button class="chip" type="button" data-law="${esc(n)}" aria-pressed="${n===law}" ${n!=='전체'&&!present.has(n)?'disabled':''}>${esc(n)}</button>`).join('');
-    $('lt-stg').innerHTML=['전체',...STAGES].map(x=>`<button class="chip" type="button" data-stage="${esc(x)}" aria-pressed="${x===stage}">${esc(SHORT[x]||x)}</button>`).join('');
-    const qq=q.trim();
-    const list=bills.filter(b=>(closed||open(b))&&(law==='전체'||lawOf(b)===law)&&(stage==='전체'||b.stage===stage)&&(!qq||[b.name,b.no,b.proposer].join(' ').includes(qq)))
-      .sort((a,b)=>(latest(b)||'').localeCompare(latest(a)||''));
-    $('lt-count').innerHTML=`${list.length}건 · 최근 진행 순 <label class="tog"><input type="checkbox" id="lt-closed" ${closed?'checked':''}> 처리 끝난 법안 포함</label>`;
-    $('lt-list').innerHTML=list.length?list.slice(0,limit).map((b,idx)=>{
-      const at=STAGES.indexOf(b.stage),k=idx-from;
-      return `<article class="bill${fx(anim&&k>=0&&k<8,k*45)}"><h3>${esc(b.name)}${hot(b)?'<span class="new">최근 진행</span>':''}${open(b)?'':`<span class="res ${passed(b)?'ok':''}">${esc(st(b))}</span>`}</h3>
-        <p class="sub">제${esc(b.no)}호 · ${esc(b.proposer)} · ${esc(b.committee||'소관위 미정')}</p>
-        <ol class="steps">${STAGES.map((x,i)=>`<li class="${i<=at?'on':''} ${i===at?'now':''}"><b>${esc(SHORT[x]||x)}</b>${fmt(b.dates[x])}</li>`).join('')}</ol>
-        ${b.link?`<a href="${esc(b.link)}" target="_blank" rel="noopener">국회 의안 정보 ↗</a>`:''}</article>`}).join('')
-      +(list.length>limit?`<button class="more" id="lt-more" type="button">${Math.min(30,list.length-limit)}건 더 보기 (남은 ${list.length-limit}건)</button>`:'')
-      :`<p class="empty${fx(anim,0)}">조건에 맞는 법안이 없습니다.</p>`;
-  }
-  function load(){
-    summary();render({anim:true});
-    $('lt-chg').innerHTML=changes.length?changes.slice(0,12).map((c,i)=>`<li class="${fx(!calm,i*40)}"><time>${esc(c.date)}</time><span class="t">${esc(c.type)}</span><b>${esc(c.name)}</b><br>${c.from?esc(c.from)+' → ':''}${esc(c.stage)}</li>`).join('')
-      :'<li class="empty">아직 기록된 변경이 없습니다. 매일 수집이 이어지면 여기에 쌓입니다.</li>';
-  }
-  document.addEventListener('click',e=>{
-    const l=e.target.closest('#tracker [data-law]'),g=e.target.closest('#tracker [data-stage]');
-    if(l&&!l.disabled){law=l.dataset.law;limit=30;render({anim:true})}
-    if(g){stage=g.dataset.stage;limit=30;render({anim:true})}
-    if(e.target.id==='lt-more'){limit+=30;render({anim:true,from:limit-30})}
-  });
-  document.addEventListener('change',e=>{if(e.target.id==='lt-closed'){closed=e.target.checked;limit=30;render({anim:true})}});
-  $('lt-q').addEventListener('input',e=>{q=e.target.value;limit=30;render()});
-  /* real data first; the built-in example is only a fallback when data/ cannot be read */
-  let seed=null;try{seed=JSON.parse($('lt-seed').textContent)}catch(e){}
-  (async()=>{
-    const slow=setTimeout(()=>{if(!data&&seed){data=seed;load()}},3000);
-    let fresh=null;
-    try{const r=await fetch('data/bills.json',{cache:'no-store'});if(r.ok)fresh=await r.json()}catch(e){}
-    try{const r=await fetch('data/changes.json',{cache:'no-store'});if(r.ok)changes=await r.json()}catch(e){}
-    clearTimeout(slow);
-    if(fresh&&fresh.bills)data=fresh;else if(!data)data=seed;
-    if(data)load();
-  })();
-}
-{
-  /* motion: cover line drawing, number count-up, reveal below the fold */
+  /* motion: cover line drawing, figures and award entrance, reveal below the fold */
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.cover svg').forEach(svg=>svg.querySelectorAll('path,rect,circle').forEach(el=>{if(el.getAttribute('fill')?.startsWith('url'))return;el.setAttribute('pathLength','1')}));
-  const play=panel=>{if(calm||!panel)return;const c=panel.querySelector('.cover'),sp=panel.querySelector('.split');[c,sp].forEach(x=>{if(!x)return;x.classList.remove('go');void x.offsetWidth;x.classList.add('go')})};
+  /* figures under each company count up, the first time they come into view and on every tab change */
+  const count=panel=>{if(calm||!panel)return;panel.querySelectorAll('.kpis b').forEach((b,i)=>{
+      const orig=b.dataset.o||(b.dataset.o=b.textContent);if(!/\d/.test(orig))return;cancelAnimationFrame(b._r);
+      const t0=performance.now()+250+i*90,dur=1300;
+      const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-k,3);
+        b.textContent=orig.replace(/\d[\d,]*/g,m=>{const n=+m.replaceAll(',',''),v=Math.round(n*e);return m.includes(',')?v.toLocaleString('en-US'):String(v)});
+        if(k<1)b._r=requestAnimationFrame(step);else b.textContent=orig};
+      b._r=requestAnimationFrame(step)})};
+  const kick=panel=>{if(calm||!panel)return;panel.classList.remove('go-k');void panel.offsetWidth;panel.classList.add('go-k');count(panel)};
+  const seen=new WeakSet();
+  const kio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const p=x.target.closest('[role=tabpanel]');kio.unobserve(x.target);if(!seen.has(p)){seen.add(p);kick(p)}}}),{rootMargin:'0px 0px -10% 0px'}):null;
+  const play=panel=>{if(calm||!panel)return;const c=panel.querySelector('.cover'),sp=panel.querySelector('.split');[c,sp].forEach(x=>{if(!x)return;x.classList.remove('go');void x.offsetWidth;x.classList.add('go')});
+    const k=panel.querySelector('.kpis');if(!k)return;
+    if(k.getBoundingClientRect().top<innerHeight){seen.add(panel);kick(panel)}else if(kio&&!seen.has(panel))kio.observe(k)};
   play(document.querySelector('[role=tabpanel]:not([hidden])'));
   document.querySelectorAll('[role=tab]').forEach(t=>t.addEventListener('click',()=>play(document.getElementById(t.getAttribute('aria-controls')))));
   window.addEventListener('hashchange',()=>play(document.querySelector('[role=tabpanel]:not([hidden])')));
 
   if(!calm){
-    document.querySelectorAll('.figs b').forEach((b,i)=>{
-      const orig=b.textContent,nums=orig.match(/\d[\d,]*/g);if(!nums)return;
-      const t0=performance.now()+380+i*80,dur=1300;
-      const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-k,3);let j=0;
-        b.textContent=orig.replace(/\d[\d,]*/g,m=>{const n=+m.replaceAll(',',''),v=Math.round(n*e);return m.includes(',')?v.toLocaleString('en-US'):String(v)});
-        if(k<1)requestAnimationFrame(step);else b.textContent=orig};
-      requestAnimationFrame(step);
-    });
     if('IntersectionObserver' in window){
       const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
-      document.querySelectorAll('.rec section,.apply,.gal figure,#tracker .th,#tracker .funnel,#tracker .tm,.end .wrap > div').forEach((el,i)=>{
+      document.querySelectorAll('.rec section,.apply,.gal figure,.end .wrap > div').forEach((el,i)=>{
         if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');if(el.matches('.gal figure'))el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)}
       });
     }
