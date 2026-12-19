@@ -1,10 +1,10 @@
 {
- "at": "2026-12-20 00:28 KST",
+ "at": "2026-12-20 01:08 KST",
  "model": "claude-haiku-5-5",
+ "key_format": "Claude API 키 형식이 아님 (sk-ant-api 로 시작해야 함)",
  "ai": "키 있음",
- "last_error": "AuthenticationError: 401 Invalid bearer token (request_id: req_011CiBKbEzyrtu9c1TFUQvX3, path: /v1/messages, type: authentication_error)",
- "summarized_new": 0,
- "failed": 5,
+ "summarized_new": 265,
+ "failed": 0,
  "raw_total": 265,
- "summarized_total": 0
+ "summarized_total": 265
 }
