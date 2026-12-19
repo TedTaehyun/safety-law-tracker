@@ -128,14 +128,22 @@ def main():
     cache = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     key = os.environ.get("ASSEMBLY_API_KEY", "")
 
+    # 실행 결과를 data/summary_status.json 에 남긴다 (Actions 로그를 열지 않아도 원인을 알 수 있게)
+    status = {"at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"), "model": MODEL}
     client = None
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        import anthropic
-        client = anthropic.Anthropic()
+    if os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        try:
+            import anthropic
+            client = anthropic.Anthropic()
+            status["ai"] = "키 있음"
+        except Exception as e:
+            status.update(ai="SDK 오류", last_error=f"{type(e).__name__}: {str(e)[:300]}")
+            print("anthropic 패키지를 불러오지 못했습니다:", status["last_error"])
     else:
+        status["ai"] = "키 없음 (ANTHROPIC_API_KEY 시크릿이 비어 있거나 이름이 다름)"
         print("ANTHROPIC_API_KEY 가 없어 원문만 수집하고 요약은 건너뜁니다.")
 
-    fetched = summarized = failed = 0
+    fetched = summarized = failed = streak = 0
     for b in bills:
         c = cache.get(b["id"], {})
         # 1) 원문: 아직 없으면(등록 전 포함) 받아온다
@@ -158,9 +166,15 @@ def main():
             continue
         try:
             out = summarize(client, b, c["raw"])
+            streak = 0
         except Exception as e:  # API 오류여도 나머지는 계속
-            print(f"  [{b['no']}] 요약 실패: {type(e).__name__}: {str(e)[:200]}")
+            status["last_error"] = f"{type(e).__name__}: {str(e)[:300]}"
+            print(f"  [{b['no']}] 요약 실패: {status['last_error']}")
             failed += 1
+            streak += 1
+            if streak >= 5:  # 키·잔액 문제처럼 계속 같은 오류면 더 부르지 않는다
+                print("  연속 5건 실패로 요약을 멈춥니다.")
+                client = None
             continue
         if out:
             c.update(out, hash=digest, model=MODEL, at=datetime.now(KST).strftime("%Y-%m-%d"))
@@ -177,6 +191,8 @@ def main():
     (DATA / "headlines.json").write_text(json.dumps(
         {k: v["headline"] for k, v in cache.items() if v.get("headline")}, ensure_ascii=False), encoding="utf-8")
     have = sum(1 for v in cache.values() if v.get("headline"))
+    status.update(summarized_new=summarized, failed=failed, raw_total=len(cache), summarized_total=have)
+    (DATA / "summary_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"완료: 원문 신규 {fetched}건, 요약 신규 {summarized}건, 실패 {failed}건 "
           f"(전체 {len(bills)}건 중 원문 {len(cache)}건, 요약 {have}건)")
 
