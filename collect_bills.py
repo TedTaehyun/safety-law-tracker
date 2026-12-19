@@ -132,7 +132,8 @@ def collect(key, old):
         page, got = 1, {}
         try:
             while True:
-                total, rows = rows_of(fetch(kw, key, page))
+                # 앞 키워드가 끝내 실패했으면 서버 장애로 보고 짧게만 시도한다 (실행이 수십 분 늘어나는 것 방지)
+                total, rows = rows_of(fetch(kw, key, page, retries=2 if failed else 5))
                 for b in rows:
                     got.setdefault(b["BILL_ID"], normalize(b, kw))
                 print(f"  {kw}: {total}건 (페이지 {page})")
