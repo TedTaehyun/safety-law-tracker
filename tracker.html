@@ -68,6 +68,20 @@
 #tracker .steps li.now::after{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
 #tracker .steps li.now b{color:var(--acc)}
 #tracker .steps b{display:block;font-weight:600}
+#tracker .bill .sub .law{color:var(--ink);font-weight:550}
+#tracker .why{margin:14px 0 4px;padding:14px 16px;background:color-mix(in srgb,var(--acc) 5%,var(--bg));border-left:3px solid var(--acc);font-size:14.5px;line-height:1.65}
+#tracker .why.plain{background:none;border:0;padding:0;margin:10px 0 0}
+#tracker .why .wt{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--acc);margin-bottom:8px}
+#tracker .why .wt span{font-weight:600;color:var(--mute);border:1px solid var(--rule);padding:0 5px;margin-left:6px;font-size:11px}
+#tracker .why .r{display:grid;grid-template-columns:4.6em 1fr;gap:10px;margin-top:4px}
+#tracker .why .r>b{font-size:13px;color:var(--mute);font-weight:650;padding-top:1px}
+#tracker .why ul{margin:0;padding-left:1.1em}
+#tracker .why li{margin:2px 0}
+#tracker .why details{margin-top:10px;font-size:13.5px}
+#tracker .why summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:13px;width:fit-content}
+#tracker .why details p{color:var(--mute);margin-top:6px;line-height:1.7}
+#tracker .why details[open] p{animation:fade .35s ease both}
+@media(max-width:560px){#tracker .why .r{grid-template-columns:1fr;gap:0}}
 #tracker .bill a{font-size:14px;color:var(--acc);font-weight:600;text-underline-offset:4px}
 #tracker .more{font:inherit;font-size:15px;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 #tracker .empty{padding:28px 0;color:var(--mute);border-top:1px solid var(--rule)}

@@ -33,7 +33,8 @@
   };
 
   const card = $("lt"), page = $("tracker");
-  let data = null, changes = [], hot = () => false, groups = [];
+  let data = null, changes = [], hot = () => false, groups = [], sums = {};
+  const head = b => sums[b.id]?.headline || "";
   let law = "전체", stage = "전체", q = "", closed = false, limit = 30, expanded = false;
 
   /* ---------- 이력서 요약 카드 ---------- */
@@ -92,7 +93,7 @@
     popRow = tr; popAt = performance.now();
     const top = r.bills.slice(0, POP_MAX);
     pop.innerHTML = `<p class="pt"><b>${bi(LAW_EN[r.n] || r.n, r.n)}</b><span>${bi(`latest ${top.length} of ${r.c}`, `최근 진행 ${top.length}건 / 전체 ${r.c}건`)}</span></p>`
-      + `<ol>${top.map(b => `<li><b>${esc(b.name)}</b><span class="m">${esc(b.proposer)} · 제${esc(b.no)}호</span><span class="s">${esc(SHORT[b.stage] || b.stage)} <time>${fmt(latest(b))}</time></span></li>`).join("")}</ol>`;
+      + `<ol>${top.map(b => `<li><b>${esc(head(b) || b.name)}</b><span class="m">${esc(b.proposer)} · 제${esc(b.no)}호</span><span class="s">${esc(SHORT[b.stage] || b.stage)} <time>${fmt(latest(b))}</time></span></li>`).join("")}</ol>`;
     pop.hidden = false; card.closest("section")?.classList.add("popping");
     const cr = card.getBoundingClientRect(), rr = tr.getBoundingClientRect(), h = pop.offsetHeight;
     const below = rr.bottom + h + 8 <= innerHeight || rr.top - h - 8 < 72;   // 72: 상단 고정 메뉴 높이만큼 여유
@@ -120,6 +121,17 @@
   /* ---------- 트래킹 페이지 ---------- */
   if (page) $("lt-funnel").innerHTML = STAGES.map(x => `<div><b>0</b><i class="z" style="height:3px"></i><span>${esc(SHORT[x] || x)}</span></div>`).join("");
 
+  /* 제안이유 및 주요내용: AI 요약 + 원문(접기) */
+  const paras = t => t.split("\n").map(x => `<p>${esc(x)}</p>`).join("");
+  function why(b) {
+    const s = sums[b.id]; if (!s || !s.raw) return "";
+    const raw = `<details class="raw"><summary>${s.reason ? "원문 보기" : "제안이유 및 주요내용 원문"}</summary>${paras(s.raw)}</details>`;
+    if (!s.reason) return `<div class="why plain">${raw}</div>`;
+    return `<div class="why"><p class="wt">제안이유 및 주요내용 <span>AI 요약</span></p>
+        <p class="r"><b>제안이유</b>${esc(s.reason)}</p>
+        ${s.points?.length ? `<div class="r"><b>주요내용</b><ul>${s.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${raw}</div>`;
+  }
+
   function render(o = {}) {
     const bills = data.bills, anim = o.anim && !calm, from = o.from || 0;
     $("lt-upd").innerHTML = esc(data.updated) + (data.sample ? '<span class="smp">예시 데이터</span>' : "");
@@ -129,13 +141,14 @@
     $("lt-laws").innerHTML = ["전체", ...new Set(LAWS.map(x => x[1]))].map(n => `<button class="chip" type="button" data-law="${esc(n)}" aria-pressed="${n === law}" ${n !== "전체" && !present.has(n) ? "disabled" : ""}>${esc(n)}</button>`).join("");
     $("lt-stg").innerHTML = ["전체", ...STAGES].map(x => `<button class="chip" type="button" data-stage="${esc(x)}" aria-pressed="${x === stage}">${esc(SHORT[x] || x)}</button>`).join("");
     const qq = q.trim();
-    const list = bills.filter(b => (closed || open(b)) && (law === "전체" || lawOf(b) === law) && (stage === "전체" || b.stage === stage) && (!qq || [b.name, b.no, b.proposer].join(" ").includes(qq)))
+    const list = bills.filter(b => (closed || open(b)) && (law === "전체" || lawOf(b) === law) && (stage === "전체" || b.stage === stage) && (!qq || [b.name, b.no, b.proposer, head(b), sums[b.id]?.reason, ...(sums[b.id]?.points || []), sums[b.id]?.raw].join(" ").includes(qq)))
       .sort((a, b) => latest(b).localeCompare(latest(a)));
     $("lt-count").innerHTML = `${list.length}건 · 최근 진행 순 <label class="tog"><input type="checkbox" id="lt-closed" ${closed ? "checked" : ""}> 처리 끝난 법안 포함</label>`;
     $("lt-list").innerHTML = list.length ? list.slice(0, limit).map((b, idx) => {
       const at = STAGES.indexOf(b.stage), k = idx - from;
-      return `<article class="bill${fx(anim && k >= 0 && k < 8, (o.first ? 450 : 0) + k * 45)}"><h3>${esc(b.name)}${hot(b) ? '<span class="new">최근 진행</span>' : ""}${open(b) ? "" : `<span class="res ${passed(b) ? "ok" : ""}">${esc(st(b))}</span>`}</h3>
-        <p class="sub">제${esc(b.no)}호 · ${esc(b.proposer)} · ${esc(b.committee || "소관위 미정")}</p>
+      return `<article class="bill${fx(anim && k >= 0 && k < 8, (o.first ? 450 : 0) + k * 45)}"><h3>${esc(head(b) || b.name)}${hot(b) ? '<span class="new">최근 진행</span>' : ""}${open(b) ? "" : `<span class="res ${passed(b) ? "ok" : ""}">${esc(st(b))}</span>`}</h3>
+        <p class="sub">${head(b) ? `<span class="law">${esc(b.name)}</span> · ` : ""}제${esc(b.no)}호 · ${esc(b.proposer)} · ${esc(b.committee || "소관위 미정")}</p>
+        ${why(b)}
         <ol class="steps">${STAGES.map((x, i) => `<li class="${i <= at ? "on" : ""} ${i === at ? "now" : ""}"><b>${esc(SHORT[x] || x)}</b>${fmt(b.dates[x])}</li>`).join("")}</ol>
         ${b.link ? `<a href="${esc(b.link)}" target="_blank" rel="noopener">국회 의안 정보 ↗</a>` : ""}</article>`;
     }).join("")
@@ -169,9 +182,11 @@
   let seed = null; try { seed = JSON.parse($("lt-seed").textContent); } catch (e) { }
   (async () => {
     const slow = setTimeout(() => { if (!data && seed) { data = seed; load(); } }, 3000);
-    let fresh = null;
-    try { const r = await fetch("data/bills.json", { cache: "no-store" }); if (r.ok) fresh = await r.json(); } catch (e) { }
-    if (page) try { const r = await fetch("data/changes.json", { cache: "no-store" }); if (r.ok) changes = await r.json(); } catch (e) { }
+    const get = u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    /* 핵심 제목·요약: 트래킹 페이지는 전체(summaries), 이력서 카드는 제목만(headlines) */
+    const [fresh, chg, sm] = await Promise.all([get("data/bills.json"), page ? get("data/changes.json") : null, get(page ? "data/summaries.json" : "data/headlines.json")]);
+    if (chg) changes = chg;
+    if (sm) sums = page ? sm : Object.fromEntries(Object.entries(sm).map(([k, v]) => [k, { headline: v }]));
     clearTimeout(slow);
     if (fresh && fresh.bills) data = fresh; else if (!data) data = seed;
     if (data) load();
