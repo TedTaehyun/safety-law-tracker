@@ -9,6 +9,13 @@
 - `index.html` : 이력서 (첫 화면의 규제 요약 카드는 `data/bills.json`·`data/headlines.json` 사용)
 - `tracker.html` : 안전보건규제 트래킹 전체 목록 (`data/bills.json`·`data/summaries.json` 사용)
 
+## 법정의무 진단기 (`diagnose.html`, 준비 중)
+- 업종·상시근로자 수·작업 조건을 넣으면 해당 법정의무를 보여주는 페이지 (`assets/diagnose.js`, `data/rules.json`)
+- 공개 화면에는 '검증 상태'가 **Ted 감수 완료**인 항목만 보인다. 감수 전에는 "감수 중" 안내만 나온다.
+- 내 PC에서 열면(localhost·파일) 감수 전 항목까지 미리보기로 보인다: `python -m http.server` 후 `http://localhost:8000/diagnose.html`
+- 규칙 수정 순서: Claude Sheet '법정의무 진단기 규칙표'에서 수정·감수 → CSV로 내려받기 → `python tools/sheet_to_rules.py 규칙표.csv` → 커밋
+- 공개 전까지 `noindex`이고 다른 페이지 메뉴에는 링크하지 않았다. 공개할 때 `noindex`를 지우고 메뉴에 추가한다.
+
 ## 처음 설정 (한 번만)
 1. GitHub에서 새 저장소를 만들고 이 폴더 내용을 올린다.
 2. 저장소 Settings → Secrets and variables → Actions → New repository secret

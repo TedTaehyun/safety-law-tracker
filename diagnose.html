@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>법정의무 진단기 · Taehyun Lee</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Noto+Serif+KR:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <b><span class="en">Taehyun Lee</span><span class="ko">이태현</span></b>
+    <nav aria-label="Site">
+      <a class="pg" href="index.html"><span class="en">Resume</span><span class="ko">이력서</span></a>
+      <a class="pg" href="tracker.html"><span class="f"><span class="en">EHS regulation tracker</span><span class="ko">안전보건규제 트래킹</span></span><span class="s"><span class="en">Tracker</span><span class="ko">규제 트래킹</span></span></a>
+      <a class="pg" href="diagnose.html" aria-current="page"><span class="f"><span class="en">Obligation check</span><span class="ko">법정의무 진단기</span></span><span class="s"><span class="en">Check</span><span class="ko">진단기</span></span></a>
+      <span class="sep">|</span>
+      <button class="lang" id="b-en" type="button" aria-pressed="false">EN</button>
+      <button class="lang" id="b-ko" type="button" aria-pressed="true">한국어</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+#dg{padding-block:clamp(36px,5vw,64px)}
+#dg h1{font-size:clamp(30px,4vw,44px)}
+#dg .lede{color:var(--mute);margin-top:10px;max-width:44em}
+#dg .pv{margin-top:18px;padding:10px 14px;border:1px dashed var(--hot);color:var(--hot);font-size:14px}
+#dg .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,4vw,64px);margin-top:28px}
+#dg form{align-self:start;position:sticky;top:76px;display:grid;gap:18px;padding-top:14px;border-top:1px solid var(--ink)}
+#dg label,#dg legend{font-weight:650;font-size:15px}
+#dg select,#dg input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;margin-top:6px;padding:6px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+#dg fieldset{border:0;padding:0;margin:0}
+#dg fieldset p{font-size:13.5px;color:var(--mute);margin:2px 0 8px}
+#dg .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;padding:6px 0;cursor:pointer;line-height:1.45}
+#dg .ck input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--acc)}
+#dg :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#dg .sum{font-size:15px;color:var(--mute);padding-top:14px;border-top:1px solid var(--ink)}
+#dg .sum b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink);margin-right:4px}
+#dg h2{font-size:21px;margin:28px 0 4px}
+#dg .ob{padding:18px 0;border-top:1px solid var(--rule)}
+#dg .ob h3{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:650;font-size:17px;line-height:1.4}
+#dg .ob .cy{display:inline-block;font-size:13px;font-weight:650;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 40%,var(--rule));padding:0 8px;margin-top:6px}
+#dg .ob dl{display:grid;grid-template-columns:5.2em 1fr;gap:4px 12px;margin:10px 0 0;font-size:14.5px}
+#dg .ob dt{color:var(--mute);font-weight:600}
+#dg .ob dd{margin:0}
+#dg .ob a{color:var(--acc);font-weight:600;text-underline-offset:4px}
+#dg .st{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;margin-left:6px;vertical-align:2px;border:1px solid currentColor;color:var(--mute)}
+#dg .st.no{color:var(--hot)}
+#dg .soon .ob h3{color:var(--mute)}
+#dg .empty{padding:24px 0;color:var(--mute);border-top:1px solid var(--rule)}
+#dg .disc{margin-top:28px;padding:14px 16px;background:var(--tint);font-size:14px;color:var(--mute);line-height:1.7}
+@media(max-width:900px){#dg .grid{grid-template-columns:minmax(0,1fr)}#dg form{position:static}}
+@media(max-width:560px){#dg .ob dl{grid-template-columns:1fr;gap:0}#dg .ob dt{margin-top:6px}}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:20px}
+</style>
+
+<main id="dg" aria-labelledby="dg-title">
+  <div class="wrap">
+    <h1 id="dg-title" class="fx"><span class="en">Legal obligation check</span><span class="ko">법정의무 진단기</span></h1>
+    <p class="lede fx" style="--i:80ms"><span class="en">For people who took on safety and health duties at a small workplace. Enter your sector and headcount to see what the law asks of you, how often, and on what basis. Obligations are shown in Korean.</span><span class="ko">다른 업무를 하다 안전보건 업무를 맡게 된 소규모 사업장 담당자를 위한 도구입니다. 업종과 인원을 넣으면 해야 할 일, 주기, 근거를 정리해 보여줍니다.</span></p>
+    <p class="pv" id="dg-pv" hidden></p>
+
+    <p class="empty" id="dg-wait" hidden><span class="en">The content is under expert review and will open soon.</span><span class="ko">내용을 전문가가 감수하고 있습니다. 곧 공개합니다.</span></p>
+
+    <div class="grid fx" style="--i:160ms" id="dg-main" hidden>
+      <form id="dg-form" autocomplete="off">
+        <div>
+          <label for="dg-ind"><span class="en">Sector</span><span class="ko">업종</span></label>
+          <select id="dg-ind">
+            <option value="제조업">제조업</option>
+            <option value="임업">임업</option>
+            <option value="하수">하수·폐수 및 분뇨 처리업</option>
+            <option value="폐기물">폐기물 수집·운반·처리 및 원료 재생업</option>
+            <option value="환경정화">환경 정화 및 복원업</option>
+            <option value="기타">그 밖의 업종</option>
+          </select>
+        </div>
+        <div>
+          <label for="dg-n"><span class="en">Regular workers (whole company)</span><span class="ko">상시근로자 수 (회사 전체)</span></label>
+          <input id="dg-n" type="number" inputmode="numeric" min="1" max="49" value="25">
+        </div>
+        <fieldset>
+          <legend><span class="en">Does your workplace have…</span><span class="ko">우리 사업장에 해당하는 것</span></legend>
+          <p><span class="en">Tick all that apply.</span><span class="ko">해당하는 것을 모두 고르세요.</span></p>
+          <label class="ck"><input type="checkbox" value="유해인자"> 유기용제·분진·소음·금속·야간작업 등 유해인자에 노출되는 작업</label>
+          <label class="ck"><input type="checkbox" value="화학물질"> 원료·세척제·도료 등 화학물질 취급</label>
+          <label class="ck"><input type="checkbox" value="근골격계"> 중량물 취급·반복작업 등 근골격계부담작업</label>
+          <label class="ck"><input type="checkbox" value="위험기계"> 프레스·크레인·리프트·압력용기·롤러기 등 사용</label>
+          <label class="ck"><input type="checkbox" value="위험작업"> 용접·밀폐공간·화학설비 정비 등 특별교육 대상 작업</label>
+          <label class="ck"><input type="checkbox" value="취약직종"> 청소·경비·배달·상담 등 7개 취약직종 근로자 2명 이상</label>
+        </fieldset>
+      </form>
+
+      <div aria-live="polite">
+        <p class="sum" id="dg-sum"></p>
+        <div id="dg-out"></div>
+        <p class="disc"><span class="en">General information only. It does not replace a legal judgment about your workplace. Always check the original law through the source links.</span><span class="ko">이 정보는 일반 안내이며 개별 사업장의 법적 판단을 대신하지 않습니다. 반드시 출처의 원문을 확인하세요. 기준일: <span id="dg-upd">–</span></span></p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><span class="en">Taehyun (Ted) Lee · personal project</span><span class="ko">이태현 · 개인 프로젝트</span></div></footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/diagnose.js"></script>
+</body>
+</html>
