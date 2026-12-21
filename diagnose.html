@@ -36,6 +36,13 @@
 #dg form{align-self:start;position:sticky;top:76px;display:grid;gap:18px;padding-top:14px;border-top:1px solid var(--ink)}
 #dg label,#dg legend{font-weight:650;font-size:15px}
 #dg select,#dg input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;margin-top:6px;padding:6px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+#dg .hint{font-size:13.5px;color:var(--hot);margin-top:6px}
+#dg .help{font-size:14px;line-height:1.6;margin-top:-6px}
+#dg .help summary{cursor:pointer;color:var(--acc);font-weight:600;width:fit-content}
+#dg .help ul{margin:8px 0 0;padding-left:1.1em;color:var(--mute)}
+#dg .help li{margin:4px 0}
+#dg .help b{color:var(--ink);font-weight:600}
+#dg .ob .u{font-size:12px;font-weight:600;color:var(--mute);margin-left:8px}
 #dg fieldset{border:0;padding:0;margin:0}
 #dg fieldset p{font-size:13.5px;color:var(--mute);margin:2px 0 8px}
 #dg .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;padding:6px 0;cursor:pointer;line-height:1.45}
@@ -84,9 +91,24 @@ footer .wrap{padding-block:20px}
           </select>
         </div>
         <div>
-          <label for="dg-n"><span class="en">Regular workers (whole company)</span><span class="ko">상시근로자 수 (회사 전체)</span></label>
-          <input id="dg-n" type="number" inputmode="numeric" min="1" max="49" value="25">
+          <label for="dg-n"><span class="en">Regular workers at this workplace</span><span class="ko">이 사업장 상시근로자 수</span></label>
+          <input id="dg-n" type="number" inputmode="numeric" min="1" max="49" value="25" aria-describedby="dg-help">
         </div>
+        <div>
+          <label for="dg-c"><span class="en">Regular workers, whole company</span><span class="ko">회사 전체 상시근로자 수</span></label>
+          <input id="dg-c" type="number" inputmode="numeric" min="1" placeholder="비우면 이 사업장과 같음" aria-describedby="dg-help">
+          <p class="hint" id="dg-cw" hidden></p>
+        </div>
+        <details class="help" id="dg-help">
+          <summary>인원은 어떻게 세나요?</summary>
+          <ul>
+            <li><b>세는 법</b>: 최근 1개월 동안 일한 연인원 ÷ 가동일수 (근로기준법 시행령 제7조의2)</li>
+            <li><b>포함</b>: 정규직은 물론 기간제·단시간·일용·아르바이트까지 고용형태와 관계없이 모두</li>
+            <li><b>파견근로자</b>: 산안법 의무를 볼 때는 포함(파견법 제35조). 중처법은 고용노동부와 검찰의 해석이 엇갈립니다.</li>
+            <li><b>협력사(도급·용역·위탁) 근로자</b>: 중처법 적용 인원에는 넣지 않습니다. 다만 우리가 실질적으로 지배·관리하는 장소에서 일하는 협력사 종사자의 안전은 우리 의무입니다. 산안법 안전관리자 선임은 일부 경우 합산합니다.</li>
+            <li><b>이 사업장</b>은 산안법 의무, <b>회사 전체</b>(본사와 모든 사업장 합산)는 중처법 의무 판단에 씁니다.</li>
+          </ul>
+        </details>
         <fieldset>
           <legend><span class="en">Does your workplace have…</span><span class="ko">우리 사업장에 해당하는 것</span></legend>
           <p><span class="en">Tick all that apply.</span><span class="ko">해당하는 것을 모두 고르세요.</span></p>

@@ -10,7 +10,8 @@
 - `tracker.html` : 안전보건규제 트래킹 전체 목록 (`data/bills.json`·`data/summaries.json` 사용)
 
 ## 법정의무 진단기 (`diagnose.html`, 준비 중)
-- 업종·상시근로자 수·작업 조건을 넣으면 해당 법정의무를 보여주는 페이지 (`assets/diagnose.js`, `data/rules.json`)
+- 업종·이 사업장 인원·회사 전체 인원·작업 조건을 넣으면 해당 법정의무를 보여주는 페이지 (`assets/diagnose.js`, `data/rules.json`)
+- 시트의 '인원 기준' 열이 '사업장'이면 이 사업장 인원(산안법), '기업'이면 회사 전체 인원(중처법)으로 판정한다.
 - 공개 화면에는 '검증 상태'가 **Ted 감수 완료**인 항목만 보인다. 감수 전에는 "감수 중" 안내만 나온다.
 - 내 PC에서 열면(localhost·파일) 감수 전 항목까지 미리보기로 보인다: `python -m http.server` 후 `http://localhost:8000/diagnose.html`
 - 규칙 수정 순서: Claude Sheet '법정의무 진단기 규칙표'에서 수정·감수 → CSV로 내려받기 → `python tools/sheet_to_rules.py 규칙표.csv` → 커밋

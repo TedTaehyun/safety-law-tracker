@@ -16,6 +16,7 @@
    "note": "2026.11.5 노사정 합의: 5개 업종 20인 이상 약 3만곳에 2028년부터 안전·보건관리자 선임 추진 (법 개정 여부 미확인 → 법률안 트래커로 추적)",
    "condition": "업종5",
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r01"
   },
@@ -33,6 +34,7 @@
    "note": "진단기에서 45~49인 입력 시 '곧 대상' 안내 권장",
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r02"
   },
@@ -50,6 +52,7 @@
    "note": "50인 미만 확대 적용 2024.1.27. 전담 조직 설치는 500인 이상 등만 해당",
    "condition": null,
    "alt": null,
+   "basis_unit": "company",
    "published": false,
    "id": "r03"
   },
@@ -67,6 +70,7 @@
    "note": "산안법 위험성평가(연 1회)와 별도로 하반기 점검 기록을 남기라는 실무 견해 있음",
    "condition": null,
    "alt": null,
+   "basis_unit": "company",
    "published": false,
    "id": "r04"
   },
@@ -84,6 +88,7 @@
    "note": "근로자대표가 요구하면 참여시켜야 함. 구 고시의 '실시 간주' 규정 삭제 — 겸직 담당자에게 가장 시급한 안내 항목",
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r05"
   },
@@ -101,6 +106,7 @@
    "note": "업종·규모별 적용 제외(시행령 별표1) 여부 미확인",
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r06"
   },
@@ -118,6 +124,7 @@
    "note": null,
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r07"
   },
@@ -135,6 +142,7 @@
    "note": null,
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r08"
   },
@@ -152,6 +160,7 @@
    "note": "대상 작업 목록(별표5)을 업종별로 매핑해야 진단기 정확도 확보",
    "condition": "위험작업",
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r09"
   },
@@ -169,6 +178,7 @@
    "note": "사무직 여부는 직함이 아니라 실제 근무 장소·업무로 판단",
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r10"
   },
@@ -186,6 +196,7 @@
    "note": "진단기 질문: '유기용제·분진·소음·야간작업이 있나요?'",
    "condition": "유해인자",
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r11"
   },
@@ -203,6 +214,7 @@
    "note": "이번에 검증하지 못한 항목",
    "condition": "유해인자",
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r12"
   },
@@ -220,6 +232,7 @@
    "note": "근로자 면담·증상설문·인간공학적 조사 모두 포함해야 실시로 인정",
    "condition": "근골격계",
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r13"
   },
@@ -240,6 +253,7 @@
     "min": 10,
     "condition": "취약직종"
    },
+   "basis_unit": "site",
    "published": false,
    "id": "r14"
   },
@@ -257,6 +271,7 @@
    "note": "진단기와 별도로 '사고 났을 때' 비상 페이지로 분리 권장",
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r15"
   },
@@ -274,6 +289,7 @@
    "note": "근로복지공단 요양급여 신청과 별개 의무. 관련 기록 3년 보존",
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r16"
   },
@@ -291,6 +307,7 @@
    "note": null,
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r17"
   },
@@ -308,6 +325,7 @@
    "note": null,
    "condition": null,
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r18"
   },
@@ -325,6 +343,7 @@
    "note": "이번에 검증하지 못한 항목",
    "condition": "화학물질",
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r19"
   },
@@ -342,6 +361,7 @@
    "note": null,
    "condition": "위험기계",
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r20"
   },
@@ -359,6 +379,7 @@
    "note": "이번에 검증하지 못한 항목",
    "condition": "위험기계",
    "alt": null,
+   "basis_unit": "site",
    "published": false,
    "id": "r21"
   }

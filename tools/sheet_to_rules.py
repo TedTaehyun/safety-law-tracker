@@ -34,7 +34,9 @@ COLS = {  # 시트 머리글 → rules.json 키
     "비고·최근 개정": "note",
     "진단 조건": "condition",
     "대체 적용(인원|조건)": "alt",
+    "인원 기준": "basis_unit",
 }
+UNITS = {"사업장": "site", "기업": "company"}
 
 
 def num(v, field, line, errors):
@@ -71,6 +73,10 @@ def main(path):
                 else:
                     r["alt"] = {"min": int(n), "condition": c.strip()}
             r["alt"] = r["alt"] or None
+            if r["basis_unit"] not in UNITS:
+                errors.append(f"{i}행 '인원 기준'은 '사업장' 또는 '기업': {r['basis_unit']}")
+            else:
+                r["basis_unit"] = UNITS[r["basis_unit"]]
             if r["source"] and not r["source"].startswith("https://"):
                 errors.append(f"{i}행 '출처'는 https:// 주소여야 함")
             r["published"] = r["status"] == PUBLISHED

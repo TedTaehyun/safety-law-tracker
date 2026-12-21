@@ -15,27 +15,34 @@
     const flags = {};
     document.querySelectorAll("#dg-form input[type=checkbox]").forEach(c => flags[c.value] = c.checked);
     flags["업종5"] = IND5.includes($("dg-ind").value);
-    const n = Math.max(0, Math.floor(+$("dg-n").value || 0));
-    return { n, flags };
+    const site = Math.max(0, Math.floor(+$("dg-n").value || 0));
+    const cv = $("dg-c").value.trim();
+    const company = cv === "" ? site : Math.max(0, Math.floor(+cv || 0));
+    return { site, company, flags };
   }
 
+  // 규칙의 '인원 기준'에 맞는 인원: 중처법은 회사 전체, 산안법은 이 사업장
+  const headcount = (r, c) => r.basis_unit === "company" ? c.company : c.site;
   const condOk = (cond, f) => !cond || !!f[cond];
   const under = (r, n) => r.max == null || n < r.max;
 
-  function applies(r, { n, flags }) {
+  function applies(r, c) {
+    const n = headcount(r, c);
     if (!under(r, n)) return false;
-    if (n >= (r.min ?? 0) && condOk(r.condition, flags)) return true;
-    return !!(r.alt && n >= r.alt.min && flags[r.alt.condition] && condOk(r.condition, flags));
+    if (n >= (r.min ?? 0) && condOk(r.condition, c.flags)) return true;
+    return !!(r.alt && n >= r.alt.min && c.flags[r.alt.condition] && condOk(r.condition, c.flags));
   }
 
   function soon(r, c) {
-    return !applies(r, c) && condOk(r.condition, c.flags) && r.min != null && r.min > c.n && r.min - c.n <= SOON;
+    const n = headcount(r, c);
+    return !applies(r, c) && condOk(r.condition, c.flags) && r.min != null && r.min > n && r.min - n <= SOON;
   }
 
   const card = (r, upcoming) => {
     const badge = r.published ? "" : `<span class="st ${/미확인|원문/.test(r.status) ? "no" : ""}">${esc(r.status)}</span>`;
+    const unit = `<span class="u">${r.basis_unit === "company" ? "회사 전체 인원 기준" : "사업장 인원 기준"}</span>`;
     return `<article class="ob"><h3>${esc(r.title)}${badge}</h3>`
-      + (upcoming ? `<span class="cy">${r.min}인부터 적용</span>` : r.cycle ? `<span class="cy">${esc(r.cycle)}</span>` : "")
+      + (upcoming ? `<span class="cy">${r.min}인부터 적용</span>` : r.cycle ? `<span class="cy">${esc(r.cycle)}</span>` : "") + unit
       + `<dl>`
       + (r.scope ? `<dt>적용 조건</dt><dd>${esc(r.scope)}</dd>` : "")
       + (r.basis ? `<dt>근거</dt><dd>${esc(r.basis)}</dd>` : "")
@@ -47,14 +54,18 @@
 
   function draw() {
     const c = ctx();
-    $("dg-n").setAttribute("aria-invalid", c.n < 1);
-    if (c.n < 1) { $("dg-sum").textContent = "상시근로자 수를 1 이상으로 입력하세요."; $("dg-out").innerHTML = ""; return; }
+    const bad = c.site < 1 || c.company < c.site;
+    $("dg-n").setAttribute("aria-invalid", c.site < 1);
+    $("dg-c").setAttribute("aria-invalid", c.company < c.site);
+    $("dg-cw").hidden = !(c.site >= 1 && c.company < c.site);
+    $("dg-cw").textContent = "회사 전체 인원은 이 사업장 인원보다 적을 수 없습니다.";
+    if (bad) { $("dg-sum").textContent = c.site < 1 ? "이 사업장 상시근로자 수를 1 이상으로 입력하세요." : "회사 전체 인원을 확인하세요."; $("dg-out").innerHTML = ""; return; }
     const hit = rules.filter(r => applies(r, c));
     const next = rules.filter(r => soon(r, c));
     const groups = ORDER.concat([...new Set(hit.map(r => r.category))].filter(k => !ORDER.includes(k)))
       .map(k => [k, hit.filter(r => r.category === k)]).filter(([, l]) => l.length);
     $("dg-sum").innerHTML = `<b>${hit.length}</b>개 의무가 해당합니다`
-      + (c.n >= 50 ? " · 이 진단기는 50인 미만 기준입니다. 50인 이상은 안전관리자·보건관리자 선임 등 의무가 더 있습니다." : "");
+      + (c.site >= 50 ? " · 이 진단기는 50인 미만 사업장 기준입니다. 50인 이상은 안전관리자·보건관리자 선임 등 의무가 더 있습니다." : "");
     $("dg-out").innerHTML = (groups.length ? groups.map(([k, l]) => `<h2>${esc(k)}</h2>` + l.map(r => card(r)).join("")).join("")
       : `<p class="empty">입력한 조건에 해당하는 공개 항목이 없습니다.</p>`)
       + (next.length ? `<div class="soon"><h2>인원이 늘면 추가되는 의무</h2>${next.map(r => card(r, true)).join("")}</div>` : "");
