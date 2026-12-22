@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 09:51 KST",
+ "updated": "2026-12-22 11:57 KST",
  "source": "열린국회정보 Open API (국회의원 발의법률안)",
  "keywords": [
   "중대재해",
@@ -13,6 +13,25 @@
   "고압가스"
  ],
  "bills": [
+  {
+   "id": "PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9",
+   "no": "2218054",
+   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
+   "keyword": "중대재해",
+   "proposer": "김정재의원 등 10인",
+   "committee": "법제사법위원회",
+   "dates": {
+    "발의": "2026-04-02",
+    "위원회 회부": "2026-04-03",
+    "위원회 상정": "2026-12-21",
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "status": "진행 중",
+   "stage": "위원회 상정",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9&ageFrom=22&ageTo=22"
+  },
   {
    "id": "PRC_95D9CBB0FF9842E1A3465CF4833B93",
    "no": "2224038",
@@ -2349,25 +2368,6 @@
    "status": "진행 중",
    "stage": "위원회 회부",
    "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2G6E0D4E2L3M1K4L5K8I1I9Q0R7P3&ageFrom=22&ageTo=22"
-  },
-  {
-   "id": "PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9",
-   "no": "2218054",
-   "name": "중대재해 처벌 등에 관한 법률 일부개정법률안",
-   "keyword": "중대재해",
-   "proposer": "김정재의원 등 10인",
-   "committee": "법제사법위원회",
-   "dates": {
-    "발의": "2026-04-02",
-    "위원회 회부": "2026-04-03",
-    "위원회 상정": null,
-    "위원회 의결": null,
-    "법사위 체계·자구 심사": null,
-    "본회의": null
-   },
-   "status": "진행 중",
-   "stage": "위원회 회부",
-   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9&ageFrom=22&ageTo=22"
   },
   {
    "id": "PRC_C2C5A1B0A2A2Y1Z4H3H5F4E8F6D6D4",
