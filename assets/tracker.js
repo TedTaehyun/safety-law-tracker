@@ -184,7 +184,7 @@
   function load() {
     const ref = day(data.updated.slice(0, 10));
     hot = b => { const l = latest(b); return !!l && (ref - day(l)) / 864e5 <= 45; };
-    if (card) summary();
+    if (card) (window.afterIntro || (f => f()))(summary);
     if (page) {
       render({ anim: true, first: true });
       $("lt-chg").innerHTML = changes.length ? changes.slice(0, 12).map((c, i) => `<li class="${fx(!calm, 500 + i * 40)}"><time>${esc(c.date)}</time><span class="t">${esc(c.type)}</span><b>${esc(c.name)}</b><br>${c.from ? esc(c.from) + " → " : ""}${esc(c.stage)}</li>`).join("")

@@ -1,0 +1,7 @@
+{
+  "name": "safety-law-tracker-intro",
+  "private": true,
+  "description": "브랜드 인트로 빌드용 (assets/intro.js 생성)",
+  "scripts": { "build": "./build.sh" },
+  "devDependencies": { "esbuild": "^0.28.2", "three": "^0.188.0" }
+}
