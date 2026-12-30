@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 13:04 KST",
+ "updated": "2026-12-30 11:20 KST",
  "source": "열린국회정보 Open API (국회의원 발의법률안)",
  "keywords": [
   "중대재해",
@@ -19,17 +19,17 @@
    "name": "산업안전보건법 일부개정법률안",
    "keyword": "산업안전보건법",
    "proposer": "이건태의원 등 10인",
-   "committee": null,
+   "committee": "기후에너지환경노동위원회",
    "dates": {
     "발의": "2026-12-28",
-    "위원회 회부": null,
+    "위원회 회부": "2026-12-29",
     "위원회 상정": null,
     "위원회 의결": null,
     "법사위 체계·자구 심사": null,
     "본회의": null
    },
    "status": "진행 중",
-   "stage": "발의",
+   "stage": "위원회 회부",
    "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B8B09E07A87245828421D829565110&ageFrom=22&ageTo=22"
   },
   {
@@ -38,9 +38,28 @@
    "name": "화재의 예방 및 안전관리에 관한 법률 일부개정법률안",
    "keyword": "화재의 예방",
    "proposer": "박수민의원 등 11인",
-   "committee": null,
+   "committee": "행정안전위원회",
    "dates": {
     "발의": "2026-12-28",
+    "위원회 회부": "2026-12-29",
+    "위원회 상정": null,
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "status": "진행 중",
+   "stage": "위원회 회부",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9BFA46F2807E4B7E9A657988307CAE&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_5F72C03A9C524B50BA5B9BB0247E49",
+   "no": "2224540",
+   "name": "전기안전관리법 일부개정법률안",
+   "keyword": "전기안전관리법",
+   "proposer": "김위상의원 등 11인",
+   "committee": null,
+   "dates": {
+    "발의": "2026-12-29",
     "위원회 회부": null,
     "위원회 상정": null,
     "위원회 의결": null,
@@ -49,7 +68,7 @@
    },
    "status": "진행 중",
    "stage": "발의",
-   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9BFA46F2807E4B7E9A657988307CAE&ageFrom=22&ageTo=22"
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5F72C03A9C524B50BA5B9BB0247E49&ageFrom=22&ageTo=22"
   },
   {
    "id": "PRC_J2J5F1F2E0E2D1D4C0C0K4J6J5H1I9",
