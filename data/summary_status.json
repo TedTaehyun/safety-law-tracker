@@ -1,11 +1,11 @@
 {
- "at": "2026-12-30 11:21 KST",
+ "at": "2026-12-31 11:04 KST",
  "model": "claude-haiku-5-5",
  "ai": "키 있음",
  "summarized_new": 1,
  "tagged_new": 1,
- "tagged_total": 268,
+ "tagged_total": 269,
  "failed": 0,
- "raw_total": 268,
- "summarized_total": 268
+ "raw_total": 269,
+ "summarized_total": 269
 }
