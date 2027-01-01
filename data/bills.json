@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 11:03 KST",
+ "updated": "2027-01-01 11:20 KST",
  "source": "열린국회정보 Open API (국회의원 발의법률안)",
  "keywords": [
   "중대재해",
@@ -14,14 +14,14 @@
  ],
  "bills": [
   {
-   "id": "PRC_F0B721DEBE4943F4BCE1D570E8D658",
-   "no": "2224571",
+   "id": "PRC_8D4E013E4D884EDC8B004DF9C66C4E",
+   "no": "2224665",
    "name": "산업안전보건법 일부개정법률안",
    "keyword": "산업안전보건법",
-   "proposer": "부승찬의원 등 15인",
+   "proposer": "박선원의원 등 10인",
    "committee": null,
    "dates": {
-    "발의": "2026-12-30",
+    "발의": "2026-12-31",
     "위원회 회부": null,
     "위원회 상정": null,
     "위원회 의결": null,
@@ -30,7 +30,64 @@
    },
    "status": "진행 중",
    "stage": "발의",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8D4E013E4D884EDC8B004DF9C66C4E&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_F0B721DEBE4943F4BCE1D570E8D658",
+   "no": "2224571",
+   "name": "산업안전보건법 일부개정법률안",
+   "keyword": "산업안전보건법",
+   "proposer": "부승찬의원 등 15인",
+   "committee": "기후에너지환경노동위원회",
+   "dates": {
+    "발의": "2026-12-30",
+    "위원회 회부": "2026-12-31",
+    "위원회 상정": null,
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "status": "진행 중",
+   "stage": "위원회 회부",
    "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F0B721DEBE4943F4BCE1D570E8D658&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_D914CF0BFFA241B6B12D4069B241AF",
+   "no": "2224670",
+   "name": "소방시설 설치 및 관리에 관한 법률 일부개정법률안",
+   "keyword": "소방시설",
+   "proposer": "이해식의원 등 10인",
+   "committee": null,
+   "dates": {
+    "발의": "2026-12-31",
+    "위원회 회부": null,
+    "위원회 상정": null,
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "status": "진행 중",
+   "stage": "발의",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D914CF0BFFA241B6B12D4069B241AF&ageFrom=22&ageTo=22"
+  },
+  {
+   "id": "PRC_803140ACE25647EE98A1E342081229",
+   "no": "2224691",
+   "name": "화재의 예방 및 안전관리에 관한 법률 일부개정법률안",
+   "keyword": "화재의 예방",
+   "proposer": "이해식의원 등 10인",
+   "committee": null,
+   "dates": {
+    "발의": "2026-12-31",
+    "위원회 회부": null,
+    "위원회 상정": null,
+    "위원회 의결": null,
+    "법사위 체계·자구 심사": null,
+    "본회의": null
+   },
+   "status": "진행 중",
+   "stage": "발의",
+   "link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_803140ACE25647EE98A1E342081229&ageFrom=22&ageTo=22"
   },
   {
    "id": "PRC_5F72C03A9C524B50BA5B9BB0247E49",
